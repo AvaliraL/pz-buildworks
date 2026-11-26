@@ -311,7 +311,7 @@ end
 -- A single interactive operation per local player. All transfers remain vanilla timed actions.
 local operations={}
 local armed=false
-local LAST_WAIT_MS=3000 -- MP: time allowed for the server's sync of the last moved item
+local LAST_WAIT_MS=3000 -- Allow server container sync after the action completes.
 local drain
 local function finish(id)
     operations[id]=nil
@@ -367,16 +367,13 @@ local function step(id,op)
     local queue=ISTimedActionQueue.getTimedActionQueue(player)
     if queue and #queue.queue>0 then return "wait" end
     if op.last then
-        -- KBW hand-off 2026-11-24: in MP the client's transfer action leaves the queue before the
-        -- server's container sync arrives (ISInventoryTransferAction:perform only moves the item when
-        -- not isClient()), and the synced item can be a new object. Checking only "last item is in
-        -- dest" stopped the run after one or two items. Moved = in dest OR gone from its source;
-        -- still at source = wait for the sync, and only after LAST_WAIT_MS treat it as cancelled.
+        -- MP may replace the item object and acknowledge after the action leaves the queue.
         if op.last:getContainer()==op.dest or not op.lastSource:contains(op.last) then
             op.last=nil;op.lastSource=nil;op.lastDone=nil
         else
-            op.lastDone=op.lastDone or getTimestampMs()
-            if getTimestampMs()-op.lastDone<LAST_WAIT_MS then return "wait" end
+            local now=getTimestampMs()
+            if not op.lastDone or now<op.lastDone then op.lastDone=now end
+            if now-op.lastDone<LAST_WAIT_MS then return "wait" end
             finish(id);return
         end
     end

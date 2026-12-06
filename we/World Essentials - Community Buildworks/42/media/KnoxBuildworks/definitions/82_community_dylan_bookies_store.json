@@ -783,9 +783,6 @@
       "time": 60,
       "timedAction": "BuildLowNoTool",
       "completionSound": "BuildWoodenStructureSmall",
-      "xp": {
-       "Woodwork": 5
-      },
       "category": "Carpentry"
      },
      "object": {

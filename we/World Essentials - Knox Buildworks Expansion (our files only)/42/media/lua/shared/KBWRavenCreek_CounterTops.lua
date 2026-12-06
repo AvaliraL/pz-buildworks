@@ -9,14 +9,39 @@ local G = KBWRavenCreekCounterTop
 
 local PREFIX = "KBWRavenCreek_"
 local FIRST, LAST = 28, 59
+-- counters whose own art / depth differ from vanilla's get one of three other sets from our tileset
+-- KBWRavenCreekTops (index = set * 32 + colour * 8 + shape; set 0 = B, 1 = C3, 2 = C4; see simonmd_countertops.py).
+-- VARIANTS[sheet][tile index] = set, from _countertop_scan.py. Counters not listed use the plain set.
+local VPREFIX = "KBWRavenCreekTops_"
+-- custom-texture colours (note 115): CCOUNT colours in KBWRavenCreekTops from index CFIRST, 32 tiles each (sets A, B, C3, C4)
+local CFIRST, CCOUNT = 96, 13
+local VARIANTS = {
+    ["carpentry_02"] = { [35] = 1, [36] = 1, [37] = 1 },
+    ["d_furniture_kitchen_01"] = { [48] = 1, [49] = 1, [50] = 1, [51] = 1, [52] = 1, [53] = 1, [54] = 1, [55] = 0, [56] = 2, [57] = 2, [58] = 2, [59] = 2, [60] = 2, [61] = 2, [62] = 2, [63] = 1, [64] = 2, [65] = 2, [66] = 2, [67] = 2, [68] = 2, [69] = 2, [70] = 2, [71] = 1, [72] = 2, [73] = 2, [74] = 2, [75] = 2, [76] = 2, [77] = 2, [78] = 2, [79] = 2, [80] = 2, [81] = 2, [82] = 2, [83] = 2, [84] = 2, [85] = 2, [86] = 2, [87] = 1, [88] = 2, [89] = 2, [90] = 2, [91] = 2, [92] = 2, [93] = 2, [94] = 2, [95] = 1, [96] = 2, [97] = 2, [98] = 2, [99] = 2, [100] = 2, [101] = 2, [102] = 2, [103] = 1, [104] = 1, [105] = 1, [106] = 1, [107] = 1, [108] = 1, [109] = 1, [110] = 1, [111] = 1 },
+    ["d_location_sofaking"] = { [8] = 1, [9] = 1, [10] = 1, [11] = 1, [12] = 1, [13] = 2, [14] = 2, [15] = 1 },
+    ["fixtures_counters_tterika_01"] = { [0] = 0, [1] = 0, [2] = 0, [3] = 0, [4] = 0, [5] = 0, [6] = 0, [7] = 0, [8] = 0, [9] = 0, [10] = 0, [11] = 0, [12] = 0, [13] = 0, [14] = 0, [15] = 0, [16] = 0, [17] = 0, [18] = 0, [19] = 0, [20] = 0, [21] = 0, [22] = 0, [23] = 0, [24] = 0, [25] = 0, [26] = 0, [27] = 0, [28] = 0, [29] = 0, [30] = 0, [31] = 0, [32] = 0, [33] = 0, [34] = 0, [35] = 0, [36] = 0, [37] = 0, [38] = 0, [39] = 0, [40] = 0, [41] = 0, [42] = 0, [43] = 0, [44] = 0, [45] = 0, [46] = 0, [47] = 0, [48] = 0, [49] = 0, [50] = 0, [51] = 0, [52] = 0, [53] = 0, [54] = 0, [55] = 0, [56] = 0, [57] = 0, [58] = 0, [59] = 0, [60] = 0, [61] = 0, [62] = 0, [63] = 0, [64] = 0, [65] = 0, [66] = 0, [67] = 0, [68] = 0, [69] = 0, [70] = 0, [71] = 0, [72] = 0, [73] = 0, [74] = 0, [75] = 0, [76] = 0, [77] = 0, [78] = 0, [79] = 0, [80] = 0, [81] = 0, [82] = 0, [83] = 0, [84] = 0, [85] = 0, [86] = 0, [87] = 0, [88] = 0, [89] = 0, [90] = 0, [91] = 0, [92] = 0, [93] = 0, [94] = 0, [95] = 0, [96] = 0, [97] = 0, [98] = 0, [99] = 0, [100] = 0, [101] = 0, [102] = 0, [103] = 0, [104] = 0, [105] = 0, [106] = 0, [107] = 0, [108] = 0, [109] = 0, [110] = 0, [111] = 0, [112] = 0, [113] = 0, [114] = 0, [115] = 0, [116] = 0, [117] = 0, [118] = 0, [119] = 0, [120] = 0, [121] = 0, [122] = 0, [123] = 0, [124] = 0, [125] = 0, [126] = 0, [127] = 0, [128] = 0, [129] = 0, [130] = 0, [131] = 0, [132] = 0, [133] = 0, [134] = 0, [135] = 0, [136] = 0, [137] = 0, [138] = 0, [139] = 0, [140] = 0, [141] = 0, [142] = 0, [143] = 0, [144] = 0, [145] = 0, [146] = 0, [147] = 0, [148] = 0, [149] = 0, [150] = 0, [151] = 0, [152] = 0, [153] = 0, [154] = 0, [155] = 0, [156] = 0, [157] = 0, [158] = 0, [159] = 0, [160] = 0, [161] = 0, [162] = 0, [163] = 0, [164] = 0, [165] = 0, [166] = 0, [167] = 0 },
+    ["location_community_medical_ddd_01"] = { [8] = 0 },
+    ["location_entertainment_theatre_01"] = { [4] = 0, [5] = 0, [6] = 0, [7] = 0 },
+}
 local SHAPES = { E = { straight = 0, corner = 6 }, N = { straight = 3, corner = 4 }, S = { straight = 1, corner = 5 }, W = { straight = 2, corner = 7 } }
 local FACE_FACING = { w = "E", n = "S", e = "W", s = "N" }
 
 -- copy index of one of our counter tops, else nil
 local function topIndex(name)
-    if type(name) ~= "string" or string.sub(name, 1, string.len(PREFIX)) ~= PREFIX then return nil end
-    local n = tonumber(string.sub(name, string.len(PREFIX) + 1))
-    if n and n >= FIRST and n <= LAST then return n end
+    if type(name) ~= "string" then return nil end
+    if string.sub(name, 1, string.len(PREFIX)) == PREFIX then
+        local n = tonumber(string.sub(name, string.len(PREFIX) + 1))
+        if n and n >= FIRST and n <= LAST then return n end
+    elseif string.sub(name, 1, string.len(VPREFIX)) == VPREFIX then
+        local m = tonumber(string.sub(name, string.len(VPREFIX) + 1))
+        if m and m >= 0 and m < CFIRST then return FIRST + (m - math.floor(m / 32) * 32) end
+        -- custom-texture colours (index CFIRST + colour * 32 + set * 8 + shape) count as colours after the marble ones
+        if m and m >= CFIRST and m < CFIRST + 32 * CCOUNT then
+            local r = m - CFIRST
+            local c = math.floor(r / 32)
+            return FIRST + 32 + c * 8 + (r - math.floor(r / 8) * 8)
+        end
+    end
     return nil
 end
 G.topIndex = topIndex
@@ -55,6 +80,17 @@ local function shapeFor(counter, face)
 end
 G.shapeFor = shapeFor
 
+-- marble set a counter needs (0 B, 1 C3, 2 C4), nil = the plain set
+local function variantSet(counter)
+    local sprite = counter:getSprite()
+    local name = sprite and sprite:getName() or nil
+    if type(name) ~= "string" then return nil end
+    local sheet, index = string.match(name, "^(.*)_(%d+)$")
+    local list = sheet and VARIANTS[sheet] or nil
+    return list and list[tonumber(index)] or nil
+end
+G.variantSet = variantSet
+
 function G.OnIsValid(params)
     return findCounter(params and params.square) ~= nil
 end
@@ -67,7 +103,27 @@ function G.OnCreate(params)
     local counter = findCounter(square)
     -- no counter any more: keep the placeholder (better than losing the materials)
     if not n or not counter then return nil end
-    local name = PREFIX .. tostring(FIRST + math.floor((n - FIRST) / 8) * 8 + shapeFor(counter, params.facing))
+    local colour = math.floor((n - FIRST) / 8) * 8
+    local shape = shapeFor(counter, params.facing)
+    local set = variantSet(counter)
+    local name
+    if colour >= 32 then
+        -- custom-texture colour: set A (vanilla counters) is the plain one, B / C3 / C4 follow
+        local base = CFIRST + math.floor((colour - 32) / 8) * 32
+        name = VPREFIX .. tostring(base + shape)
+        if set then
+            local vname = VPREFIX .. tostring(base + (set + 1) * 8 + shape)
+            local vtop = getSprite(vname)
+            if vtop and vtop:getName() == vname then name = vname end
+        end
+    else
+        name = PREFIX .. tostring(FIRST + colour + shape)
+        if set then
+            local vname = VPREFIX .. tostring(set * 32 + colour + shape)
+            local vtop = getSprite(vname)
+            if vtop and vtop:getName() == vname then name = vname end
+        end
+    end
     local top = getSprite(name)
     if not top then return nil end
     -- our top goes first; any other attached sprite (vanilla stains etc.) stays above it

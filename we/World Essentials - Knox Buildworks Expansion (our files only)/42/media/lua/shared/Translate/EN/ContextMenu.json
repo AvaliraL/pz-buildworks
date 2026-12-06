@@ -1,0 +1,15 @@
+{
+ "ContextMenu_KBWRC_Elevator": "Elevator",
+ "ContextMenu_KBWRC_ElevatorGround": "Ground Floor",
+ "ContextMenu_KBWRC_ElevatorFloor": "Floor %1",
+ "ContextMenu_KBWRC_ElevatorBasement": "Basement %1",
+ "ContextMenu_KBWRC_ElevatorNone": "No other floors",
+ "ContextMenu_KBWRC_ElevatorWhy_gone": "This elevator is no longer there.",
+ "ContextMenu_KBWRC_ElevatorWhy_incomplete": "This elevator is missing one of its two doors.",
+ "ContextMenu_KBWRC_ElevatorWhy_nopower_here": "No power at this floor.",
+ "ContextMenu_KBWRC_ElevatorWhy_nopower_there": "No power at that floor.",
+ "ContextMenu_KBWRC_ElevatorWhy_nostop": "There is no complete elevator at that floor.",
+ "ContextMenu_KBWRC_ElevatorWhy_blocked": "The doorway at that floor is blocked.",
+ "ContextMenu_KBWRC_ElevatorWhy_safehouse": "You are not allowed in that safehouse.",
+ "ContextMenu_KBWRC_ElevatorWhy_player": "You cannot use the elevator right now."
+}

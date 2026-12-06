@@ -5,6 +5,18 @@
 -- inventory. Offsets come from our Knox Buildworks definitions (which sprites are the faces of
 -- one piece). Applied once tile definitions are loaded.
 local OFFSETS = {
+    ["KBWCommunityIceShell_136"] = { Eoffset = 1, Noffset = 2, Woffset = 3 },
+    ["KBWCommunityIceShell_137"] = { Noffset = 1, Soffset = -1, Woffset = 2 },
+    ["KBWCommunityIceShell_138"] = { Eoffset = -1, Soffset = -2, Woffset = 1 },
+    ["KBWCommunityIceShell_139"] = { Eoffset = -2, Noffset = -1, Soffset = -3 },
+    ["KBWCommunityIceShell_140"] = { Eoffset = 1, Noffset = 2, Woffset = 3 },
+    ["KBWCommunityIceShell_141"] = { Noffset = 1, Soffset = -1, Woffset = 2 },
+    ["KBWCommunityIceShell_142"] = { Eoffset = -1, Soffset = -2, Woffset = 1 },
+    ["KBWCommunityIceShell_143"] = { Eoffset = -2, Noffset = -1, Soffset = -3 },
+    ["KBWCommunityIceShell_205"] = { Soffset = 1 },
+    ["KBWCommunityIceShell_206"] = { Eoffset = -1 },
+    ["KBWCommunityIceShell_258"] = { Eoffset = 3 },
+    ["KBWCommunityIceShell_261"] = { Soffset = -3 },
     ["WECommunity_Block_Trasher_48"] = { Eoffset = 2, Soffset = 4, Woffset = 6 },
     ["WECommunity_Block_Trasher_49"] = { Eoffset = 2, Soffset = 4, Woffset = 6 },
     ["WECommunity_Block_Trasher_50"] = { Noffset = -2, Soffset = 2, Woffset = 4 },

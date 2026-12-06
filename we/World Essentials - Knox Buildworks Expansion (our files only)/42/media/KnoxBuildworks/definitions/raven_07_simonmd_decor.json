@@ -17,8 +17,7 @@
       "iconSprite": "KBWRavenCreek_420",
       "placement": {
         "kind": "object",
-        "requiresFloor": true,
-        "needToBeAgainstWall": true
+        "requiresFloor": true
       },
       "tags": [
         "simonmd",
@@ -134,6 +133,9 @@
           },
           "nativeObject": {
             "type": "lightSwitch"
+          },
+          "callbacks": {
+            "onIsValid": "KBWNeonPlacement.OnIsValid"
           }
         }
       ],
@@ -292,8 +294,7 @@
       "iconSprite": "KBWRavenCreek_169",
       "placement": {
         "kind": "object",
-        "requiresFloor": true,
-        "needToBeAgainstWall": true
+        "requiresFloor": true
       },
       "tags": [
         "simonmd",
@@ -409,6 +410,9 @@
           },
           "nativeObject": {
             "type": "lightSwitch"
+          },
+          "callbacks": {
+            "onIsValid": "KBWNeonPlacement.OnIsValid"
           }
         }
       ],
@@ -763,8 +767,7 @@
       "iconSprite": "KBWRavenCreek_492",
       "placement": {
         "kind": "object",
-        "requiresFloor": true,
-        "needToBeAgainstWall": true
+        "requiresFloor": true
       },
       "tags": [
         "simonmd",
@@ -880,6 +883,9 @@
           },
           "nativeObject": {
             "type": "lightSwitch"
+          },
+          "callbacks": {
+            "onIsValid": "KBWNeonPlacement.OnIsValid"
           }
         }
       ],
@@ -1690,8 +1696,7 @@
       "iconSprite": "KBWRavenCreek_174",
       "placement": {
         "kind": "object",
-        "requiresFloor": true,
-        "needToBeAgainstWall": true
+        "requiresFloor": true
       },
       "tags": [
         "simonmd",
@@ -1807,6 +1812,9 @@
           },
           "nativeObject": {
             "type": "lightSwitch"
+          },
+          "callbacks": {
+            "onIsValid": "KBWNeonPlacement.OnIsValid"
           }
         }
       ],
@@ -2065,8 +2073,7 @@
       "iconSprite": "KBWRavenCreek_181",
       "placement": {
         "kind": "object",
-        "requiresFloor": true,
-        "needToBeAgainstWall": true
+        "requiresFloor": true
       },
       "tags": [
         "simonmd",
@@ -2182,6 +2189,9 @@
           },
           "nativeObject": {
             "type": "lightSwitch"
+          },
+          "callbacks": {
+            "onIsValid": "KBWNeonPlacement.OnIsValid"
           }
         }
       ],
@@ -2290,8 +2300,7 @@
       "iconSprite": "KBWRavenCreek_330",
       "placement": {
         "kind": "object",
-        "requiresFloor": true,
-        "needToBeAgainstWall": true
+        "requiresFloor": true
       },
       "tags": [
         "simonmd",
@@ -2407,6 +2416,9 @@
           },
           "nativeObject": {
             "type": "lightSwitch"
+          },
+          "callbacks": {
+            "onIsValid": "KBWNeonPlacement.OnIsValid"
           }
         }
       ],
@@ -2856,8 +2868,7 @@
       "iconSprite": "KBWRavenCreek_317",
       "placement": {
         "kind": "object",
-        "requiresFloor": true,
-        "needToBeAgainstWall": true
+        "requiresFloor": true
       },
       "tags": [
         "simonmd",
@@ -2973,6 +2984,9 @@
           },
           "nativeObject": {
             "type": "lightSwitch"
+          },
+          "callbacks": {
+            "onIsValid": "KBWNeonPlacement.OnIsValid"
           }
         }
       ],
@@ -3128,8 +3142,7 @@
       "iconSprite": "KBWRavenCreek_499",
       "placement": {
         "kind": "object",
-        "requiresFloor": true,
-        "needToBeAgainstWall": true
+        "requiresFloor": true
       },
       "tags": [
         "simonmd",
@@ -3245,6 +3258,9 @@
           },
           "nativeObject": {
             "type": "lightSwitch"
+          },
+          "callbacks": {
+            "onIsValid": "KBWNeonPlacement.OnIsValid"
           }
         }
       ],
@@ -3533,8 +3549,7 @@
       "iconSprite": "KBWRavenCreek_339",
       "placement": {
         "kind": "object",
-        "requiresFloor": true,
-        "needToBeAgainstWall": true
+        "requiresFloor": true
       },
       "tags": [
         "simonmd",
@@ -3654,6 +3669,9 @@
           },
           "nativeObject": {
             "type": "lightSwitch"
+          },
+          "callbacks": {
+            "onIsValid": "KBWNeonPlacement.OnIsValid"
           }
         }
       ],
@@ -4138,8 +4156,7 @@
       "iconSprite": "KBWRavenCreek_192",
       "placement": {
         "kind": "object",
-        "requiresFloor": true,
-        "needToBeAgainstWall": true
+        "requiresFloor": true
       },
       "tags": [
         "simonmd",
@@ -4255,6 +4272,9 @@
           },
           "nativeObject": {
             "type": "lightSwitch"
+          },
+          "callbacks": {
+            "onIsValid": "KBWNeonPlacement.OnIsValid"
           }
         }
       ],
@@ -4280,8 +4300,7 @@
       "iconSprite": "KBWRavenCreek_325",
       "placement": {
         "kind": "object",
-        "requiresFloor": true,
-        "needToBeAgainstWall": true
+        "requiresFloor": true
       },
       "tags": [
         "simonmd",
@@ -4397,6 +4416,9 @@
           },
           "nativeObject": {
             "type": "lightSwitch"
+          },
+          "callbacks": {
+            "onIsValid": "KBWNeonPlacement.OnIsValid"
           }
         }
       ],
@@ -4685,8 +4707,7 @@
       "iconSprite": "KBWRavenCreek_168",
       "placement": {
         "kind": "object",
-        "requiresFloor": true,
-        "needToBeAgainstWall": true
+        "requiresFloor": true
       },
       "tags": [
         "simonmd",
@@ -4802,6 +4823,9 @@
           },
           "nativeObject": {
             "type": "lightSwitch"
+          },
+          "callbacks": {
+            "onIsValid": "KBWNeonPlacement.OnIsValid"
           }
         }
       ],
@@ -4957,8 +4981,7 @@
       "iconSprite": "KBWRavenCreek_163",
       "placement": {
         "kind": "object",
-        "requiresFloor": true,
-        "needToBeAgainstWall": true
+        "requiresFloor": true
       },
       "tags": [
         "simonmd",
@@ -5074,6 +5097,9 @@
           },
           "nativeObject": {
             "type": "lightSwitch"
+          },
+          "callbacks": {
+            "onIsValid": "KBWNeonPlacement.OnIsValid"
           }
         }
       ],
@@ -5099,8 +5125,7 @@
       "iconSprite": "KBWRavenCreek_193",
       "placement": {
         "kind": "object",
-        "requiresFloor": true,
-        "needToBeAgainstWall": true
+        "requiresFloor": true
       },
       "tags": [
         "simonmd",
@@ -5216,6 +5241,9 @@
           },
           "nativeObject": {
             "type": "lightSwitch"
+          },
+          "callbacks": {
+            "onIsValid": "KBWNeonPlacement.OnIsValid"
           }
         }
       ],
@@ -5241,8 +5269,7 @@
       "iconSprite": "KBWRavenCreek_329",
       "placement": {
         "kind": "object",
-        "requiresFloor": true,
-        "needToBeAgainstWall": true
+        "requiresFloor": true
       },
       "tags": [
         "simonmd",
@@ -5358,6 +5385,9 @@
           },
           "nativeObject": {
             "type": "lightSwitch"
+          },
+          "callbacks": {
+            "onIsValid": "KBWNeonPlacement.OnIsValid"
           }
         }
       ],
@@ -5915,8 +5945,7 @@
       "iconSprite": "KBWRavenCreek_199",
       "placement": {
         "kind": "object",
-        "requiresFloor": true,
-        "needToBeAgainstWall": true
+        "requiresFloor": true
       },
       "tags": [
         "simonmd",
@@ -6032,6 +6061,9 @@
           },
           "nativeObject": {
             "type": "lightSwitch"
+          },
+          "callbacks": {
+            "onIsValid": "KBWNeonPlacement.OnIsValid"
           }
         }
       ],
@@ -6331,8 +6363,7 @@
       "iconSprite": "KBWRavenCreek_198",
       "placement": {
         "kind": "object",
-        "requiresFloor": true,
-        "needToBeAgainstWall": true
+        "requiresFloor": true
       },
       "tags": [
         "simonmd",
@@ -6448,6 +6479,9 @@
           },
           "nativeObject": {
             "type": "lightSwitch"
+          },
+          "callbacks": {
+            "onIsValid": "KBWNeonPlacement.OnIsValid"
           }
         }
       ],
@@ -6473,8 +6507,7 @@
       "iconSprite": "KBWRavenCreek_505",
       "placement": {
         "kind": "object",
-        "requiresFloor": true,
-        "needToBeAgainstWall": true
+        "requiresFloor": true
       },
       "tags": [
         "simonmd",
@@ -6590,6 +6623,9 @@
           },
           "nativeObject": {
             "type": "lightSwitch"
+          },
+          "callbacks": {
+            "onIsValid": "KBWNeonPlacement.OnIsValid"
           }
         }
       ],
@@ -6875,8 +6911,7 @@
       "iconSprite": "KBWRavenCreek_487",
       "placement": {
         "kind": "object",
-        "requiresFloor": true,
-        "needToBeAgainstWall": true
+        "requiresFloor": true
       },
       "tags": [
         "simonmd",
@@ -6992,6 +7027,9 @@
           },
           "nativeObject": {
             "type": "lightSwitch"
+          },
+          "callbacks": {
+            "onIsValid": "KBWNeonPlacement.OnIsValid"
           }
         }
       ],
@@ -7120,8 +7158,7 @@
       "iconSprite": "KBWRavenCreek_175",
       "placement": {
         "kind": "object",
-        "requiresFloor": true,
-        "needToBeAgainstWall": true
+        "requiresFloor": true
       },
       "tags": [
         "simonmd",
@@ -7237,6 +7274,9 @@
           },
           "nativeObject": {
             "type": "lightSwitch"
+          },
+          "callbacks": {
+            "onIsValid": "KBWNeonPlacement.OnIsValid"
           }
         }
       ],
@@ -7448,8 +7488,7 @@
       "iconSprite": "KBWRavenCreek_481",
       "placement": {
         "kind": "object",
-        "requiresFloor": true,
-        "needToBeAgainstWall": true
+        "requiresFloor": true
       },
       "tags": [
         "simonmd",
@@ -7565,6 +7604,9 @@
           },
           "nativeObject": {
             "type": "lightSwitch"
+          },
+          "callbacks": {
+            "onIsValid": "KBWNeonPlacement.OnIsValid"
           }
         }
       ],
@@ -7815,8 +7857,7 @@
       "iconSprite": "KBWRavenCreek_313",
       "placement": {
         "kind": "object",
-        "requiresFloor": true,
-        "needToBeAgainstWall": true
+        "requiresFloor": true
       },
       "tags": [
         "simonmd",
@@ -7932,6 +7973,9 @@
           },
           "nativeObject": {
             "type": "lightSwitch"
+          },
+          "callbacks": {
+            "onIsValid": "KBWNeonPlacement.OnIsValid"
           }
         }
       ],
@@ -8249,8 +8293,7 @@
       "iconSprite": "KBWRavenCreek_314",
       "placement": {
         "kind": "object",
-        "requiresFloor": true,
-        "needToBeAgainstWall": true
+        "requiresFloor": true
       },
       "tags": [
         "simonmd",
@@ -8366,6 +8409,9 @@
           },
           "nativeObject": {
             "type": "lightSwitch"
+          },
+          "callbacks": {
+            "onIsValid": "KBWNeonPlacement.OnIsValid"
           }
         }
       ],
@@ -8391,8 +8437,7 @@
       "iconSprite": "KBWRavenCreek_498",
       "placement": {
         "kind": "object",
-        "requiresFloor": true,
-        "needToBeAgainstWall": true
+        "requiresFloor": true
       },
       "tags": [
         "simonmd",
@@ -8508,6 +8553,9 @@
           },
           "nativeObject": {
             "type": "lightSwitch"
+          },
+          "callbacks": {
+            "onIsValid": "KBWNeonPlacement.OnIsValid"
           }
         }
       ],
@@ -8616,8 +8664,7 @@
       "iconSprite": "KBWRavenCreek_205",
       "placement": {
         "kind": "object",
-        "requiresFloor": true,
-        "needToBeAgainstWall": true
+        "requiresFloor": true
       },
       "tags": [
         "simonmd",
@@ -8733,6 +8780,9 @@
           },
           "nativeObject": {
             "type": "lightSwitch"
+          },
+          "callbacks": {
+            "onIsValid": "KBWNeonPlacement.OnIsValid"
           }
         }
       ],
@@ -8843,8 +8893,7 @@
       "iconSprite": "KBWRavenCreek_180",
       "placement": {
         "kind": "object",
-        "requiresFloor": true,
-        "needToBeAgainstWall": true
+        "requiresFloor": true
       },
       "tags": [
         "simonmd",
@@ -8960,6 +9009,9 @@
           },
           "nativeObject": {
             "type": "lightSwitch"
+          },
+          "callbacks": {
+            "onIsValid": "KBWNeonPlacement.OnIsValid"
           }
         }
       ],
@@ -9492,8 +9544,7 @@
       "iconSprite": "KBWRavenCreek_486",
       "placement": {
         "kind": "object",
-        "requiresFloor": true,
-        "needToBeAgainstWall": true
+        "requiresFloor": true
       },
       "tags": [
         "simonmd",
@@ -9609,6 +9660,9 @@
           },
           "nativeObject": {
             "type": "lightSwitch"
+          },
+          "callbacks": {
+            "onIsValid": "KBWNeonPlacement.OnIsValid"
           }
         }
       ],
@@ -9764,8 +9818,7 @@
       "iconSprite": "KBWRavenCreek_186",
       "placement": {
         "kind": "object",
-        "requiresFloor": true,
-        "needToBeAgainstWall": true
+        "requiresFloor": true
       },
       "tags": [
         "simonmd",
@@ -9881,6 +9934,9 @@
           },
           "nativeObject": {
             "type": "lightSwitch"
+          },
+          "callbacks": {
+            "onIsValid": "KBWNeonPlacement.OnIsValid"
           }
         }
       ],
@@ -10039,8 +10095,7 @@
       "iconSprite": "KBWRavenCreek_414",
       "placement": {
         "kind": "object",
-        "requiresFloor": true,
-        "needToBeAgainstWall": true
+        "requiresFloor": true
       },
       "tags": [
         "simonmd",
@@ -10156,6 +10211,9 @@
           },
           "nativeObject": {
             "type": "lightSwitch"
+          },
+          "callbacks": {
+            "onIsValid": "KBWNeonPlacement.OnIsValid"
           }
         }
       ],
@@ -10181,8 +10239,7 @@
       "iconSprite": "KBWRavenCreek_504",
       "placement": {
         "kind": "object",
-        "requiresFloor": true,
-        "needToBeAgainstWall": true
+        "requiresFloor": true
       },
       "tags": [
         "simonmd",
@@ -10298,6 +10355,9 @@
           },
           "nativeObject": {
             "type": "lightSwitch"
+          },
+          "callbacks": {
+            "onIsValid": "KBWNeonPlacement.OnIsValid"
           }
         }
       ],
@@ -11123,8 +11183,7 @@
       "iconSprite": "KBWRavenCreek_419",
       "placement": {
         "kind": "object",
-        "requiresFloor": true,
-        "needToBeAgainstWall": true
+        "requiresFloor": true
       },
       "tags": [
         "simonmd",
@@ -11240,6 +11299,9 @@
           },
           "nativeObject": {
             "type": "lightSwitch"
+          },
+          "callbacks": {
+            "onIsValid": "KBWNeonPlacement.OnIsValid"
           }
         }
       ],
@@ -11554,8 +11616,7 @@
       "iconSprite": "KBWRavenCreek_318",
       "placement": {
         "kind": "object",
-        "requiresFloor": true,
-        "needToBeAgainstWall": true
+        "requiresFloor": true
       },
       "tags": [
         "simonmd",
@@ -11671,6 +11732,9 @@
           },
           "nativeObject": {
             "type": "lightSwitch"
+          },
+          "callbacks": {
+            "onIsValid": "KBWNeonPlacement.OnIsValid"
           }
         }
       ],
@@ -11986,8 +12050,7 @@
       "iconSprite": "KBWRavenCreek_204",
       "placement": {
         "kind": "object",
-        "requiresFloor": true,
-        "needToBeAgainstWall": true
+        "requiresFloor": true
       },
       "tags": [
         "simonmd",
@@ -12103,6 +12166,9 @@
           },
           "nativeObject": {
             "type": "lightSwitch"
+          },
+          "callbacks": {
+            "onIsValid": "KBWNeonPlacement.OnIsValid"
           }
         }
       ],
@@ -12128,8 +12194,7 @@
       "iconSprite": "KBWRavenCreek_187",
       "placement": {
         "kind": "object",
-        "requiresFloor": true,
-        "needToBeAgainstWall": true
+        "requiresFloor": true
       },
       "tags": [
         "simonmd",
@@ -12245,6 +12310,9 @@
           },
           "nativeObject": {
             "type": "lightSwitch"
+          },
+          "callbacks": {
+            "onIsValid": "KBWNeonPlacement.OnIsValid"
           }
         }
       ],
@@ -12270,8 +12338,7 @@
       "iconSprite": "KBWRavenCreek_493",
       "placement": {
         "kind": "object",
-        "requiresFloor": true,
-        "needToBeAgainstWall": true
+        "requiresFloor": true
       },
       "tags": [
         "simonmd",
@@ -12387,6 +12454,9 @@
           },
           "nativeObject": {
             "type": "lightSwitch"
+          },
+          "callbacks": {
+            "onIsValid": "KBWNeonPlacement.OnIsValid"
           }
         }
       ],
@@ -12642,8 +12712,7 @@
       "iconSprite": "KBWRavenCreek_335",
       "placement": {
         "kind": "object",
-        "requiresFloor": true,
-        "needToBeAgainstWall": true
+        "requiresFloor": true
       },
       "tags": [
         "simonmd",
@@ -12759,6 +12828,9 @@
           },
           "nativeObject": {
             "type": "lightSwitch"
+          },
+          "callbacks": {
+            "onIsValid": "KBWNeonPlacement.OnIsValid"
           }
         }
       ],
@@ -13003,8 +13075,7 @@
       "iconSprite": "KBWRavenCreek_326",
       "placement": {
         "kind": "object",
-        "requiresFloor": true,
-        "needToBeAgainstWall": true
+        "requiresFloor": true
       },
       "tags": [
         "simonmd",
@@ -13120,6 +13191,9 @@
           },
           "nativeObject": {
             "type": "lightSwitch"
+          },
+          "callbacks": {
+            "onIsValid": "KBWNeonPlacement.OnIsValid"
           }
         }
       ],
@@ -13275,8 +13349,7 @@
       "iconSprite": "KBWRavenCreek_156",
       "placement": {
         "kind": "object",
-        "requiresFloor": true,
-        "needToBeAgainstWall": true
+        "requiresFloor": true
       },
       "tags": [
         "simonmd",
@@ -13392,6 +13465,9 @@
           },
           "nativeObject": {
             "type": "lightSwitch"
+          },
+          "callbacks": {
+            "onIsValid": "KBWNeonPlacement.OnIsValid"
           }
         }
       ],
@@ -13417,8 +13493,7 @@
       "iconSprite": "KBWRavenCreek_480",
       "placement": {
         "kind": "object",
-        "requiresFloor": true,
-        "needToBeAgainstWall": true
+        "requiresFloor": true
       },
       "tags": [
         "simonmd",
@@ -13534,6 +13609,9 @@
           },
           "nativeObject": {
             "type": "lightSwitch"
+          },
+          "callbacks": {
+            "onIsValid": "KBWNeonPlacement.OnIsValid"
           }
         }
       ],
@@ -13642,8 +13720,7 @@
       "iconSprite": "KBWRavenCreek_413",
       "placement": {
         "kind": "object",
-        "requiresFloor": true,
-        "needToBeAgainstWall": true
+        "requiresFloor": true
       },
       "tags": [
         "simonmd",
@@ -13759,6 +13836,9 @@
           },
           "nativeObject": {
             "type": "lightSwitch"
+          },
+          "callbacks": {
+            "onIsValid": "KBWNeonPlacement.OnIsValid"
           }
         }
       ],
@@ -13914,8 +13994,7 @@
       "iconSprite": "KBWRavenCreek_162",
       "placement": {
         "kind": "object",
-        "requiresFloor": true,
-        "needToBeAgainstWall": true
+        "requiresFloor": true
       },
       "tags": [
         "simonmd",
@@ -14031,6 +14110,9 @@
           },
           "nativeObject": {
             "type": "lightSwitch"
+          },
+          "callbacks": {
+            "onIsValid": "KBWNeonPlacement.OnIsValid"
           }
         }
       ],
@@ -14186,8 +14268,7 @@
       "iconSprite": "KBWRavenCreek_157",
       "placement": {
         "kind": "object",
-        "requiresFloor": true,
-        "needToBeAgainstWall": true
+        "requiresFloor": true
       },
       "tags": [
         "simonmd",
@@ -14303,6 +14384,9 @@
           },
           "nativeObject": {
             "type": "lightSwitch"
+          },
+          "callbacks": {
+            "onIsValid": "KBWNeonPlacement.OnIsValid"
           }
         }
       ],

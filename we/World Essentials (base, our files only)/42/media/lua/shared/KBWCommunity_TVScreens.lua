@@ -22,6 +22,10 @@ local SCREENS = {
     ["KBWCommunityIceShell_267"] = { "KBWCommunityIceShell_283", "KBWCommunityIceShell_299", "KBWCommunityIceShell_315" },
     ["KBWCommunityIceShell_268"] = { "KBWCommunityIceShell_284", "KBWCommunityIceShell_300", "KBWCommunityIceShell_316" },
     ["KBWCommunityIceShell_269"] = { "KBWCommunityIceShell_285", "KBWCommunityIceShell_301", "KBWCommunityIceShell_317" },
+    ["KBWCommunityTVScreens_32"] = { "KBWCommunityTVScreens_48", "KBWCommunityTVScreens_64", "KBWCommunityTVScreens_80" },
+    ["KBWCommunityTVScreens_33"] = { "KBWCommunityTVScreens_49", "KBWCommunityTVScreens_65", "KBWCommunityTVScreens_81" },
+    ["KBWCommunityTVScreens_34"] = { "KBWCommunityTVScreens_50", "KBWCommunityTVScreens_66", "KBWCommunityTVScreens_82" },
+    ["KBWCommunityTVScreens_35"] = { "KBWCommunityTVScreens_51", "KBWCommunityTVScreens_67", "KBWCommunityTVScreens_83" },
 }
 
 -- Explicit bounded cache: Kahlua weak tables do not provide reliable eviction.

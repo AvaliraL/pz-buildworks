@@ -33,10 +33,19 @@
     "media/KnoxBuildworks/definitions/68_community_blackwood_props.json",
     "media/KnoxBuildworks/definitions/69_community_monitoring_tvs.json",
     "media/KnoxBuildworks/definitions/73_kbwcb_vehicle_ramps.json",
+    "media/KnoxBuildworks/definitions/74_community_dirkies_architecture.json",
+    "media/KnoxBuildworks/definitions/75_community_tk_outdoor.json",
+    "media/KnoxBuildworks/definitions/76_community_dirkies_radiators.json",
+    "media/KnoxBuildworks/definitions/77_community_dylan_diorama.json",
+    "media/KnoxBuildworks/definitions/78_community_dylan_electronics.json",
+    "media/KnoxBuildworks/definitions/79_community_dylan_future_room_more.json",
+    "media/KnoxBuildworks/definitions/80_community_dylan_random_furniture.json",
+    "media/KnoxBuildworks/definitions/81_community_dylan_store_bar_gun.json",
+    "media/KnoxBuildworks/definitions/82_community_dylan_bookies_store.json",
+    "media/KnoxBuildworks/definitions/83_community_dylan_garden_plants.json",
+    "media/KnoxBuildworks/definitions/84_community_dylan_garden_decor.json",
     "media/KnoxBuildworks/definitions/70_kbwcb_refrigeration_tiers.json",
     "media/KnoxBuildworks/definitions/71_kbwcb_pump_sinks.json",
-    "media/KnoxBuildworks/definitions/72_kbwcb_ladders.json",
-    "media/KnoxBuildworks/definitions/74_community_dirkies_architecture.json",
-    "media/KnoxBuildworks/definitions/75_community_tk_outdoor.json"
+    "media/KnoxBuildworks/definitions/72_kbwcb_ladders.json"
   ]
 }

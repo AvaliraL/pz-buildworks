@@ -6,13 +6,13 @@
     {
       "id": "kbwcb.appliances.pump_sink.industrial",
       "translationKey": "IGUI_kbwcb_appliances_pump_sink_industrial",
-      "displayName": "Industrial Sink (Hand Pump)",
+      "displayName": "Industrial Sink (Well Water)",
       "tooltipKey": "Tooltip_KBWCB_PumpSink",
       "iconSprite": "KBWCommunityIceShell_52",
       "group": {
         "id": "kbwcb.appliances.pump_sinks",
         "translationKey": "IGUI_KBWCB_Group_PumpSinks",
-        "name": "Hand Pump Sinks",
+        "name": "Well Water Sinks",
         "level": 3
       },
       "stages": [
@@ -173,13 +173,13 @@
     {
       "id": "kbwcb.appliances.pump_sink.beige",
       "translationKey": "IGUI_kbwcb_appliances_pump_sink_beige",
-      "displayName": "Beige Sink (Hand Pump)",
+      "displayName": "Beige Sink (Well Water)",
       "tooltipKey": "Tooltip_KBWCB_PumpSink",
       "iconSprite": "KBWCommunityIceShell_65",
       "group": {
         "id": "kbwcb.appliances.pump_sinks",
         "translationKey": "IGUI_KBWCB_Group_PumpSinks",
-        "name": "Hand Pump Sinks",
+        "name": "Well Water Sinks",
         "level": 1
       },
       "stages": [
@@ -340,13 +340,13 @@
     {
       "id": "kbwcb.appliances.pump_sink.chrome",
       "translationKey": "IGUI_kbwcb_appliances_pump_sink_chrome",
-      "displayName": "Chrome Sink (Hand Pump)",
+      "displayName": "Chrome Sink (Well Water)",
       "tooltipKey": "Tooltip_KBWCB_PumpSink",
       "iconSprite": "KBWCommunityIceShell_56",
       "group": {
         "id": "kbwcb.appliances.pump_sinks",
         "translationKey": "IGUI_KBWCB_Group_PumpSinks",
-        "name": "Hand Pump Sinks",
+        "name": "Well Water Sinks",
         "level": 5
       },
       "stages": [
@@ -507,13 +507,13 @@
     {
       "id": "kbwcb.appliances.pump_sink.dark_industrial",
       "translationKey": "IGUI_kbwcb_appliances_pump_sink_dark_industrial",
-      "displayName": "Dark Industrial Sink (Hand Pump)",
+      "displayName": "Dark Industrial Sink (Well Water)",
       "tooltipKey": "Tooltip_KBWCB_PumpSink",
       "iconSprite": "KBWCommunityIceShell_60",
       "group": {
         "id": "kbwcb.appliances.pump_sinks",
         "translationKey": "IGUI_KBWCB_Group_PumpSinks",
-        "name": "Hand Pump Sinks",
+        "name": "Well Water Sinks",
         "level": 4
       },
       "stages": [
@@ -674,13 +674,13 @@
     {
       "id": "kbwcb.appliances.pump_sink.white",
       "translationKey": "IGUI_kbwcb_appliances_pump_sink_white",
-      "displayName": "White Sink (Hand Pump)",
+      "displayName": "White Sink (Well Water)",
       "tooltipKey": "Tooltip_KBWCB_PumpSink",
       "iconSprite": "KBWCommunityIceShell_49",
       "group": {
         "id": "kbwcb.appliances.pump_sinks",
         "translationKey": "IGUI_KBWCB_Group_PumpSinks",
-        "name": "Hand Pump Sinks",
+        "name": "Well Water Sinks",
         "level": 2
       },
       "stages": [

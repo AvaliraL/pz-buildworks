@@ -312,9 +312,34 @@ end
 local operations={}
 local armed=false
 local LAST_WAIT_MS=3000 -- Allow server container sync after the action completes.
+-- KBW hand-off 2026-11-30 (note 82): no progress (queue length unchanged, nothing moved) for this long ends
+-- the run, so a stuck queue can't leave the button on "Stop Taking Pinned" forever.
+local STALL_MS=10000
 local drain
-local function finish(id)
+local function refreshControls(op)
+    -- the button label is only set when the controls row is laid out (buildControl): ask for a relayout
+    ISInventoryPage.renderDirty=true
+    local loot=op and op.loot
+    if loot and loot.refreshBackpacks then pcall(loot.refreshBackpacks,loot) end
+end
+local function finish(id,reason)
+    local op=operations[id]
     operations[id]=nil
+    if op and reason~="silent" then
+        local player=op.playerObj
+        if (op.taken or 0)>0 then
+            halo(player,true,text("IGUI_BCTakePinned_Moved","Taking pinned items: %1",op.taken))
+        elseif (op.found or 0)==0 then
+            halo(player,false,text("IGUI_BCTakePinned_NoneFound","No pinned items nearby"))
+        end
+        if (op.noRoom or 0)>0 then
+            halo(player,false,text("IGUI_BCTakePinned_NoRoom","No room for %1 pinned item(s)",op.noRoom))
+        end
+        if reason=="stalled" then print("[WorldEssentials][TakePinned] stopped: no progress for "..STALL_MS.." ms") end
+        print(string.format("[WorldEssentials][TakePinned] done (%s): found %d, queued %d, moved %d, no room %d",
+            tostring(reason or "end"),op.found or 0,op.queued or 0,op.taken or 0,op.noRoom or 0))
+    end
+    if op then refreshControls(op) end
     for _ in pairs(operations) do return end
     if armed then Events.OnTick.Remove(drain);armed=false end
 end
@@ -360,36 +385,64 @@ local function step(id,op)
                 op.byRoot[root]=group;op.groups[#op.groups+1]=group
             end
             group.items[#group.items+1]=item;took=true
+            op.found=(op.found or 0)+1
         end
         if not took and instanceof(item,"InventoryContainer") then visit(op,item:getInventory()) end
         return
     end
+    -- KBW hand-off 2026-11-30 (note 82): one BATCH per source container. All of its pinned items are queued
+    -- at once, so vanilla merges consecutive transfers with the same source and destination into one
+    -- looped action (ISInventoryTransferAction:canMergeAction / checkQueueList), like Take All: one
+    -- animation, not one per item. The MP sync wait (note 76) runs once per batch.
+    local now=getTimestampMs()
     local queue=ISTimedActionQueue.getTimedActionQueue(player)
-    if queue and #queue.queue>0 then return "wait" end
-    if op.last then
-        -- MP may replace the item object and acknowledge after the action leaves the queue.
-        if op.last:getContainer()==op.dest or not op.lastSource:contains(op.last) then
-            op.last=nil;op.lastSource=nil;op.lastDone=nil
-        else
-            local now=getTimestampMs()
-            if not op.lastDone or now<op.lastDone then op.lastDone=now end
-            if now-op.lastDone<LAST_WAIT_MS then return "wait" end
-            finish(id);return
+    local qlen=queue and #queue.queue or 0
+    if op.batch then
+        local moved=0
+        for _,b in ipairs(op.batch) do
+            if b.item:getContainer()==op.dest or not b.source:contains(b.item) then moved=moved+1 end
+        end
+        if qlen~=op.lastQlen or moved~=op.lastMoved then
+            op.lastQlen=qlen;op.lastMoved=moved;op.progressAt=now
+        elseif now-(op.progressAt or now)>=STALL_MS then
+            op.taken=(op.taken or 0)+moved;finish(id,"stalled");return
+        end
+        if qlen>0 then return "wait" end
+        if moved<#op.batch then
+            -- MP may replace the item objects and acknowledge after the actions leave the queue
+            op.batchDone=op.batchDone or now
+            if now-op.batchDone<LAST_WAIT_MS then return "wait" end
+            if moved==0 then finish(id,"cancelled");return end   -- nothing arrived: cancelled or refused
+        end
+        op.taken=(op.taken or 0)+moved
+        op.batch=nil;op.batchDone=nil;op.lastQlen=nil;op.lastMoved=nil
+        op.groupIndex=op.groupIndex+1
+        return
+    end
+    if qlen>0 then return "wait" end
+    local group=op.groups[op.groupIndex]
+    if not group then finish(id,"end");return end
+    local root=group.root
+    if not allowed(root,player) or not allowed(op.dest,player) then op.groupIndex=op.groupIndex+1;return end
+    local batch,reserved={},0
+    for _,item in ipairs(group.items) do
+        local source=item:getContainer()
+        if source and canTake(item,op) and allowed(source,player) then
+            if hasRoom(op.dest,player,item,reserved) then
+                batch[#batch+1]={item=item,source=source}
+                reserved=reserved+itemWeight(item)
+            else
+                op.noRoom=(op.noRoom or 0)+1
+            end
         end
     end
-    local group=op.groups[op.groupIndex]
-    if not group then finish(id);return end
-    local item=group.items[op.itemIndex]
-    if not item then op.groupIndex=op.groupIndex+1;op.itemIndex=1;return end
-    op.itemIndex=op.itemIndex+1
-    local source=item:getContainer()
-    if not source or not canTake(item,op) or not allowed(rootContainerOf(item),player)
-        or not allowed(source,player) or not allowed(op.dest,player) then return end
-    if not hasRoom(op.dest,player,item,0) then return end
-    if queueWalkNear(rootContainerOf(item),player) then
-        ISTimedActionQueue.add(ISInventoryTransferUtil.newInventoryTransferAction(player,item,source,op.dest))
-        op.last=item;op.lastSource=source;op.lastDone=nil
+    if #batch==0 then op.groupIndex=op.groupIndex+1;return end
+    if not queueWalkNear(root,player) then op.groupIndex=op.groupIndex+1;return end
+    for _,b in ipairs(batch) do
+        ISTimedActionQueue.add(ISInventoryTransferUtil.newInventoryTransferAction(player,b.item,b.source,op.dest))
     end
+    op.queued=(op.queued or 0)+#batch
+    op.batch=batch;op.progressAt=now;op.lastQlen=nil;op.lastMoved=nil
     return "wait"
 end
 drain=function()

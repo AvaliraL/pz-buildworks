@@ -112,8 +112,7 @@
       "iconSprite": "KBWTikiTownEntertainment_0",
       "placement": {
         "kind": "object",
-        "requiresFloor": true,
-        "needToBeAgainstWall": true
+        "requiresFloor": true
       },
       "tags": [
         "tikitown",
@@ -211,6 +210,9 @@
             "canPassThrough": true,
             "blockAllSquare": false,
             "dismantable": true
+          },
+          "callbacks": {
+            "onIsValid": "KBWNeonPlacement.OnIsValid"
           }
         }
       ],
@@ -335,8 +337,7 @@
       "iconSprite": "KBWTikiTownEntertainment_10",
       "placement": {
         "kind": "object",
-        "requiresFloor": true,
-        "needToBeAgainstWall": true
+        "requiresFloor": true
       },
       "tags": [
         "tikitown",
@@ -436,6 +437,9 @@
             "canPassThrough": true,
             "blockAllSquare": false,
             "dismantable": true
+          },
+          "callbacks": {
+            "onIsValid": "KBWNeonPlacement.OnIsValid"
           }
         }
       ],
@@ -455,8 +459,7 @@
       "iconSprite": "KBWTikiTownEntertainment_2",
       "placement": {
         "kind": "object",
-        "requiresFloor": true,
-        "needToBeAgainstWall": true
+        "requiresFloor": true
       },
       "tags": [
         "tikitown",
@@ -553,6 +556,9 @@
             "canPassThrough": true,
             "blockAllSquare": false,
             "dismantable": true
+          },
+          "callbacks": {
+            "onIsValid": "KBWNeonPlacement.OnIsValid"
           }
         }
       ],
@@ -572,8 +578,7 @@
       "iconSprite": "KBWTikiTownEntertainment_3",
       "placement": {
         "kind": "object",
-        "requiresFloor": true,
-        "needToBeAgainstWall": true
+        "requiresFloor": true
       },
       "tags": [
         "tikitown",
@@ -681,6 +686,9 @@
             "canPassThrough": true,
             "blockAllSquare": false,
             "dismantable": true
+          },
+          "callbacks": {
+            "onIsValid": "KBWNeonPlacement.OnIsValid"
           }
         }
       ],
@@ -700,8 +708,7 @@
       "iconSprite": "KBWTikiTownEntertainment_6",
       "placement": {
         "kind": "object",
-        "requiresFloor": true,
-        "needToBeAgainstWall": true
+        "requiresFloor": true
       },
       "tags": [
         "tikitown",
@@ -813,6 +820,9 @@
             "canPassThrough": true,
             "blockAllSquare": false,
             "dismantable": true
+          },
+          "callbacks": {
+            "onIsValid": "KBWNeonPlacement.OnIsValid"
           }
         }
       ],

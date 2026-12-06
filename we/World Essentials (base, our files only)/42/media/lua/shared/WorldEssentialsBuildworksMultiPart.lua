@@ -57,7 +57,7 @@ function M.allowed(character,object)
     if not character or not object or object:getObjectIndex()<0 then return false end
     local sq=object:getSquare()
     if not sq or not Policy.objectAllowed(object,character) then return false end
-    if math.abs(character:getX()-sq:getX())>4 or math.abs(character:getY()-sq:getY())>4 or character:getZ()~=sq:getZ() then return false end
+    if math.abs(character:getX()-sq:getX())>4 or math.abs(character:getY()-sq:getY())>4 or math.abs(character:getZ()-sq:getZ())>1 then return false end -- a member may sit one storey up (two-storey street lights); any member of a group is at most 1 level from the square the player works on
     local locks=WorldEssentialsLocksmithProtection
     if locks and locks.shouldBlockLockedObjectDestruction(character,object) then return false end
     local power=WorldEssentialsTikitownPowerProtection

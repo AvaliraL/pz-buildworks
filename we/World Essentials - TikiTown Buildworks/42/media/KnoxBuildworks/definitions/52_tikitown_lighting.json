@@ -1460,7 +1460,7 @@
                   {
                     "rows": [
                       [
-                        "KBWTikiTownLights_17"
+                        "KBWTikiTownLights_52"
                       ]
                     ]
                   },
@@ -1478,7 +1478,7 @@
                   {
                     "rows": [
                       [
-                        "KBWTikiTownLights_17"
+                        "KBWTikiTownLights_53"
                       ]
                     ]
                   },
@@ -1605,8 +1605,7 @@
             "canPassThrough": true
           },
           "nativeObject": {
-            "type": "lightSwitch",
-            "poleSprite": "KBWTikiTownLights_17"
+            "type": "lightSwitch"
           }
         }
       ],
@@ -2014,7 +2013,6 @@
       "iconSprite": "lighting_outdoor_tterika_01_7",
       "placement": {
         "kind": "object",
-        "needToBeAgainstWall": true,
         "requiresFloor": false
       },
       "tags": [
@@ -2158,6 +2156,9 @@
           },
           "nativeObject": {
             "type": "lightSwitch"
+          },
+          "callbacks": {
+            "onIsValid": "KBWNeonPlacement.OnIsValid"
           }
         }
       ]
@@ -2362,7 +2363,7 @@
                   {
                     "rows": [
                       [
-                        "KBWTikiTownLights_16"
+                        "KBWTikiTownLights_54"
                       ]
                     ]
                   },
@@ -2380,7 +2381,7 @@
                   {
                     "rows": [
                       [
-                        "KBWTikiTownLights_16"
+                        "KBWTikiTownLights_55"
                       ]
                     ]
                   },
@@ -2398,7 +2399,7 @@
                   {
                     "rows": [
                       [
-                        "KBWTikiTownLights_16"
+                        "KBWTikiTownLights_56"
                       ]
                     ]
                   },
@@ -2416,7 +2417,7 @@
                   {
                     "rows": [
                       [
-                        "KBWTikiTownLights_16"
+                        "KBWTikiTownLights_57"
                       ]
                     ]
                   },
@@ -2543,8 +2544,7 @@
             "canPassThrough": true
           },
           "nativeObject": {
-            "type": "lightSwitch",
-            "poleSprite": "KBWTikiTownLights_16"
+            "type": "lightSwitch"
           }
         }
       ],
@@ -3661,7 +3661,7 @@
                   {
                     "rows": [
                       [
-                        "KBWTikiTownLights_16"
+                        "KBWTikiTownLights_58"
                       ]
                     ]
                   },
@@ -3679,7 +3679,7 @@
                   {
                     "rows": [
                       [
-                        "KBWTikiTownLights_16"
+                        "KBWTikiTownLights_59"
                       ]
                     ]
                   },
@@ -3697,7 +3697,7 @@
                   {
                     "rows": [
                       [
-                        "KBWTikiTownLights_16"
+                        "KBWTikiTownLights_60"
                       ]
                     ]
                   },
@@ -3715,7 +3715,7 @@
                   {
                     "rows": [
                       [
-                        "KBWTikiTownLights_16"
+                        "KBWTikiTownLights_61"
                       ]
                     ]
                   },
@@ -3842,8 +3842,7 @@
             "canPassThrough": true
           },
           "nativeObject": {
-            "type": "lightSwitch",
-            "poleSprite": "KBWTikiTownLights_16"
+            "type": "lightSwitch"
           }
         }
       ],
@@ -4049,7 +4048,7 @@
                   {
                     "rows": [
                       [
-                        "KBWTikiTownLights_16"
+                        "KBWTikiTownLights_48"
                       ]
                     ]
                   },
@@ -4067,7 +4066,7 @@
                   {
                     "rows": [
                       [
-                        "KBWTikiTownLights_16"
+                        "KBWTikiTownLights_49"
                       ]
                     ]
                   },
@@ -4085,7 +4084,7 @@
                   {
                     "rows": [
                       [
-                        "KBWTikiTownLights_16"
+                        "KBWTikiTownLights_50"
                       ]
                     ]
                   },
@@ -4103,7 +4102,7 @@
                   {
                     "rows": [
                       [
-                        "KBWTikiTownLights_16"
+                        "KBWTikiTownLights_51"
                       ]
                     ]
                   },
@@ -4230,8 +4229,7 @@
             "canPassThrough": true
           },
           "nativeObject": {
-            "type": "lightSwitch",
-            "poleSprite": "KBWTikiTownLights_16"
+            "type": "lightSwitch"
           }
         }
       ],

@@ -817,6 +817,20 @@ these on a server: electric heaters (84, 88: the switch and heat on a second cli
 the elevator ride (85: no kick or rubber-band), street light bulbs and the sledgehammer on two-storey lights (80, 94, 112,
 121: bulb change seen by a second client), Restore Window (81, 116, 120), Take Pinned (82).
 
+### 133. Addendum 2026-12-06c: no construction XP on our posters either (your 2026-12-06 rule)
+Third compare (tag `handoff-2026-12-06c-poster-xp`, on top of the second):
+https://github.com/AvaliraL/pz-buildworks/compare/handoff-2026-12-06b-ravencreek-tops-neons...handoff-2026-12-06c-poster-xp
+
+- **Your rule, as we read it from your update:** every piece with subcategory `Posters` lost `construction.xp` (Woodwork 10): the
+  2 TikiTown 23 and 4 TikiTown 25 posters and the 7 `raven_07` posters. Pieces in other subcategories kept their XP (statues,
+  wall shelves, chalkboard, speakers, neon signs). Time, sounds, skill requirements and cost are unchanged.
+- **Applied to ours:** 5 Community pieces in two files lose the `xp` key (Woodwork 5) and nothing else: `77_community_dylan_diorama.json`
+  (Apollo 11 Board, Blue Information Board, Mars Surface Poster, Mars and Mankind Poster) and
+  `82_community_dylan_bookies_store.json` (Store Notice Poster). Your TikiTown posters, the Cosplay Squid Poster (file 68) and the
+  `raven_07` posters already had no XP, so they are unchanged.
+- **Build step:** `name_tooltip_pass.strip_poster_xp` (called from `apply`, so every builder and the test bundle get it).
+- Built and checked; not tested in game.
+
 ### Summary by submod
 
 **Community** (NEW files 76-84: 248 buildables)

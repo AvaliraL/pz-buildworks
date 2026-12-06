@@ -330,6 +330,12 @@ def write_keys(bs):
         _sel._insert_json_lines(dst, [(b["translationKey"], b["displayName"])])
     except Exception as e:
         print("WARN: elevator IG_UI key not re-inserted:", repr(e))
+    # (2026-12-06b) same for the counter-top name keys of raven_05 (simonmd_countertops.export_defs_to_expansion)
+    try:
+        import simonmd_countertops as _sct
+        _sct.insert_expansion_keys()
+    except Exception as e:
+        print("WARN: counter-top IG_UI keys not re-inserted:", repr(e))
     json.dump(keys, open(os.path.join(OUT_DIR, "IG_UI_vegetation_EN.json"), "w", encoding="utf-8"), indent=1,
               ensure_ascii=False)
     return len(add), len(keys) - len(add)

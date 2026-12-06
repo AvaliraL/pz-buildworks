@@ -785,6 +785,27 @@ Follow-up alone: https://github.com/AvaliraL/pz-buildworks/compare/we-baseline-2
 ## Hand-off 2026-12-06 (tag `handoff-2026-12-06-dylan-store-garden-lights`)
 Compare: https://github.com/AvaliraL/pz-buildworks/compare/we-baseline-2026-12-06...handoff-2026-12-06-dylan-store-garden-lights
 
+### 132. Addendum 2026-12-06b: custom counter tops and neon strip light colours now in the Expansion
+Second compare (tag `handoff-2026-12-06b-ravencreek-tops-neons`, on top of the first; new baseline `we-baseline-2026-12-06b` = your
+2026-12-06 files plus two more files we now track, exactly as you ship them):
+https://github.com/AvaliraL/pz-buildworks/compare/we-baseline-2026-12-06b...handoff-2026-12-06b-ravencreek-tops-neons
+
+This replaces the "held" item of the first compare. Three files, all yours, all additions or value changes only:
+- `raven_05_simonmd_countertops.json`: your 4 marble tops are untouched. 13 custom-texture tops are added (notes 115, 119, 122, 127):
+  almond granite, azul, babylon, bamboo, bardiglio, basalt, cloudy quartz, fantastico, gray granite, green, red, stringy marble,
+  white marble. Same scheme as yours: ids `worldessentials.simonmd.countertop_<slug>`, group `worldessentials.simonmd.countertop_marble`
+  ("Marble Counter Tops", levels 5-17 after your 1-4), keys `IGUI_WESimon_countertop_<slug>`, tooltip `Tooltip_KBWCB_CounterTop`,
+  callbacks `KBWRavenCreekCounterTop.OnIsValid / OnCreate`. They use tiles 96-511 of `KBWRavenCreekTops`, which is already in the
+  first compare (together with the Lua mapping, `CCOUNT = 13`). No manifest change (your manifest already lists `raven_05`).
+- `Translate/EN/IG_UI.json`: 13 name keys (`IGUI_WESimon_countertop_<slug>`); the group key is yours.
+- `kbwravencreek.tiles`: only `lightR` / `lightG` / `lightB` change, on 110 tiles (neon strips and signs 311-336, neon wall lights
+  154-205, colour copies 409-422 and 478-495; notes 125, 127: the lantern rule, pink 255/40/140). Every other byte is your file
+  (checked: it parses and re-serialises to your exact bytes, and apart from these values it equals ours). Art, pack, depth maps
+  and tile indexes are unchanged.
+
+Tested like the rest: confirmed in game in single player (test bundle), not on a server. The build step is
+`simonmd_countertops.export_defs_to_expansion` and `neon_placement.export_tiles_to_expansion` (run by `build_simonmd_mod.py`).
+
 **Baseline:** your 2026-12-06 update (Steam manifest 9064544845109447764). It removed the Woodwork XP from every poster
 (TikiTown 23 / 25, Expansion `raven_07_simonmd_decor.json`) and newly tracks `raven_07_simonmd_decor.json` and
 `KBWRavenCreek_CounterTops.lua` in the Expansion. Our sources already carry your poster change. You merged none of notes
@@ -826,12 +847,11 @@ the elevator ride (85: no kick or rubber-band), street light bulbs and the sledg
   `manifest.json` and one key in `IG_UI.json`. Tileset `KBWRavenCreekElevator` (8173).
 - `KBWRavenCreek_CounterTops.lua` (our change on top of your file, 64 lines; notes 93, 115, 119, 122) and the NEW tileset
   `KBWRavenCreekTops` (8172, 512 tiles): marble tops now show on other packs' counters, and the tileset already holds 13 more
-  textures (see "Not in this compare" below).
+  textures (their buildables are in the addendum, note 132).
 - `raven_07_simonmd_decor.json`: 42 neon strips and signs get the neon placement validator (96), your formatting kept.
   NEW `KBWNeonPlacement.lua` (identical file in Community, TikiTown and the Expansion).
-- **Not in this compare (held, needs your OK, nothing broken without it):** the 13 custom counter top buildables (notes 115, 119,
-  122, 127: our `05_simonmd_countertops.json` lines and their names; your `raven_05`) and the neon strip light colours (125, 127:
-  `lightR/G/B` in `kbwravencreek.tiles`, which is your file). Both live only in our held Raven Creek submod for now.
+- **In the addendum compare (note 132):** the 13 custom counter top buildables (`raven_05`, notes 115, 119, 122, 127) and the neon strip
+  light colours (`lightR/G/B` in your `kbwravencreek.tiles`, notes 125, 127).
 
 **World Essentials base (WE-owned files)**
 - NEW `WorldEssentialsYogaAids.lua` (client, 83, 130): gym mats and the Community floor mats count as a yoga mat (Lifestyle: Hobbies).

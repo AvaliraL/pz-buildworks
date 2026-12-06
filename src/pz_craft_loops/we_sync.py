@@ -68,6 +68,29 @@ WE_RAMP_FILES = ["42/media/lua/client/KBWCommunity_RampRemove.lua",
                  "42/media/lua/shared/KBWCommunity_RampRecovery.lua"]
 
 
+WE_STEAM_MODS = r"C:\Program Files (x86)\Steam\steamapps\workshop\content\108600\3733324672\mods"
+EXPANSION_SUBMOD = "World Essentials - Knox Buildworks Expansion (our files only)"
+EXPANSION_STEAM = "World Essentials - Knox Buildworks Expansion"
+
+
+def track_expansion_file(rel, log_lines):
+    """Start / keep tracking one of WE's own Knox Buildworks Expansion files (2026-12-06b: raven_05 counter tops,
+    kbwravencreek.tiles). Makes sure upstream/<Expansion>/<rel> holds WE's file exactly as installed (copied once,
+    never overwritten: a refresh of upstream/ is a deliberate step after a WE update; a difference is reported),
+    and returns the Steam path of WE's file, which the exporters read and patch into work/. Never writes Steam."""
+    src = os.path.join(WE_STEAM_MODS, EXPANSION_STEAM, rel)
+    if not os.path.isfile(src):
+        raise RuntimeError("WE file missing: %s" % src)
+    up = os.path.join(UPSTREAM, EXPANSION_SUBMOD, rel)
+    if not os.path.isfile(up):
+        os.makedirs(os.path.dirname(up), exist_ok=True)
+        shutil.copy2(src, up)
+        log_lines.append("  upstream/ now tracks WE's %s" % rel)
+    elif _sha(up) != _sha(src):
+        log_lines.append("  WARN: upstream/ copy of %s differs from the installed WE file: refresh upstream/ (WE updated?)" % rel)
+    return src
+
+
 def _same_json(a, b):
     """True when two .json files hold identical data (formatting-only differences ignored)."""
     import json

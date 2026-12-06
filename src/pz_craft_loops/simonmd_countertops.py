@@ -424,6 +424,69 @@ def export_to_expansion(built_mod_root, log):
         shutil.copy2(os.path.join(built_mod_root, f), d)
     log.append("  Expansion work copy: %s (%d changed lines vs WE's file) + %d tops-tileset files; mod.info lines for the dev: %s"
                % (LUA_NAME, changed, len(files), "; ".join(modinfo_lines())))
+    export_defs_to_expansion(built_mod_root, log)
+
+
+EXP_DEF_REL = os.path.join("42", "media", "KnoxBuildworks", "definitions", "raven_05_simonmd_countertops.json")
+EXP_IG_UI_REL = os.path.join("42", "media", "lua", "shared", "Translate", "EN", "IG_UI.json")
+
+
+def expansion_keys():
+    """[(translation key, text)] of every counter-top buildable (the group key is WE's already)."""
+    return [(b["translationKey"], b["displayName"]) for b in build()]
+
+
+def insert_expansion_keys(log=None):
+    """Insert our counter-top name keys into the Expansion work copy's IG_UI.json (WE's layout, only the missing
+    keys). knox_vegetation.write_keys rewrites that file from WE's and calls this again."""
+    import simonmd_elevators as sel
+    n = sel._insert_json_lines(os.path.join(WORK_EXP, EXP_IG_UI_REL), expansion_keys())
+    if log is not None:
+        log.append("  Expansion IG_UI: %d counter-top keys added" % n)
+    return n
+
+
+def export_defs_to_expansion(built_mod_root, log):
+    """WE's own raven_05_simonmd_countertops.json (tracked since the 2026-12-06b baseline addendum) + our buildables
+    that WE does not have yet (the custom-texture tops, notes 115 / 119 / 122 / 127), plus their IG_UI name keys.
+    WE keeps our ids (worldessentials.simonmd.countertop_<slug>), the group worldessentials.simonmd.countertop_marble
+    and the key scheme IGUI_WESimon_countertop_<slug>, so ours are added as they are. WE's own 4 entries stay
+    exactly as WE ships them (a difference to ours is reported, not applied); the file keeps WE's layout (CRLF,
+    1-space indent, no trailing newline), checked by round-tripping WE's file unchanged."""
+    import we_sync
+    src = we_sync.track_expansion_file(EXP_DEF_REL, log)
+    raw = open(src, "rb").read().decode("utf-8")
+    doc = json.loads(raw)
+    fmt = None
+    for indent in (1, 2):
+        for tail in ("", "\r\n"):
+            for ea in (False, True):
+                if json.dumps(doc, indent=indent, ensure_ascii=ea).replace("\n", "\r\n") + tail == raw:
+                    fmt = (indent, ea, tail)
+    assert fmt is not None, "WE raven_05 formatting changed; adjust export"
+    ours = json.load(open(os.path.join(built_mod_root, "42", "media", "KnoxBuildworks", "definitions",
+                                       os.path.basename(OUT)), encoding="utf-8"))["buildables"]
+    we_by_id = {b["id"]: b for b in doc["buildables"]}
+    merged, added, differ = [], 0, []
+    for b in ours:
+        if b["id"] in we_by_id:
+            if we_by_id[b["id"]] != b:
+                differ.append(b["id"])
+            merged.append(we_by_id[b["id"]])
+        else:
+            merged.append(b)
+            added += 1
+    missing = [i for i in we_by_id if i not in {b["id"] for b in ours}]
+    assert not missing, "WE has counter tops we no longer build: %s" % missing
+    doc["buildables"] = merged
+    out = json.dumps(doc, indent=fmt[0], ensure_ascii=fmt[1]).replace("\n", "\r\n") + fmt[2]
+    dst = os.path.join(WORK_EXP, EXP_DEF_REL)
+    os.makedirs(os.path.dirname(dst), exist_ok=True)
+    open(dst, "wb").write(out.encode("utf-8"))
+    n_key = insert_expansion_keys()
+    log.append("  Expansion work copy: raven_05_simonmd_countertops.json (WE's %d + %d of ours = %d; WE entries differing "
+               "from ours, kept as WE's: %s), IG_UI keys added: %d"
+               % (len(we_by_id), added, len(merged), differ or "none", n_key))
 
 
 def main():

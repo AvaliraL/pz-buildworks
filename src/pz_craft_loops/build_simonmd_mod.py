@@ -170,6 +170,10 @@ def main():
         _np.export_to_expansion(out)
     except Exception as e:
         out.append("WARN: neon export to the Expansion work copy failed: %r" % (e,))
+    try:      # 2026-12-06b: neon light colours into WE's own kbwravencreek.tiles
+        _np.export_tiles_to_expansion(os.path.join(mod42, "media"), out)
+    except Exception as e:
+        out.append("WARN: neon light colours to the Expansion work copy failed: %r" % (e,))
     out.append("translations: %d names, %d tooltips" % (len(ig), len(tooltips)))
     open(LOG, "w", encoding="utf-8").write("\n".join(out) + "\n")
     print("done", len(built), "buildables,", len(manifest), "defs")

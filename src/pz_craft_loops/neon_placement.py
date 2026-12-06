@@ -79,6 +79,61 @@ def patch_buildables(builds):
     return n
 
 
+TILES_REL = os.path.join("42", "media", "kbwravencreek.tiles")
+LIGHT_PROPS = (b"lightR", b"lightG", b"lightB")
+
+
+def export_tiles_to_expansion(built_media, log):
+    """Neon light colours (notes 125 / 127) into WE's own kbwravencreek.tiles (WE's copy of our KBWRavenCreek
+    tileset, tracked since the 2026-12-06b baseline addendum). Starts from WE's installed file and changes ONLY the
+    lightR / lightG / lightB values of tiles whose property list is otherwise identical to ours; everything else stays
+    byte for byte WE's. Tiles that differ in any other way are reported, not touched. built_media = our build's
+    42/media folder. Returns (tiles changed, tiles differing in other ways)."""
+    import struct
+    import kbw_tilepatch as k
+    import we_sync
+    src = we_sync.track_expansion_file(TILES_REL, log)
+    raw = open(src, "rb").read()
+
+    def ser(ver, ts, order):
+        return b"tdef" + struct.pack("<ii", ver, len(order)) + b"".join(k._ser_tileset(ts[n]) for n in order)
+    ver, wts, order = k._parse(raw)
+    assert ser(ver, wts, order) == raw, "kbw_tilepatch does not round-trip WE's kbwravencreek.tiles"
+    _v, ots, _o = k._parse(open(os.path.join(built_media, "kbwravencreek.tiles"), "rb").read())
+    changed, other = 0, []
+    for n in order:
+        wt, ot = wts[n], ots.get(n)
+        if ot is None or wt[2:6] != ot[2:6]:
+            other.append((n.decode(), "tileset layout differs"))
+            continue
+        for i in range(wt[5]):
+            if wt[6][i] == ot[6][i]:
+                continue
+            if [a for a, _b in wt[6][i]] != [a for a, _b in ot[6][i]]:
+                other.append((n.decode(), i, "property list differs"))
+                continue
+            new, hit = [], False
+            for (a, wv), (_a, ov) in zip(wt[6][i], ot[6][i]):
+                if wv != ov and a in LIGHT_PROPS:
+                    new.append((a, ov))
+                    hit = True
+                else:
+                    new.append((a, wv))
+                    if wv != ov:
+                        other.append((n.decode(), i, a.decode()))
+            if hit:
+                wt[6][i] = new
+                changed += 1
+    out = ser(ver, wts, order)
+    k._parse(out)
+    dst = os.path.join(WORK_EXP, TILES_REL)
+    os.makedirs(os.path.dirname(dst), exist_ok=True)
+    open(dst, "wb").write(out)
+    log.append("  Expansion work copy: kbwravencreek.tiles (WE's file + light colours of %d tiles; %d size delta; "
+               "tiles differing from ours in other ways, untouched: %s)" % (changed, len(out) - len(raw), other or "none"))
+    return changed, other
+
+
 def _tiles(node, out):
     if isinstance(node, str):
         out.add(node)

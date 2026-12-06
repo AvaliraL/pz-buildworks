@@ -2,7 +2,9 @@
 """Name + tooltip pass for the Community and TikiTown buildables (2026-11-02).
 
 Applied at build time by build_community_mod.py, build_tikitown_mod.py and
-build_merged_test_mod.py, so the source deliverables stay untouched.
+build_merged_test_mod.py (and build_simonmd_mod.py), so the source deliverables stay untouched.
+POSTERS - strip_poster_xp() (called from apply) removes construction.xp from every piece whose
+         subcategory is "Posters", the rule WE applied in its 2026-12-06 update (2026-12-06c).
 
 NAMES  - fixes by rule (doubled words, raw sheet names, cross-pack duplicates) and by id (pieces
          identified from their art). IG_UI must be written from the final displayName.
@@ -326,10 +328,39 @@ def tooltip_for(b):
     return key, text[0].upper() + text[1:]
 
 
+def is_poster(b):
+    """WE's criterion (2026-12-06 update): subcategory "Posters". WE removed the construction XP from
+    every piece in that subcategory (TikiTown 23 / 25 posters, Expansion raven_07 posters) and kept it on
+    statues, wall shelves, chalkboards, speakers etc."""
+    return (b.get("subcategory") or "").strip().lower() == "posters"
+
+
+def strip_poster_xp(buildables, report=None):
+    """Remove construction.xp (only the xp key) from every stage of each poster piece, in place.
+    Idempotent. Called from apply(), so build_community_mod / build_tikitown_mod / build_simonmd_mod /
+    build_merged_test_mod all get it. Returns the number of pieces changed."""
+    n = 0
+    for b in buildables:
+        if not is_poster(b):
+            continue
+        changed = False
+        for st in b.get("stages") or []:
+            con = st.get("construction")
+            if isinstance(con, dict) and "xp" in con:
+                del con["xp"]
+                changed = True
+        if changed:
+            n += 1
+            if report is not None:
+                report.append("xp    %s: construction.xp removed (poster)" % b.get("id"))
+    return n
+
+
 def apply(buildables, tooltip_table, report=None):
     """Fix names + tooltipKeys in place; add our tooltip texts to tooltip_table.
     Returns (renamed, retooled) counts."""
     renamed = retooled = 0
+    strip_poster_xp(buildables, report)
     for b in buildables:
         new = fix_name(b)
         if new and new != b.get("displayName"):

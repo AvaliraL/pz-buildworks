@@ -556,6 +556,11 @@ def write_overlay_assets(media_dir, common_media_dir=None):
             add(copy_name, ImageOps.mirror(im), props)
         else:
             add(copy_name, im, props, src_name)
+    # Emblem neon signs (note 123, withdrawn: tikitown_xc3_neon.ENABLED is False): generated art, indexes 11..14 APPENDED to the same tileset
+    import tikitown_xc3_neon as xc3
+    xc3_unlit, xc3_lit = xc3.tile_defs()
+    for copy_name, im, props in xc3_unlit:
+        add(copy_name, im, props)
     # tterika lights (file 52): own tilesets KBWTikiTownLights + KBWTikiTownLights_on (lit art at the
     # same index), no streetlight flag, BlocksPlacement outdoors (tikitown_lighting). APPENDED last.
     import tikitown_lighting as tl
@@ -577,6 +582,16 @@ def write_overlay_assets(media_dir, common_media_dir=None):
     # KBWTikiTownNewburbsOverlays1..2. APPENDED last; depth = the wall preset of their attach flag.
     for copy_name, im, props in generated_tiles():
         add(copy_name, im, props)
+    # lit twins of the emblem signs: new tileset KBWTikiTownEntertainment_on, APPENDED last
+    for copy_name, im, props in xc3_lit:
+        add(copy_name, im, props)
+    # bar cladding low panel (note 126): fixed copies of tikitown_furniture_02 41 / 40, own depth. APPENDED last.
+    import tikitown_bar_cladding as bcl
+    k._extract_from_pack(_TIKITOWN_PACK, bcl.src_names(), cache)
+    bcl_art = {}
+    for i, n in bcl.SRC.items():
+        bcl_art[i] = bcl.fix_art(i, Image.open(os.path.join(cache, "%s_%d.png" % (bcl.SHEET, n))).convert("RGBA"))
+        add(bcl.copy_sprite(i), bcl_art[i], [])
     assert len({n for n, _im in tiles}) == len(tiles), "duplicate copied sprite names"
     npages, ntiles, size = _write_pack_multi(
         os.path.join(media_dir, "texturepacks", OVERLAY_PACK + ".pack"), tiles)
@@ -603,8 +618,12 @@ def write_overlay_assets(media_dir, common_media_dir=None):
             tsn, _sep, idx = sprite.rpartition("_")
             art.setdefault(tsn, {})[int(idx)] = im
         for tsn in OWN_DEPTH_TILESETS:
+            if tsn not in tilesets:          # KBWTikiTownEntertainment_on: only the (removed) emblem signs used it
+                continue
             nfill = write_own_depth(common_media_dir, tsn, tilesets[tsn], art[tsn])
             print("own depth %s: %d tiles, %d overhanging art px filled" % (tsn, len(tilesets[tsn]), nfill))
+    if common_media_dir:
+        print("bar cladding depth: %d art px filled" % bcl.write_depth(common_media_dir, bcl_art))
     print("wall overlay tiles: %d tiles in %d tilesets (%s), %d pages, pack %.1f MB; depth assignments %d" % (
         ntiles, len(parsed), ", ".join("%s=%d" % (n.decode(), t[5]) for n, t in parsed.items()),
         npages, size / 1048576.0, ndepth))
@@ -634,7 +653,7 @@ _PRESET_PNG = r"C:\Program Files (x86)\Steam\steamapps\common\ProjectZomboid\med
 # with no depth are hidden. So these copies get their OWN depth texture DEPTH_<tileset>.png: each
 # cell = its wall preset, plus the preset's wall plane (least-squares fit, about 0.5 / 255 error)
 # extended under every art pixel outside the slab. No preset assignment for them.
-OWN_DEPTH_TILESETS = ("KBWTikiTownEntertainment",)
+OWN_DEPTH_TILESETS = ("KBWTikiTownEntertainment", "KBWTikiTownEntertainment_on")
 
 
 def _plane(cell):
@@ -684,6 +703,75 @@ def write_own_depth(common_media_dir, tsname, by_index, images, cols=8):
     return filled
 
 
+# Glass walls (file 26, user 2026-11-24: a glass window drew over a pallet and a work-light pole
+# standing in front of it). They use Drazion's own tikitown_walls_commercial_01..05 sprites, and his
+# pack assigns depth only to tiles 0-3 of each sheet. The other blocks of 8 repeat the same roles
+# (+0 WindowW, +1 WindowN, +2 corner, +3 WallSE; 8 / 9 door walls; 24-26 see-through walls) with no
+# depth, so they drew flat over everything in front. Each tile our file 26 uses gets the vanilla wall
+# preset for its flags, the presets vanilla uses for walls_commercial_01 (doors: _2 / _3).
+# The same gap (audit _glass_depth_audit.py): file 51's storefront glass walls (walls_commercial_tterika_*,
+# 288 of 336 sprites with no depth anywhere) and file 34's Newburbs windows (18 of 26).
+GLASS_SHEETS = (["tikitown_walls_commercial_0%d" % i for i in range(1, 6)]
+                + ["walls_commercial_tterika_0%d" % i for i in (1, 2, 3, 4, 5, 7, 8)]
+                + ["tikitown_newburbs_windows_01"])
+GLASS_DEFINITIONS = ["26_tikitown_glass.json", "26_tikitown_glass_accurate.json",
+                     "51_tikitown_commercial_glass_walls.json",
+                     "34_tikitown_newburbs_windows.json", "34_tikitown_newburbs_windows_accurate.json"]
+_GLASS_SPRITE_RE = r"(?:tikitown_walls_commercial_0[1-5]|walls_commercial_tterika_0[1-8]|tikitown_newburbs_windows_01)_\d+"
+_GLASS_PRESET = [(b"DoorWallW", "preset_depthmaps_01_2"), (b"DoorWallN", "preset_depthmaps_01_3"),
+                 (b"DoorWallWTrans", "preset_depthmaps_01_2"), (b"DoorWallNTrans", "preset_depthmaps_01_3"),
+                 (b"CornerNorthWall", "preset_depthmaps_01_6"),
+                 (b"WallNWTrans", "preset_depthmaps_01_6"), (b"WallNW", "preset_depthmaps_01_6"),
+                 (b"WallSE", "preset_depthmaps_01_7"),
+                 (b"WindowW", "preset_depthmaps_01_4"), (b"WallWTrans", "preset_depthmaps_01_4"),
+                 (b"WallW", "preset_depthmaps_01_4"),
+                 (b"WindowN", "preset_depthmaps_01_5"), (b"WallNTrans", "preset_depthmaps_01_5"),
+                 (b"WallN", "preset_depthmaps_01_5")]
+
+
+def glass_depth_assignments(definition_paths, drazion_assigned):
+    """{sprite: preset} for the Drazion glass-wall / window sprites the GLASS_DEFINITIONS use that have
+    a wall flag and no depth of Drazion's. Sprites with no wall flag (decor layers) are left alone."""
+    import re
+    import kbw_tilepatch as k
+    import json
+    pat = re.compile(_GLASS_SPRITE_RE)
+    faces = {}                                   # sprite -> faces it is built on (W / N)
+    for path in definition_paths:
+        for b in json.load(open(path, encoding="utf-8-sig"))["buildables"]:
+            for st in b.get("stages", []):
+                for face, fd in ((st.get("geometry") or {}).get("faces") or {}).items():
+                    for layer in fd.get("layers", []):
+                        for row in layer.get("rows", []):
+                            for cell in row:
+                                if isinstance(cell, str) and pat.fullmatch(cell):
+                                    faces.setdefault(cell, set()).add(face)
+    _v, ts, _o = k._parse(open(k._TIKITOWN_TILES, "rb").read())
+    out = {}
+    for name in sorted(faces):                   # icon-only sprites are never placed: skipped
+        if name in drazion_assigned:
+            continue
+        sheet, idx = name.rsplit("_", 1)
+        props = {kk for kk, _vv in ts[sheet.encode()][6][int(idx)]}
+        preset = None
+        for flag, p in _GLASS_PRESET:
+            if flag in props:
+                preset = p
+                break
+        if not preset and len(faces[name]) == 1:
+            # no direction flag (Tterika's N glass walls carry only WindowLocked; Newburbs window
+            # objects; flagless frame pieces): the face it is built on decides. Window objects take
+            # vanilla's window depth, like fixtures_windows_01; everything else the wall preset.
+            face = list(faces[name])[0]
+            if sheet == "tikitown_newburbs_windows_01" and b"WindowLocked" in props:
+                preset = {"W": "fixtures_windows_01_0", "N": "fixtures_windows_01_1"}.get(face)
+            else:
+                preset = {"W": "preset_depthmaps_01_4", "N": "preset_depthmaps_01_5"}.get(face)
+        if preset:
+            out[name] = preset
+    return out
+
+
 def _write_depth_assignments(common_media_dir, tilesets, source_of=None, explicit=None):
     """<common_media_dir>/tileDepthTextureAssignments.txt for every copied tile with a wall role.
     source_of: copy sprite -> pack sprite, to reuse Drazion's own assignment where it has one.
@@ -716,11 +804,22 @@ def _write_depth_assignments(common_media_dir, tilesets, source_of=None, explici
                 preset = explicit[name]
             if preset:
                 lines.append("    %s = %s," % (name, preset))
+    # Drazion glass-wall / window sprites (see GLASS_SHEETS), from the project's TikiTown definitions
+    glass_defs = [os.path.join(r"c:\Users\josep\Kiro\zomboid\tikitown", f) for f in GLASS_DEFINITIONS]
+    glass_defs = [f for f in glass_defs if os.path.isfile(f)]
+    if glass_defs:
+        if not dz and os.path.isfile(p):
+            for line in open(p, encoding="utf-8", errors="replace"):
+                m = line.strip().rstrip(",").split("=")
+                if len(m) == 2:
+                    dz[m[0].strip()] = m[1].strip()
+        for name, preset in sorted(glass_depth_assignments(glass_defs, dz).items()):
+            lines.append("    %s = %s," % (name, preset))
     out = os.path.join(common_media_dir, DEPTH_ASSIGNMENTS)
     if os.path.isfile(out):
         # ours from an earlier build is fine to replace; anything else must be merged by hand
         names = [l.split("=")[0].strip() for l in open(out, encoding="utf-8") if "=" in l and "VERSION" not in l]
-        foreign = [n for n in names if not n.startswith(tuple(tilesets))]
+        foreign = [n for n in names if not n.startswith(tuple(tilesets) + tuple(GLASS_SHEETS))]
         if foreign:
             raise RuntimeError("%s holds other entries (%s); merge instead of overwriting" % (out, foreign[:3]))
     open(out, "w", encoding="utf-8").write(

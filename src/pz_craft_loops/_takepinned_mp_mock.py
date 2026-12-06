@@ -60,8 +60,13 @@ local dest = Container("inv")
 local page = { inventoryPane = { inventory = dest } }
 function getPlayerInventory() return page end
 local queue = { queue = {} }
+MAXQ = 0
 ISTimedActionQueue = { getTimedActionQueue = function() return queue end,
-    add = function(a) queue.queue[#queue.queue + 1] = a end }
+    add = function(a) queue.queue[#queue.queue + 1] = a; if #queue.queue > MAXQ then MAXQ = #queue.queue end end }
+ISInventoryPage = {}
+HALO = {}
+HaloTextHelper = { addGoodText = function(_, m) HALO[#HALO + 1] = "+" .. m end,
+                   addBadText = function(_, m) HALO[#HALO + 1] = "-" .. m end }
 ISInventoryTransferUtil = { newInventoryTransferAction = function(_, item, src, dst)
     return { item = item, src = src, dst = dst } end }
 
@@ -71,7 +76,7 @@ function runTick()
     T = T + 16
     -- the current action finishes this tick (client side)
     local a = queue.queue[1]
-    if a then
+    if a and MODE ~= "stall" then              -- "stall": the action never finishes
         table.remove(queue.queue, 1)
         if MODE == "sp" then a.src:remove(a.item); a.dst:add(a.item)
         elseif MODE == "mp" then pendingSync[#pendingSync + 1] = { a = a, at = T + SYNC_TICKS * 16 } end
@@ -92,7 +97,8 @@ function setup(n)
     for _ = 1, n do src:add(Item()) end
     return { backpacks = { { inventory = src } }, getIsVisible = function() return true end }, src
 end
-function reset() dest.list = {}; queue.queue = {}; pendingSync = {}; for f in pairs(ticks) do ticks[f] = nil end end
+function reset() dest.list = {}; queue.queue = {}; pendingSync = {}; MAXQ = 0; HALO = {}
+    for f in pairs(ticks) do ticks[f] = nil end end
 function destCount() return #dest.list end
 '''
 
@@ -107,7 +113,7 @@ return function(mode, n)
         runTick()
         if not BC_TakePinned.isRunning(0) and not stoppedAt then stoppedAt = getTimestampMs() - t0 end
     end
-    return destCount(), #src.list, stoppedAt or -1
+    return destCount(), #src.list, stoppedAt or -1, MAXQ, table.concat(HALO, " | ")
 end
 '''
 
@@ -119,7 +125,10 @@ def run(path, mode, n=8):
     return L.execute(DRIVER)(mode, n)
 
 
+# 2026-11-30 (note 82): UP = WE's shipped file (note 76 merged), WK = our batch fix. maxq = the most
+# transfers queued at once (8 = one batch for the 8 items: vanilla can merge them into one action).
 for label, path in (("WE upstream", UP), ("work fix   ", WK)):
-    for mode in ("sp", "mp", "cancel"):
-        moved, left, stop = run(path, mode)
-        print("%s  %-6s moved %d of 8, left at source %d, run ended after %d ms" % (label, mode, moved, left, stop))
+    for mode, n in (("sp", 8), ("mp", 8), ("cancel", 8), ("stall", 8), ("sp", 0)):
+        moved, left, stop, maxq, halo = run(path, mode, n)
+        print("%s  %-6s n=%d  moved %d, left %d, ended after %5d ms, maxq %d, messages: %s"
+              % (label, mode, n, moved, left, stop, maxq, halo or "-"))

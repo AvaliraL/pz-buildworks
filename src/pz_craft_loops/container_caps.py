@@ -558,18 +558,22 @@ local function groupMembers(object)
     if not square then return nil end
     local cell = getCell()
     local list = { object }
-    local x0, y0, z = square:getX(), square:getY(), square:getZ()
-    for dx = -RANGE, RANGE do
-        for dy = -RANGE, RANGE do
-            local sq = cell:getGridSquare(x0 + dx, y0 + dy, z)
-            if sq then
-                local objects = sq:getObjects()
-                for index = 0, objects:size() - 1 do
-                    local other = objects:get(index)
-                    if other ~= object and other:hasModData() then
-                        local okey = other:getModData().KBW
-                        if type(okey) == "table" and okey.groupId == kbw.groupId then
-                            list[#list + 1] = other
+    local x0, y0, z0 = square:getX(), square:getY(), square:getZ()
+    -- one level either way: the head of a two-storey street / traffic light sits a storey above its
+    -- pole (user, in game 2026-12: the sledgehammer only took the bottom half)
+    for dz = -1, 1 do
+        for dx = -RANGE, RANGE do
+            for dy = -RANGE, RANGE do
+                local sq = cell:getGridSquare(x0 + dx, y0 + dy, z0 + dz)
+                if sq then
+                    local objects = sq:getObjects()
+                    for index = 0, objects:size() - 1 do
+                        local other = objects:get(index)
+                        if other ~= object and other:hasModData() then
+                            local okey = other:getModData().KBW
+                            if type(okey) == "table" and okey.groupId == kbw.groupId then
+                                list[#list + 1] = other
+                            end
                         end
                     end
                 end
@@ -716,15 +720,25 @@ local function installDestroy()
         end
         local result = originalComplete(self)
         if result and members then
-            for index = 2, #members do
+            -- index 1 is the clicked tile: vanilla already handled it, EXCEPT when the tile carries a
+            -- sprite grid whose other parts are not where the grid expects them. Then the engine only
+            -- warns "Failed to find all parts of a multi-tile object!" and removes nothing (note 121:
+            -- street light heads built on a stale definition), so it is retried below like the rest.
+            -- On a client the server runs this wrapper again, so the clicked tile is left alone there.
+            for index = 1, #members do
                 local member = members[index]
                 local sq = member:getSquare()
-                if sq and member:getObjectIndex() ~= -1 then
-                    pcall(function() member:dumpContentsInSquare() end)
+                if sq and member:getObjectIndex() ~= -1 and (index > 1 or not isClient()) then
+                    if index > 1 then pcall(function() member:dumpContentsInSquare() end) end
                     if isClient() then
                         sledgeDestroy(member)
                     else
                         sq:transmitRemoveItemFromSquare(member)
+                        -- still standing: the engine refused it (incomplete sprite grid). Take the
+                        -- tile object out directly (single player / server only).
+                        if member:getObjectIndex() ~= -1 then
+                            pcall(function() sq:RemoveTileObject(member) end)
+                        end
                     end
                 end
             end

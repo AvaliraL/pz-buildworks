@@ -30,7 +30,7 @@ WE_TANK_ID = "worldessentials.kbw.camping_01_64"
 VE_PREFIX = "kbw.vanillaexpanded.appliances.bathroom."
 ID_PREFIX = "kbwcb.appliances.pump_sink."
 TOOLTIP = ("Tooltip_KBWCB_PumpSink",
-           "Draws water like a hand pump: no plumbing or water main needed. Follows the server's "
+           "Draws well water: no plumbing or water main needed. Follows the server's "
            "Knox Buildworks well settings.")
 # (VE suffix, our stem) in VE's own card order
 SINKS = [("beige_sink", "beige"), ("white_sink", "white"), ("industrial_sink", "industrial"),
@@ -41,7 +41,7 @@ VE_GROUP_KEY = "IGUI_KBWVE_Group_Sinks"
 # VE's Sinks card in the same Appliances / Bathroom Fixtures list. Joining VE's card from another mod
 # was not confirmed and the test bundle could not keep it (its categories differ).
 GROUP = {"id": "kbwcb.appliances.pump_sinks", "translationKey": "IGUI_KBWCB_Group_PumpSinks",
-         "name": "Hand Pump Sinks"}
+         "name": "Well Water Sinks"}   # was "Hand Pump Sinks" (renamed by the user, 2026-11-30; ids unchanged)
 
 # Fallback copy of the Large Water Tank's cost (WE, read 2026-11-09)
 _TANK_FALLBACK = {
@@ -106,7 +106,7 @@ def build_pump_sink_defs():
             b.setdefault(k, copy.deepcopy(v))
         b["id"] = ID_PREFIX + stem
         b["translationKey"] = "IGUI_" + b["id"].replace(".", "_")
-        b["displayName"] = "%s (Hand Pump)" % ve["displayName"]
+        b["displayName"] = "%s (Well Water)" % ve["displayName"]
         b["tooltipKey"] = TOOLTIP[0]
         b["tags"] = ["community-tilepack", "bathroom", "water", "hand-pump-sink"]
         b["group"] = dict(GROUP, level=first_level + n)

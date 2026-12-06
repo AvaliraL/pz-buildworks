@@ -133,7 +133,9 @@
      },
      "object": {
       "isThumpable": true,
-      "dismantable": true
+      "dismantable": true,
+      "canPassThrough": true,
+      "blockAllSquare": false
      },
      "container": {
       "type": "shelves",

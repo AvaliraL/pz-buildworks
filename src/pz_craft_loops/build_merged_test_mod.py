@@ -102,6 +102,14 @@ PACK_OF = {
     "73": "Community",
     # Building Menu addon batch 2 (community_addon_batch2.py, 2026-08-28)
     "74": "Dirkies", "75": "TK",
+    # Dirkies radiators, electric heaters (dirkies_radiators.py, 2026-12): In Progress until tested in game
+    "76": "Dirkies",
+    # Dylan Diorama / Electronics / FutureRoom 4-11 / RandomFurniture01-04 (dylan_more_sheets.py): In Progress
+    "77": "Dylan", "78": "Dylan", "79": "Dylan", "80": "Dylan",
+    # Dylan store sheets: neon beer sign + DarthGunStore shelf (81), Bookies_Store (82), store_sheets.py: In Progress
+    "81": "Dylan", "82": "Dylan",
+    # Dylan garden sheets (83 plants / planters, 84 decor / tools / fences), garden_sheets.py, note 95: In Progress
+    "83": "Dylan", "84": "Dylan",
 }
 # Completed = verified in-game; everything else -> In Progress.
 # Whole sheets confirmed complete:
@@ -133,7 +141,9 @@ COMPLETED_SHEETS = {"21","22","23","24","25","26","27","28","29","31","32","33",
                     # "all of dirkies in progress can be marked complete" (user, 2026-08-28)
                     "74",
                     # TK addon batch 2 (outdoor seating, plank garage doors): "as can all TK in progress"
-                    "75"}
+                    "75",
+                    # Dirkies radiators (electric heaters): confirmed in game (user, 2026-11-30)
+                    "76"}
 # -> In Progress by omission: "30" (shelving), future sheets.
 
 # PER-PIECE status overrides (finer than sheet-level), matched by buildable id PREFIX.
@@ -180,15 +190,19 @@ COMPLETED_IDS = {
     _DC + "d_location_sofaking_10", _DC + "d_location_sofaking_11",
     # TikiTown props-14 (sheet 38): ATM confirmed (user, 2026-08-28); the rest still In Progress
     "worldessentials.tikitown.props14_atm",
+    # TikiTown industry (sheet 53), user 2026-11-30: vent heaters, wall computer, electrical cabinet good.
+    # The Window Air Conditioner is not reported yet.
+    "worldessentials.tikitown.industry_vent_high", "worldessentials.tikitown.industry_vent_upper",
+    "worldessentials.tikitown.industry_vent_middle", "worldessentials.tikitown.industry_vent_low",
+    "worldessentials.tikitown.industry_electrical_cabinet", "worldessentials.tikitown.industry_wall_computer",
 } | {_DC + "edit_ddd_RUS_fixtures_counters_03_%d" % i for c in range(2, 60, 8) for i in (c, c + 1)}
 # Pieces explicitly NOT yet confirmed (force In Progress even if a sibling on the sheet is done):
 INPROGRESS_ID_PREFIXES = {
     # re-check after the 2026-08-28 repack (user): the pegboard gun racks drew behind some wall trim (now
     # wall-plane depth + GUNRACK_DEPTH_BIAS), and the 2-tile Fears workbenches showed a seam where their tiles
     # meet (now edge-extruded in KBWCommunityFears.pack). Air compressor + anvil were fine.
-    "community.dylan.gun_rack_",
-    "community.fears.workbench.electrical", "community.fears.workbench.carpentry",
-    "community.fears.workbench.chemistry", "community.fears.workbench.gunsmithing",
+    # -> re-checked and confirmed (user, 2026-11-30: "the gun racks can be marked complete", "the FEARS work
+    #    benches are complete"): no longer held back.
     # (couches: standalone corner pieces dropped, L couches confirmed -> nothing held back)
     # (2026-08-28 additions - Dirkies decor house / medical / window decor, Dylan gun racks / Future
     #  Room - all confirmed: "all of dirkies in progress can be marked complete", "all of Dylan can
@@ -199,7 +213,7 @@ INPROGRESS_ID_PREFIXES = {
     # the 3 hinged doors (scrap 1 / 2, secret cabinet): confirmed in game, user 2026-11-17 -> Completed
     "worldessentials.simonmd.garage_",
     "worldessentials.simonmd.locker_", "worldessentials.simonmd.display_",
-    "worldessentials.simonmd.gun_rack_",
+    # (worldessentials.simonmd.gun_rack_: confirmed with the other gun racks, user 2026-11-30)
     "worldessentials.simonmd.barricade_",          # Simon MD barricades (2026-11-16): not tested yet
     "worldessentials.simonmd.countertop_",         # marble counter tops (2026-11-17): not tested yet
     # Simon MD batch 2 (2026-11-17, simonmd_furniture2.py): not tested yet
@@ -215,6 +229,16 @@ INPROGRESS_ID_PREFIXES = {
     "worldessentials.simonmd.hw_",                  # Simon MD honeywood furniture (2026-11-17): not tested yet
     "worldessentials.simonmd.planter_", "worldessentials.simonmd.plant_",   # Simon MD planters: not tested yet
     "worldessentials.simonmd.flowers_",
+    # Dylan diorama / electronics / Future Room 4-11 / Random Furniture (files 77-80, 2026-11-30): not tested yet.
+    # Listed so their Reinforced containers stay In Progress too (the ".reinforced" rule marks them Completed).
+    "community.dylan.rf.", "community.dylan.diorama.", "community.dylan.electronics.",
+    "community.dylan.future_room_more.",
+    # Dylan store sheets (files 81 / 82, 2026-12): not tested yet; keeps their Reinforced containers In Progress too
+    "community.dylan.store.",
+    # TikiTown bar counters + cladding (note 114, 2026-12): not tested yet; keeps their Reinforced counters In Progress
+    "worldessentials.tikitown.tikitown_furniture_02.",
+    # Dylan garden sheets (files 83 / 84, note 95, 2026-12): not tested yet
+    "community.dylan.garden.",
 }
 
 # RETEST (user, 2026-08-28: "we will need to mark all of those back to in progress so i can retest all of
@@ -263,8 +287,113 @@ def retest_pass(merged):
     return out
 
 
+# Confirmed in game inside files that are otherwise held In Progress (checked FIRST, so they win over
+# INPROGRESS_ID_PREFIXES). Prefixes; a prefix also covers the piece's ".reinforced" sibling.
+CONFIRMED_ID_PREFIXES = (
+    # user, in game 2026-11-30 (Dylan): pet beds, the Crates subcategory (book bins), all shelves, vending,
+    # posters / boards, rope ladders, gnomes, bee house, spade, both lawnmowers, wall plant shelf, store signs and
+    # storage boxes. NOT confirmed: the Neon Beer Mug Sign and the BOOKIES sign (fixed in note 99).
+    "community.dylan.rf.pet_bed_", "community.dylan.store.cardboard_bin", "community.dylan.store.blue_bin",
+    "community.dylan.store.dark_bookcase", "community.dylan.store.display_stand", "community.dylan.store.display_table",
+    "community.dylan.store.gun_store_shelf", "community.dylan.store.metal_shelf_end", "community.dylan.store.charity_box",
+    "community.dylan.rf.vending_cooler",
+    "community.dylan.diorama.poster_", "community.dylan.diorama.board_",
+    "community.dylan.rf.rope_ladder_", "community.dylan.garden.garden_gnome", "community.dylan.garden.pink_gnome",
+    "community.dylan.garden.bee_house", "community.dylan.garden.garden_spade", "community.dylan.garden.lawnmower_",
+    "community.dylan.garden.wall_plant_shelf", "community.dylan.store.quiet_sign", "community.dylan.store.sale_sign",
+    "community.dylan.store.storage_boxes", "community.dylan.store.notice_poster",
+    # user, in game 2026-12-04 (round 3): all safes, all storage sacks, the Lighting subcategory (Studio Spotlight, Tripod
+    # Table Lamp; NOT the lanterns, made lights in note 101), bicycles, film camera, neon beer mug sign, fan tower, server rack,
+    # wall AC unit, garden picket fence, future plant pod, control console, both photocopiers, green radio cabinet, round
+    # electric box, recording tower, baby cradles, vacuum cleaners
+    "community.dylan.rf.safe", "community.dylan.rf.sack_", "community.dylan.electronics.spotlight",
+    "community.dylan.electronics.tripod_lamp", "community.dylan.garden.bicycle_", "community.dylan.electronics.film_camera",
+    "community.dylan.store.neon_beer_sign", "community.dylan.electronics.fan_tower", "community.dylan.electronics.server_rack",
+    "community.dylan.electronics.wall_ac_unit", "community.dylan.garden.picket_fence",
+    "community.dylan.future_room_more.plant_pod", "community.dylan.rf.control_console", "community.dylan.rf.photocopier_",
+    "community.dylan.rf.radio_cabinet_green", "community.dylan.rf.electric_box", "community.dylan.rf.tape_tower",
+    "community.dylan.rf.cradle_", "community.dylan.electronics.vacuum_",
+    # user, in game 2026-12-04 (vegetation): all plant displays, flower barrels, plant crates (wooden), raised garden beds,
+    # stacked marigold / soil crates, trellis plant table, both tiered plant stands, sunflowers. NOT the Small Plant Crate
+    # (halo fixed in note 103) and NOT the pots / potted shrubs (fixed in note 103).
+    "community.dylan.garden.display_", "community.dylan.garden.flower_barrel_", "community.dylan.garden.plant_crate_",
+    "community.dylan.garden.raised_bed_", "community.dylan.garden.stacked_crate_", "community.dylan.rf.plant_table",
+    "community.dylan.garden.tiered_stand_", "community.dylan.garden.sunflower",
+    # user, in game 2026-12-05: the Dylan Tables subcategory (casino roulette, round poker, black low table), shrub and stone
+    # flower planters, sapling tray, retro teal fridge, black treatment chair, grey radio cabinet, reel audio recorder cabinet,
+    # telescope on tripod, whiteboard on stand, teal test tube rack, fuse box. NOT the cream cabinet / desk safes (now
+    # containers, note 107) and NOT the lanterns (note 106).
+    "community.dylan.rf.casino_table", "community.dylan.rf.poker_table", "community.dylan.future_room_more.black_low_table",
+    "community.dylan.garden.box_shrub", "community.dylan.garden.stone_shrub", "community.dylan.garden.stone_planter_",
+    "community.dylan.garden.sapling_tray", "community.dylan.electronics.retro_fridge",
+    "community.dylan.future_room_more.treatment_chair", "community.dylan.rf.radio_cabinet_grey",
+    "community.dylan.rf.recorder_cabinet", "community.dylan.rf.telescope_tripod", "community.dylan.rf.whiteboard",
+    "community.dylan.rf.test_tubes", "community.dylan.rf.fuse_box",
+    # user, in game 2026-12-06: boombox, short wooden divider, potted plants (the Potted Plants card: empty pot, potted
+    # shrubs, stacked pots, iron flower stand), ivy garden art frame, step ladder, wheelbarrow, BOOKIES sign, security
+    # camera, and every diorama model / figure. NOT the diorama base blocks (moon_sand_ / moon_grey_ / grass_, wall
+    # clipping fixed in note 111), NOT the alarm clock radios (note 111), NOT the lanterns (note 110), NOT the cream cabinet.
+    "community.dylan.electronics.boombox", "community.dylan.garden.wooden_divider", "community.dylan.garden.empty_pot",
+    "community.dylan.garden.potted_shrub_", "community.dylan.garden.stacked_pots_", "community.dylan.garden.flower_stand",
+    "community.dylan.garden.ivy_frame", "community.dylan.garden.step_ladder", "community.dylan.garden.wheelbarrow",
+    "community.dylan.store.bookies_sign", "community.dylan.electronics.security_camera",
+    "community.dylan.diorama.astronaut", "community.dylan.diorama.kneeling_caveman", "community.dylan.diorama.caveman",
+    "community.dylan.diorama.dish_antennas", "community.dylan.diorama.lunar_lander", "community.dylan.diorama.landing_pods",
+    "community.dylan.diorama.habitat_", "community.dylan.diorama.solar_panels", "community.dylan.diorama.twin_domes",
+    "community.dylan.diorama.three_rovers", "community.dylan.diorama.two_rovers", "community.dylan.diorama.moon_rover",
+    "community.dylan.diorama.space_shuttle", "community.dylan.diorama.biodome_towers", "community.dylan.diorama.hide_hut",
+    # user, in game 2026-12-06 (round 2): Dylan electronics / Random Furniture pieces and the diorama base blocks. NOT the
+    # cream cabinet (stack seam, note 117), the Ham Radio Transceiver (made a ham radio, note 117), the lanterns (light
+    # colours, note 117), the field radios (note 113).
+    "community.dylan.electronics.blender", "community.dylan.electronics.camcorder", "community.dylan.electronics.car_battery",
+    "community.dylan.electronics.compact_computer", "community.dylan.electronics.desk_fan",
+    "community.dylan.electronics.desk_phone", "community.dylan.electronics.fax_machine",
+    "community.dylan.electronics.game_console", "community.dylan.electronics.inkjet_printer",
+    "community.dylan.electronics.keyboard", "community.dylan.electronics.mic_black", "community.dylan.electronics.mic_silver",
+    "community.dylan.electronics.orange_terminal", "community.dylan.electronics.retro_computer",
+    "community.dylan.electronics.scanner", "community.dylan.electronics.speaker_bar", "community.dylan.electronics.vcr",
+    "community.dylan.future_room_more.delivery_robot", "community.dylan.rf.beige_computer", "community.dylan.rf.desk_rack",
+    "community.dylan.rf.electric_cabinet_", "community.dylan.rf.green_screen_pc", "community.dylan.rf.grey_computer",
+    "community.dylan.rf.heavy_machine", "community.dylan.rf.lab_unit", "community.dylan.rf.line_printer",
+    "community.dylan.rf.metal_scrap", "community.dylan.rf.microscope_black", "community.dylan.rf.microscope_white",
+    "community.dylan.rf.mill_machine", "community.dylan.rf.molding_machine", "community.dylan.rf.press_machine",
+    "community.dylan.rf.robot_arm", "community.dylan.rf.white_terminal",
+    "community.dylan.diorama.moon_sand_", "community.dylan.diorama.moon_grey_", "community.dylan.diorama.grass_",
+    # user, in game 2026-12-06 (round 3): cream equipment cabinet (+ Reinforced), every lantern except Blue (lit pixels,
+    # note 125), TikiTown bar cladding tall panel with foot rail
+    "community.dylan.rf.cream_cabinet", "community.dylan.rf.lantern_white", "community.dylan.rf.lantern_red",
+    "community.dylan.rf.lantern_cyan", "community.dylan.rf.lantern_pink", "community.dylan.rf.lantern_orange",
+    "community.dylan.rf.lantern_yellow", "community.dylan.rf.lantern_green", "community.dylan.rf.lantern_purple",
+    "community.dylan.rf.lantern_magenta", "worldessentials.tikitown.tikitown_furniture_02.cladding_tall_panel",
+    # user, in game 2026-12-06 (round 4): the TikiTown bar counters (+ Reinforced), NOT the low cladding panel (note 126)
+    "worldessentials.tikitown.tikitown_furniture_02.bar_",
+    # user, in game 2026-12-06 (round 5): every Dylan appliance (TVs, radios, alarm clocks, field radios, ham radio), the bar
+    # low cladding panel, the Blue Lantern (so every lantern). (The record player is NOT here: its Lifestyle: Hobbies hook was
+    # restored the same day and is to be tested with the yoga test.)
+    "community.dylan.electronics.retro_tv", "community.dylan.electronics.grey_crt_tv",
+    "community.dylan.electronics.orange_radio", "community.dylan.electronics.black_media_player",
+    "community.dylan.electronics.brown_media_player", "community.dylan.electronics.reel_recorder",
+    "community.dylan.rf.field_radio_", "community.dylan.rf.lantern_blue",
+    "worldessentials.tikitown.tikitown_furniture_02.cladding_low_panel",
+    # record player: the Lifestyle hook gave no jukebox menu in game (user, 2026-12-06) -> static prop, accepted as is
+    "community.dylan.electronics.record_player",
+    # user, in game 2026-12-06 (round 6): Small Plant Crate, bar cladding low corner and post (so the whole bar cladding card)
+    "community.dylan.garden.table_plant_crate", "worldessentials.tikitown.tikitown_furniture_02.cladding_",
+    # Simon MD elevator doors (single player; MP untested, see note 85)
+    "worldessentials.simonmd.elevator_doors",
+    # TikiTown: Window Air Conditioner; every railing in Fences and Gates except the Gray Metal Stair Top Railing
+    # (was "Stair Fence Sloped End") and its new stair railing (note 100), which are excluded below
+    "worldessentials.tikitown.industry_window_ac", "worldessentials.tikitown.railing_",
+)
+# (the Gray Metal Stair Top Railing and its stair railing were confirmed in game by the user, 2026-12-05: no exclusions left)
+# (the desk safes, made containers in note 107, were re-confirmed with their Reinforced versions by the user, 2026-12-06)
+CONFIRMED_EXCLUDE = ()
+
+
 def piece_status(bid, sheet_status):
     """Resolve a single buildable's status with per-id overrides winning over the sheet default."""
+    if bid and bid.startswith(CONFIRMED_ID_PREFIXES) and not bid.startswith(CONFIRMED_EXCLUDE):
+        return "Completed"
     for pre in INPROGRESS_ID_PREFIXES:
         if bid and bid.startswith(pre):
             return "In Progress"
@@ -305,6 +434,10 @@ TT_FILES = [
     "50_tikitown_tile_floors.json",
     "51_tikitown_commercial_glass_walls.json",
     "52_tikitown_lighting.json",
+    "53_tikitown_industry.json",
+    "54_tikitown_railings.json",
+    "55_tikitown_railings_02.json",
+    "56_tikitown_bar_counters.json",   # note 114: tikitown_furniture_02 bar counters + cladding (not tested yet)
 ]
 
 MOD_ID   = "TikiTownCommunityTest"
@@ -340,6 +473,10 @@ TT_PACK_OF = {
     "50": "TikiTown",           # 50_tikitown_tile_floors.json (6 tterika tile floors WE lacks; In Progress)
     "51": "TikiTown",           # 51_tikitown_commercial_glass_walls.json (tterika storefront glass + door frames; In Progress)
     "52": "TikiTown",           # 52_tikitown_lighting.json (tterika lamps, street + traffic lights; In Progress)
+    "53": "TikiTown",           # 53_tikitown_industry.json (tterika vents, cabinet, wall computer, AC; In Progress)
+    "54": "TikiTown",           # 54_tikitown_railings.json (tterika railings, 5 finishes; In Progress)
+    "55": "TikiTown",           # 55_tikitown_railings_02.json (tikitown_railings_02 colours + wall handrail; In Progress)
+    "56": "TikiTown",           # 56_tikitown_bar_counters.json (tikitown_furniture_02 bar counters + cladding; In Progress)
 }
 # TikiTown sheets confirmed in-game. Newburbs trim (35) marked Completed by user (2026-08-28).
 TT_COMPLETED = {"21","22","23","24","25","26","27","28","29","31","32","33","34","35",
@@ -366,6 +503,8 @@ TT_KEEP_GROUPS = {"22", "38", "39", "40", "41", "42",   # 22: doors in 12 type g
 # Community sheets that keep their KBW groups in the test bundle, so each card reviews as it ships
 # (user 2026-08-28: "the potted plants should be a single card")
 COMM_KEEP_GROUPS = {"63", "64", "65", "66", "67", "68",
+                    "83", "84",   # Dylan garden sheets (note 103): plant displays / potted plants / flower barrels / plant crates / raised beds cards
+                    "77", "78", "79", "80",   # Dylan diorama / electronics / future room / random furniture (colour + variant cards)
                     "74", "75",   # foundation trim / column / floor / garage-door cards (community_addon_batch2.py)
                     "10",   # Knox Expansion 10_vegetation.json: one card per tree size + species (knox_vegetation.py)
                     "07"}   # Simon MD decor: one card per neon colour (user 2026-11-17), posters, speakers ...
@@ -376,6 +515,9 @@ SIMON_COMPLETED = {"01"}          # scrap fences: all confirmed working (user, 2
 SIMON_COMPLETED_SUBCATS = {"Counters", "Garage Doors", "Lockers", "Tables",
                            "Fences", "Floors",     # + barricades, floor wedges (user, 2026-11-17)
                            "Couches", "Wardrobes"}  # wall benches with shoes, glass-front wardrobes (round 9)
+# new Simon MD pieces inside an otherwise confirmed subcategory. (The 13 custom counter tops of notes 115 / 119 / 122 were
+# listed here; all confirmed in game by the user, 2026-12-06, so they fall back to the confirmed Counters subcategory.)
+SIMON_INPROGRESS_PREFIXES = ()
 SIMON_COMPLETED_PREFIXES = ("worldessentials.simonmd.speaker_",
                             "worldessentials.simonmd.disco_ball", "worldessentials.simonmd.figure_tsargate",
                             # in-wall shelves: glass + oak, straight / corner / end / pillar, + reinforced
@@ -459,6 +601,9 @@ def load_sources():
                    fn, json.load(open(p, encoding="utf-8")))
 
 def main():
+    # note 121: file 52 must match the light tile copies (it went stale once); always regenerate it
+    import tikitown_lighting as _tl_fresh
+    print("lighting definitions regenerated:", _tl_fresh.regenerate())
     up = os.path.join(UPLOAD_ROOT, MOD_ID)
     if os.path.isdir(up): shutil.rmtree(up)
     mod42 = os.path.join(up, "Contents", "mods", MOD_ID, "42")
@@ -498,11 +643,20 @@ def main():
     mi += ["pack=%s" % _fd0.TILESET, "tiledef=%s %d" % (_fd0.TILEDEF_NAME, _fd0.TILEDEF_ID)]
     import simonmd_doors_furniture as _sdf0                 # Raven Creek submod tile copies (8174)
     mi += _sdf0.modinfo_lines()
+    import simonmd_elevators as _sel0                       # elevator doors: 8 tile copies (8173), 2026-11-30
+    mi += _sel0.modinfo_lines()
+    import simonmd_countertops as _sct1                     # marble counter-top sets for other packs' counters (8172), 2026-12
+    mi += _sct1.modinfo_lines()
+    import store_data as _std0                              # Dylan store copies (8170), note 92
+    mi += _std0.MODINFO_LINES
     open(os.path.join(mod42,"mod.info"),"w",encoding="utf-8").write("\n".join(mi)+"\n")
     _media=os.path.join(mod42,"media"); os.makedirs(_media, exist_ok=True)
     _sdf0.write_copy_assets(_media, os.path.join(os.path.dirname(mod42), "common", "media"))
     _sdf0.write_overlay_lua(os.path.join(_media, "lua", "server", "Items", _sdf0.OVERLAY_LUA_NAME))
+    _sel0.write_assets(_media)                              # elevator doors: tile copies, ride / link / menu Lua
+    _sel0.write_lua(os.path.join(_media, "lua"))
     import simonmd_countertops as _sct0                     # marble counter tops (2026-11-17)
+    _sct0.write_assets(_media, os.path.join(os.path.dirname(mod42), "common", "media"))   # counter-top sets B / C3 / C4
     _sct0.write_lua(os.path.join(_media, "lua", "shared", _sct0.LUA_NAME))
     import simonmd_furniture2 as _sf20                      # Simon MD batch 2 figures (2026-11-17)
     _sf20.write_tabletop_lua(os.path.join(_media, "lua", "shared", _sf20.TABLETOP_LUA_NAME))
@@ -523,6 +677,8 @@ def main():
     write_sofaking_depth_override(os.path.join(os.path.dirname(mod42), "common", "media"))
     # inert shell art (two-stage appliances); the test bundle also gets the fridge / freezer shells
     write_iceshell_assets(_media, os.path.join(os.path.dirname(mod42), "common", "media"), include_fridges=True)
+    import store_assets as _sta0                            # Dylan store copies (neon sign, shop shelves), note 92
+    _sta0.write_store_assets(_media, os.path.join(os.path.dirname(mod42), "common", "media"))
     # tikitown=True: the bundle loads after tikitown_tiles, so it also patches TikiTown sheets
     # (tterika_02 stacking + freestanding lockers)
     _write_tv_tiledef(os.path.join(_media, _TV_PATCH_NAME+".tiles"), tikitown=True)
@@ -544,6 +700,11 @@ def main():
     from container_caps import write_multipart_lua, MULTIPART_LUA_NAME as _MP_LUA
     write_multipart_lua(os.path.join(_media, "lua", "shared", _MP_LUA))
     write_tv_screen_lua(os.path.join(_media, "lua", "shared", "KBWCommunity_TVScreens.lua"))
+    # optional-mod hook of the Dylan record player (Lifestyle: Hobbies; the Sapph's Cooking blender hook was removed)
+    import dylan_more_data as _dmd91
+    _dmd91.write_optional_lua(os.path.join(_media, "lua", "shared", _dmd91.OPTIONAL_LUA_NAME))
+    # fill overlays of the Black Desk Shelf Rack and the Lab Shelving (note 101)
+    _dmd91.write_overlay_lua(os.path.join(_media, "lua", "server", "Items", _dmd91.OVERLAY_LUA_NAME))
     # sledgehammer destroy for our builds (vanilla blocks d_/e_/f_ sprites)
     write_destroy_lua(os.path.join(_media, "lua", "client", "KBWCommunity_Destroyable.lua"))
     # viewscreen image cycle (frosted -> Earth -> Mars); shared so the timed action exists server-side
@@ -558,12 +719,17 @@ def main():
     write_ladder_guard_lua(os.path.join(_media, "lua", "shared", GUARD_LUA_COMMUNITY))
     from kbw_tilepatch import write_gunrack_overlay_lua, GUNRACK_LUA_NAME
     write_gunrack_overlay_lua(os.path.join(_media, "lua", "server", "Items", GUNRACK_LUA_NAME))
+    _sta0.write_overlay_lua(os.path.join(_media, "lua", "server", "Items", _std0.LUA_NAME))
     from kbw_tilepatch import write_pump_sink_water_lua, PUMP_WATER_LUA_NAME
     write_pump_sink_water_lua(os.path.join(_media, "lua", "server", PUMP_WATER_LUA_NAME))
     from ice_machine_ice import write_ice_lua       # ice machines -> Sapph's ice (2026-11-16)
     import wallscreen_placement                     # Wall Screen TV placement next to counters (2026-11-19)
     wallscreen_placement.write_lua(_media)
     write_ice_lua(_media)
+    import electric_heating      # electric wall vents + Dirkies radiators (2026-12)
+    electric_heating.write_all(_media)
+    import neon_placement      # neon signs / strips next to counters and upper cabinets (2026-12)
+    neon_placement.write_lua(_media)
     # ramp removal: WE's own files as WE ships them (2026-11-16; we_sync.WE_RAMP_FILES)
     import we_sync as _ws
     for _rel in _ws.WE_RAMP_FILES:
@@ -579,6 +745,16 @@ def main():
         _phun_dst = os.path.join(_media, "lua", "client", "Patches", os.path.basename(_phun))
         os.makedirs(os.path.dirname(_phun_dst), exist_ok=True)
         shutil.copyfile(_phun, _phun_dst)
+    # World Essentials base-folder Lua from our WORK copy, so the bundle can test them without WE (2026-11-30):
+    # Take Pinned batch fix (note 82) and Yoga Aids (note 83). The bundle runs without WE, so these are WE's
+    # own file names: never enable the bundle together with World Essentials.
+    _we_base_client = os.path.join(_ws.WORK, "World Essentials (base, our files only)", "42", "media", "lua", "client")
+    for _fn in ("WorldEssentialsTakePinned.lua", "WorldEssentialsYogaAids.lua"):
+        _src = os.path.join(_we_base_client, _fn)
+        if os.path.isfile(_src):
+            _dst = os.path.join(_media, "lua", "client", _fn)
+            os.makedirs(os.path.dirname(_dst), exist_ok=True)
+            shutil.copyfile(_src, _dst)
     # TikiTown wall overlays: our own copied tiles (as in the submod)
     from tikitown_wall_overlays import write_overlay_assets
     write_overlay_assets(_media, os.path.join(os.path.dirname(mod42), "common", "media"))
@@ -617,14 +793,18 @@ def main():
         # reinforced counters: military-crate cost, capacity 100 (counter_variants.py)
         import counter_variants
         counter_variants.add_variants(doc.setdefault("buildables", []))
+        # neon signs / strips: our own wall check instead of needToBeAgainstWall (neon_placement.py, 2026-12)
+        import neon_placement
+        neon_placement.patch_buildables(doc["buildables"])
         for b in doc.get("buildables", []):
             bid=b.get("id")
             if bid in seen: dupes+=1; continue
             seen.add(bid)
             # per-piece status override (finer than sheet-level)
             pstatus = piece_status(bid, status)
-            if pack == "Simon MD" and (generic_type(b) in SIMON_COMPLETED_SUBCATS
-                                       or any(bid.startswith(p) for p in SIMON_COMPLETED_PREFIXES)):
+            if pack == "Simon MD" and not bid.startswith(SIMON_INPROGRESS_PREFIXES) and (
+                    generic_type(b) in SIMON_COMPLETED_SUBCATS
+                    or any(bid.startswith(p) for p in SIMON_COMPLETED_PREFIXES)):
                 pstatus = "Completed"
             top = "%s - %s" % (pack, pstatus)
             nb=json.loads(json.dumps(b))         # deep copy
@@ -723,6 +903,11 @@ def main():
     import rotation_fix
     _rot, _rot_rep = rotation_fix.build_offsets(merged, rotation_fix.load_sheets())
     rotation_fix.write_rotation_lua(os.path.join(_media, "lua", "shared", rotation_fix.LUA_NAME), _rot)
+    # "Restore Window" (note 81, 2026-11-30): same generator as the TikiTown submod, from the bundle's pieces
+    import window_restore
+    print("window restore: %s" % (window_restore.write_window_restore_lua(os.path.join(_media, "lua"), merged,
+                                                                           rotation_fix.load_sheets()),))
+    print("street light bulbs: %s" % _tl.write_street_light_bulb_lua(os.path.join(_media, "lua")))
     print("rotation: fixed %d pieces (%d sprites), engine already rotates %d" % (
         _rot_rep["fixed"], len(_rot), _rot_rep["already"]))
     for _reason, _ids in sorted(_rot_rep["skipped"].items()):
@@ -741,6 +926,7 @@ def main():
     json.dump({"schemaVersion":1,"definitions":["media/KnoxBuildworks/definitions/%s"%out_fn]},
               open(os.path.join(mod42,"media","KnoxBuildworks","manifest.json"),"w",encoding="utf-8"))
 
+    _sel0.write_translations(tr_dir)                # elevator menu texts (ContextMenu.json)
     # ship the complete translation tables (same as official TikiTown mod)
     for tf in ("IG_UI.json","Tooltip.json"):
         src=os.path.join(TEST_TR_DIR, tf)
@@ -769,6 +955,9 @@ def main():
     _prev_names = previous_stage_names(merged)
     _ig.update(_prev_names)
     print("build-first names: %d" % len(_prev_names))
+    # container types vanilla has no title for (the Dylan Heavy Safe: "safe"), note 99
+    import container_titles
+    _ig.update(container_titles.missing_titles(merged))
     _ig.update(bench_tools.TRANSLATIONS["IG_UI"])
     _ig["IGUI_KBWTikiTown_RotateGenerator"] = "Rotate"   # tikitown_props14.ROTATE_LABEL_KEY
     import tikitown_props14 as _p14

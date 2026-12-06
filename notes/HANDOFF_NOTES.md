@@ -782,9 +782,1183 @@ Follow-up alone: https://github.com/AvaliraL/pz-buildworks/compare/we-baseline-2
   finishes (only a cancel stops it). **Confirmed in game** (user, 2026-11-18). The ice machines as a whole
   are now confirmed in game with Sapph's Cooking (single player).
 
-## Pending for the next hand-off (not pushed yet)
+## Hand-off 2026-12-06 (tag `handoff-2026-12-06-dylan-store-garden-lights`)
+Compare: https://github.com/AvaliraL/pz-buildworks/compare/we-baseline-2026-12-06...handoff-2026-12-06-dylan-store-garden-lights
 
-(nothing yet)
+**Baseline:** your 2026-12-06 update (Steam manifest 9064544845109447764). It removed the Woodwork XP from every poster
+(TikiTown 23 / 25, Expansion `raven_07_simonmd_decor.json`) and newly tracks `raven_07_simonmd_decor.json` and
+`KBWRavenCreek_CounterTops.lua` in the Expansion. Our sources already carry your poster change. You merged none of notes
+78-131, so this compare holds the whole round (notes 78-131 below, by number).
+
+**Tested:** every piece was confirmed in game in **single player** (test bundle, user). **Multiplayer was not tested.**
+Also not tried in game: Lifestyle's "requires mat" option for Yoga Aids (note 83 / 130). MP-sensitive items, please look at
+these on a server: electric heaters (84, 88: the switch and heat on a second client, generator power on a dedicated server),
+the elevator ride (85: no kick or rubber-band), street light bulbs and the sledgehammer on two-storey lights (80, 94, 112,
+121: bulb change seen by a second client), Restore Window (81, 116, 120), Take Pinned (82).
+
+### Summary by submod
+
+**Community** (NEW files 76-84: 248 buildables)
+- 76 Dirkies radiators heat on electricity (88). 77 / 78 / 79 / 80: the rest of Dylan's Diorama, Electronics, Future Room and
+  Random Furniture sheets (90, 91, 98-101, 104-107, 111, 113, 117). Working TVs, radios, lamps, ham radio, field radio (91, 113,
+  117); the ten lanterns share one "Lanterns" card, in all the neon colours (106, 108, 110, 125, 127).
+- 81 / 82: Dylan store pieces: neon beer sign, gun store shelf, bar, Bookies store (92, 102). 83 / 84: Dylan garden sheets on our own
+  copies (95, 103). Record player is a static decoration (no Lifestyle hook; 128-131).
+- Fixes: stacked Dirkies stairs (89), hand-pump sinks "Well Water" (97), counter / table-top placement and depth fixes
+  (98, 101, 104, 105), IceShell split (98), Cream Equipment Cabinet and Desk Safes (107), Wall Screen TV and neon placement (96).
+- NEW tileset `KBWCommunityStore` (8170). Existing `KBWCommunityIceShell` / `TVScreens` packs grew (all tilesets <= 512).
+  NEW depth maps `DEPTH_KBWCommunityIceShellB`, `...Store`, `...Store_on`, `...TVScreens`.
+- NEW Lua: `KBWCommunity_DylanOverlays.lua`, `KBWCommunity_StoreOverlays.lua` (server/Items), `KBWElectricHeat.lua`,
+  `KBWNeonPlacement.lua` (shared). `KBWCommunity_Rotation.lua` gets 12 offset lines.
+
+**TikiTown** (NEW files 53-56: 86 buildables)
+- 53 industry pieces (86), 54 / 55 stair railings and railings (87, 100), 56 bar counters (corner, straight, reinforced) and
+  the bar cladding (114, 126; cladding art is in the existing wall overlay sheets plus `DEPTH_KBWTikiTownBarCladding.png`).
+- Glass walls and windows draw correctly over things in front of them (78; `tileDepthTextureAssignments.txt` +431 lines).
+  In-wall bookshelf no longer blocks movement (79; file 24). Wall vents heat on electricity (84). Neon pieces buildable where a
+  counter or cabinet is on the square (96; files 47, 52). Neon light colours follow the lantern rule (125, 127; files 47, 52).
+- Street lights: sledgehammer the whole light, change the bulbs from the ground (80, 94, 112, 121). Restore Window (81, 116, 120).
+- NEW Lua: `KBWTikiTown_StreetLightBulbs.lua`, `KBWTikiTown_WindowRestore.lua`, `client/KBWTikiTown_WindowRestoreMenu.lua`,
+  `KBWElectricHeat.lua`, `KBWNeonPlacement.lua`. No new tileset, no mod.info change.
+
+**Raven Creek (inside your Knox Buildworks Expansion; our separate submod stays out of the hand-offs)**
+- NEW `raven_10_simonmd_elevators.json` (Elevator Doors, 2 Wide; note 85) with 5 Lua files, `ContextMenu.json`, one line in
+  `manifest.json` and one key in `IG_UI.json`. Tileset `KBWRavenCreekElevator` (8173).
+- `KBWRavenCreek_CounterTops.lua` (our change on top of your file, 64 lines; notes 93, 115, 119, 122) and the NEW tileset
+  `KBWRavenCreekTops` (8172, 512 tiles): marble tops now show on other packs' counters, and the tileset already holds 13 more
+  textures (see "Not in this compare" below).
+- `raven_07_simonmd_decor.json`: 42 neon strips and signs get the neon placement validator (96), your formatting kept.
+  NEW `KBWNeonPlacement.lua` (identical file in Community, TikiTown and the Expansion).
+- **Not in this compare (held, needs your OK, nothing broken without it):** the 13 custom counter top buildables (notes 115, 119,
+  122, 127: our `05_simonmd_countertops.json` lines and their names; your `raven_05`) and the neon strip light colours (125, 127:
+  `lightR/G/B` in `kbwravencreek.tiles`, which is your file). Both live only in our held Raven Creek submod for now.
+
+**World Essentials base (WE-owned files)**
+- NEW `WorldEssentialsYogaAids.lua` (client, 83, 130): gym mats and the Community floor mats count as a yoga mat (Lifestyle: Hobbies).
+- `WorldEssentialsTakePinned.lua` (82): one animation per container, no stuck button (on top of your 11-24 form).
+- `WorldEssentialsBuildworksMultiPart.lua` (80): one line, the level test is now `math.abs(z - sq:getZ()) > 1`.
+- `KBWCommunity_TableTop.lua` (98, 101, 105, 124): only our `SPRITES` list grows. `fixHeight` is your upstream body again
+  (note 124 took note 118 back out; if you took 118, please drop it).
+- `KBWCommunity_TVScreens.lua` (98): 4 more screen rows.
+
+### mod.info lines you need to add
+- Community: `pack=KBWCommunityStore` and `tiledef=kbwcommunity_store 8170`.
+- Expansion: `pack=KBWRavenCreekElevator`, `tiledef=kbwravencreekelevator 8173`, `pack=KBWRavenCreekTops`, `tiledef=kbwravencreektops 8172`.
+- TikiTown and base: none.
+
+### Superseded or withdrawn
+- Note 118 (radio / TV text lift) is reverted by 124. The floating text on a floor radio / TV is vanilla behaviour: won't fix.
+- The two emblem neon signs of note 123 are removed again (no art, no definitions, nothing shipped).
+- Record player: Lifestyle hook off, plain decoration (129 was undone by 131).
+- Note 122: green and red counter tops were removed, then restored the same day.
+- Note 109 is an FYI for your own "Tile Floors - Style 1-8" pieces (see below).
+
+### For the KBW dev (FYI)
+- Knox VE "Door Mat Rug" (`kbw.vanillaexpanded.decorations.rugs.floors_rugs_01_57`, `rugs.json`): the two tiles are in the
+  wrong order for both facings (W rows `[56],[57]`, N row `[58, 59]`), so the halves show swapped. Vanilla has no `SpriteGridPos`
+  for them, so the order is only in that definition (note 131). Not changed by us.
+- "Tile Floors - Style 1-8" (`05_floors.json`) can't be broken; building them like our Simon MD floor wedges would fix it (note 109).
+
+
+### 78. Glass walls and windows draw over things in front of them (TikiTown) (2026-11-24)
+- **Symptom (user, in game):** a TikiTown glass window drew over a pallet and a work-light pole standing
+  outside, in front of the wall.
+- **Cause:** our glass walls and windows use Drazion's own sprites, and most have no depth texture. His
+  pack assigns depth only to tiles 0-3 of each `tikitown_walls_commercial_0X` sheet, and none to
+  `walls_commercial_tterika_*` or most of `tikitown_newburbs_windows_01`. The other tiles have the same
+  roles but no depth, so they drew flat over everything. Audit (`pz_craft_loops/_glass_depth_audit.py`):
+  file 26 (glass walls), 125 tiles without depth; file 51 (storefront glass walls), 288 of 336; file 34
+  (Newburbs windows), 18 of 26.
+- **Fix (`tikitown_wall_overlays.py`, `glass_depth_assignments`):** the TikiTown submod's
+  `common/media/tileDepthTextureAssignments.txt` now gives 431 of those sprites a depth, the presets vanilla
+  uses for the same tile roles in `walls_commercial_01`:
+  - by tile flag: W window / wall `preset_depthmaps_01_4`, N `_5`, corner `_6`, end post `_7`, door
+    frames W `_2` / N `_3`;
+  - with no direction flag, by the face the piece is built on: Tterika's N glass walls (they carry only
+    `WindowLocked`) and flagless frame pieces get W `_4` / N `_5`, and the Newburbs window objects get
+    vanilla's window depth (`fixtures_windows_01_0` / `_1`).
+  Only sprites our definitions place. Drazion's own 76 assignments are left alone. Not touched: 25
+  sprites used only as menu icons, and 5 flagless file 26 sprites placed on both faces
+  (`tikitown_walls_commercial_0X_5 / _6 / _27`). This also changes how those Drazion tiles draw where
+  his map places them, which should be right too, as it's the vanilla wall depth.
+- **Test status:** built and checked (full build rc=0; 431 lines in the work copy and the test bundle).
+  NOT yet tested in game.
+
+### 79. "Bookshelf - In-Wall" blocks movement (TikiTown) (2026-11-26)
+- **Symptom (user, in game):** the in-wall bookshelf is solid and blocks movement.
+- **Cause:** its tile (`tikitown_furniture_03_40` / `_41`) is `MoveType=WallObject`, which vanilla hangs on
+  the wall edge so you can walk past it. Knox builds a non-prop object as an `IsoThumpable`, and without
+  `canPassThrough` / `blockAllSquare: false` that thumpable fills the whole square.
+- **Fix (`24_tikitown_bookshelves.json`, via `pz_craft_loops/fix_inwall_bookshelf_passthrough.py`):** the
+  piece gets `canPassThrough: true, blockAllSquare: false`, the same object flags as our Raven Creek in-wall
+  shelves. The Reinforced version is generated from it and has them too. Only newly built ones change:
+  bookshelves already built keep their old flags until they're picked up and placed or rebuilt.
+- **Same pattern elsewhere, NOT changed yet (waiting on the user):** `_wallobject_solid_audit.py` lists 54
+  more pieces whose tile is a `WallObject` but which are built without `canPassThrough`, e.g. upper
+  cabinets (files 35, 67), Dirkies wall cupboards (file 40), TikiTown floating counters (file 23), wall
+  posters and signs (files 23, 49), pegboard gun racks (file 66), lockers (files 03, 65).
+- **Test status:** built and checked (full build rc=0; work copy and test bundle carry the flags). NOT yet
+  tested in game.
+
+### 80. Two-storey street and traffic lights can't be destroyed with a sledgehammer (base) (2026-11-30)
+- **Symptom (user):** our street lights can't be destroyed with a sledgehammer.
+- **Cause (`WorldEssentialsBuildworksMultiPart.lua`, `M.allowed`):** the check required the player to be on
+  the same level as every part (`character:getZ() ~= sq:getZ()` refused). Our two-storey street and
+  traffic lights (TikiTown file 52) are one 2-part Knox build, with the pole on the ground and the head one
+  storey up, so the head always failed and `ISDestroyStuffAction.complete` returned false. Single-tile
+  lamps don't go through this path.
+- **Fix:** that test becomes `math.abs(character:getZ() - sq:getZ()) > 1`, so a part one storey above or
+  below the player is allowed. The x / y distance check (4 squares) and everything else are unchanged.
+- **Test status:** tested against mocks only (lupa): head at z+1 allowed, same z allowed, z+2 refused, more
+  than 4 squares away refused. NOT tested in game. The test bundle's own `KBWCommunity_MultiPart.lua` has no
+  level check, so only WE with this file can show it.
+- Also found (no change): permanent lights are capped at radius 20 by the engine
+  (`LightingJNI.checkLights`), and our street light heads are already at 20; bulb burn-out is the sandbox
+  option `LightBulbLifespan` (0 disables it server-wide).
+
+### 81. Restore Window for broken TikiTown windows (TikiTown, 2 NEW Lua) (2026-11-30)
+- **What:** right-click a broken TikiTown window, "Restore Window": costs 1 `Base.GlassPanel`, needs
+  Glassmaking 5, puts the window back unbroken (`IsoWindow.setSmashed(false)`, which also clears
+  `glassRemoved` and refills health). Offered from the glass-removed state, or from broken when the tile has
+  no glass-removed art. 198 window sprites (188 with a glass-removed state, 10 broken-only).
+- **Files (generated by `pz_craft_loops/window_restore.py`, called from `build_tikitown_mod.py`):**
+  `lua/shared/KBWTikiTown_WindowRestore.lua` (sprite tables + `ISRestoreWindowGlass` timed action) and
+  `lua/client/KBWTikiTown_WindowRestoreMenu.lua` (the option). Details: `zomboid/TODO_window_restore.md`.
+- **Decisions made without the user (to confirm):** matching is by sprite name, so map-placed windows with
+  these sprites get the option too; no Glassmaking XP; English fallback text (no translation keys).
+- **Unchecked:** `setSmashed(false)` doesn't call `PolygonalMap2.squareChanged`, so zombie pathing right
+  after a restore isn't verified.
+- **Test status:** tested against mocks only (lupa, `next` removed). NOT tested in game. Not in the test
+  bundle yet (`build_merged_test_mod.py` doesn't call the generator).
+
+### 82. Take Pinned: one animation per container, and no stuck button (base) (2026-11-30)
+- **Symptoms (players, on the server, after note 76 shipped):** the take animation repeats for every item;
+  with a big pile the button can stay on "Stop Taking Pinned" with nothing taken.
+- **Causes (`WorldEssentialsTakePinned.lua`):**
+  - The loop queued the next item only once the queue was empty, so vanilla never merged the transfers.
+    Vanilla merges consecutive `ISInventoryTransferAction`s with the same source and destination into one
+    looped action (`canMergeAction` / `checkQueueList`), which is why Take All shows one long animation.
+  - The button label is only set when the controls row is laid out (`buildControl`), and `finish()` never
+    asked for a relayout. The "none found" / "no room" messages were never shown, and a wait on a queue
+    that never empties had no time limit.
+- **Fix:**
+  - One batch per source container: every pinned item from it is queued together (room checked with the
+    weight already reserved), then the loop waits for the queue to empty and for the MP sync (note 76's
+    3 s, once per batch instead of per item). A batch where nothing arrived still ends the run (cancel).
+  - `finish()` refreshes the loot window (`renderDirty`, `refreshBackpacks`), shows "Taking pinned items:
+    N" / "No room for N pinned item(s)" / "No pinned items nearby", and logs found / queued / moved / no
+    room counts.
+  - A watchdog ends the run after 10 s without progress (queue length unchanged and nothing moved).
+  - The scan is unchanged.
+- **Test status:** tested against mocks only (`pz_craft_loops/_takepinned_mp_mock.py`, lupa, `next`
+  removed). Your current file vs ours, 8 items: queued at once 1 vs 8; MP-timing run 656 ms vs 208 ms;
+  stuck queue never ends vs stops at 10 s; messages none vs shown; cancel still stops both. Kahlua scan
+  clean. NOT tested in game. The test bundle now carries this file for a single-player check.
+
+### 83. Yoga Aids: gym mats and our floor mats count as a yoga mat (base, NEW Lua) (2026-11-30)
+- **What:** with Lifestyle: Hobbies (`LifestyleHobbies`), standing on or next to (1 square) a vanilla Gym
+  Mat (`recreational_sports_01_34/35`) or one of the six Community floor mats (`WECommunity_PitStop2_12`-
+  `35`) gives the same +1 yoga bonus as a bath mat (it stacks with a real bath mat, capped at Lifestyle's
+  6), and counts as the mat when `SandboxVars.Yoga.RequiresMat` is on (the menu option is enabled too).
+- **How:** NEW `World Essentials/42/media/lua/client/WorldEssentialsYogaAids.lua` wraps
+  `LSYogaAction.waitToStart` and `ZenWellnessContextMenu.Options.Yoga.canPerform`; Lifestyle's own mat list
+  is a local function and can't be extended. Does nothing without Lifestyle. Installs at load and again at
+  OnGameStart (in case Lifestyle loads after World Essentials), each wrap only once.
+- **Test status:** tested against mocks only: 45 checks on Lifestyle's REAL files under lupa (`next`
+  removed), including Lifestyle loading after this file (`pz_craft_loops/_we_yoga_aids_test.py`). Kahlua
+  scan clean. NOT tested in game. Also in the test bundle.
+
+### 84. TikiTown wall vents heat on electricity (TikiTown, NEW Lua) (2026-11-30)
+- **What:** the four TikiTown wall vents (file 53, `industry_tterika_01_0`-`7`, ids
+  `worldessentials.tikitown.industry_vent_high/upper/middle/low`) heat like a fireplace (`IsoHeatSource`
+  radius 6, temperature 35) while their square has power: the square's electricity flag, or grid power before
+  the shut-off on an indoor square (the ice machines' check). Right-click "Turn Heater Off / On", one switch
+  per vent, default on, stored in modData `KBWHeatOn`. Only vents built from our definitions (`KBW.buildableId`);
+  map-placed vent tiles don't heat.
+- **Why 35 and not 22 C:** indoors the engine targets `temperature + clamp(roomTemp - 30, -7, +7)`, so a 22 C
+  source gives no warming in a room above 15 C.
+- **Electric only:** a vent needs power (grid or generator) and doesn't add to a generator's fuel use, by design.
+- **How (NEW `World Essentials - TikiTown Buildworks/42/media/lua/shared/KBWElectricHeat.lua`, generated by
+  `src/pz_craft_loops/electric_heating.py`):** heat sources aren't saved or synced, so each client and the server
+  add one when the square loads (its own `LoadGridsquare` handler filtered by the 8 vent sprite names, because
+  `WorldEssentialsCommunityGrid.register` takes only its fixed allowlist), when a vent is built (stage
+  `onCreate = "KBWElectricHeat.OnCreate"`) and when the switch changes. They are removed on `ReuseGridsquare` and
+  `OnObjectAboutToBeRemoved`. EveryTenMinutes re-checks power, the switch and pieces removed without an event;
+  EveryOneMinute only picks up newly built vents. Toggles go through `OnClientCommand` / `OnServerCommand`
+  (module `KBWElectricHeat`); the server checks the module, numeric coordinates, that the piece is there and that
+  the player is within 10 squares.
+- **Note for the build:** the vents' `onCreate` must resolve when Knox builds them, or Knox refuses the build
+  ("OnCreate callback is unavailable"), so the Lua must ship with file 53.
+- **Test status:** tested against mocks (`src/pz_craft_loops/_electric_heating_test.py`, lupa, `next` removed,
+  0 failures). NOT tested in game. Open questions that only a game test answers: `IsoHeatSource` from shared Lua
+  on a server, whether Knox calls `onCreate` for these plain wall objects, `haveElectricity()` for generator power
+  on a dedicated server, and the context menu on a walk-through wall object. In the test bundle.
+- **CONFIRMED in game (user, 2026-11-30, test bundle, single player):** the vent heaters work. A server
+  (generator power on a dedicated server) is not reported yet.
+
+### 85. Elevator Doors (2 Wide) (Knox Buildworks Expansion, Raven Creek part; NEW file, Lua, tileset) (2026-11-30)
+- **Where:** in your Knox Buildworks Expansion, next to your Raven Creek files, as
+  `definitions/raven_10_simonmd_elevators.json`, so your `WorldEssentialsKnoxSimon.lua` gates it on `RavenCreek_B42`
+  like raven_02..09. `manifest.json` gets one line after raven_09, and `IG_UI.json` one key at the end. Our separate
+  Raven Creek submod stays out of the hand-offs: we follow your layout from now on.
+- **mod.info (yours, please add after `tiledef=kbwravencreek 8174`):** `pack=KBWRavenCreekElevator` and
+  `tiledef=kbwravencreekelevator 8173`. Without them the doors have no art.
+- **What:** one buildable, "Elevator Doors (2 Wide)" (`worldessentials.simonmd.elevator_doors`, Doors > Elevator
+  Doors). One build places both halves; each half is a normal KBW door (IsoThumpable) that opens and closes.
+  Right-click either half -> Elevator -> floor list moves the player to the same x,y on the chosen level, on the
+  side of the door they stood on, facing away from it. Needs power at both floors. Removing one half removes
+  the other. Doors stay closed during the ride. W and N facings only.
+- **Stops:** a complete pair of the same half type on the same two squares at another level, any distance, no
+  shaft check. Landing must be free (`isFree(true)`); no fallback to the other side. Safehouse guard as the ice
+  machines.
+- **Art:** Simon MD `fixtures_doors_Simon_MD` 48-51 / 56-59 (permission confirmed by the user), copied into a NEW
+  tileset `KBWRavenCreekElevator` (8 tiles): `pack=KBWRavenCreekElevator`, `tiledef=kbwravencreekelevator 8173`
+  (8173 isn't used by any WE submod). Each half gets its own open sprite in `onCreate`.
+- **Files (generated by `src/pz_craft_loops/simonmd_elevators.py`):** `10_simonmd_elevators.json`;
+  shared `KBWRavenCreek_Elevator.lua`, `KBWRavenCreek_ElevatorLink.lua` (`OnObjectAboutToBeRemoved`, server / SP),
+  `TimedActions/KBWRavenCreekElevatorAction.lua` (all checks repeated in `complete()`); client
+  `KBWRavenCreek_ElevatorMenu.lua`, `KBWRavenCreek_ElevatorClient.lua`; `kbwravencreekelevator.tiles`,
+  `texturepacks/KBWRavenCreekElevator.pack`; a NEW `Translate/EN/ContextMenu.json` (13 `ContextMenu_KBWRC_Elevator*`
+  keys; the Expansion had none) and `IGUI_WESimon_elevator_doors` in `IG_UI.json`. The Lua loads without Raven
+  Creek too, but does nothing unless a door from our tileset exists.
+- **Your MultiPart file:** `WorldEssentialsBuildworksMultiPart.lua` `ours()` doesn't cover `worldessentials.simonmd.`,
+  so the linked removal is our own hook. If you extend `ours()`, both run; ours guards against re-entry.
+- **Known gaps:** a lone half stays if its partner was on an unloaded chunk when removed (the menu says it's missing
+  a door). No sound or animation; followers and animals on a lead aren't moved. `AntiCheatNoClip` (off by default)
+  might revert a ride; not resolved.
+- **Test status:** tested against mocks (`src/pz_craft_loops/_test_elevator_mock.py`, lupa, `next` removed, re-run
+  2026-11-30: all pass, Kahlua scan clean). NOT tested in game. In the test bundle. Needs a full game restart
+  (new tileset).
+- **Fix after the first in-game check (user, 2026-11-30):** opening a door swapped it to the other wall, like a
+  hinged door. Elevator doors slide into their own wall, so the open tiles now keep the closed tile's wall:
+  W 48 -> 50 and 56 -> 58, N 49 -> 51 and 57 -> 59 (was 51 / 59 and 50 / 58). Mock test updated and passing.
+  Doors built before the fix keep their old open sprite; rebuild them.
+- **CONFIRMED in game, single player only (user, 2026-11-30, test bundle):** the elevator works (menu, ride,
+  landing). Not tested on a server yet. The open-sprite fix above is not re-checked in game yet.
+- **Marked Completed by the user (2026-11-30, single player).** The ride and the open sprites work in single player.
+- **PLEASE READ, dev: never tested in multiplayer.** The ride moves the player between floors (`teleportTo` plus our
+  own server command). It has not been run on a server, so we don't know how anti-cheat or rubber-banding treat it.
+  You may prefer not to ship the ride. In that case it is easy to keep the 2-wide door and drop the elevator part:
+  - **Delete these 3 files** (they hold the whole ride: the right-click "Elevator" menu, the timed action and the
+    server's "arrive" handler; nothing else requires them):
+    - `42/media/lua/client/KBWRavenCreek_ElevatorMenu.lua`
+    - `42/media/lua/client/KBWRavenCreek_ElevatorClient.lua`
+    - `42/media/lua/shared/TimedActions/KBWRavenCreekElevatorAction.lua`
+  - **Keep `42/media/lua/shared/KBWRavenCreek_Elevator.lua`.** It registers no events. It holds
+    `KBWRavenCreekElevator.OnCreate`, which gives each half its own open sprite, and `raven_10` calls it from
+    `callbacks.onCreate`. If this file is missing, Knox refuses the build ("OnCreate callback is unavailable").
+  - **`42/media/lua/shared/KBWRavenCreek_ElevatorLink.lua` is optional.** Keep it and removing one half removes the
+    other. Delete it and the two halves are independent doors.
+  - **Optional clean-up:** rename the piece in `IG_UI.json` (`IGUI_WESimon_elevator_doors`, e.g. "Steel Sliding Doors
+    (2 Wide)"). The 13 `ContextMenu_KBWRC_Elevator*` keys in `Translate/EN/ContextMenu.json` are then unused and can go.
+  - **Nothing else changes:** the definition, tileset, mod.info lines and costs stay. Power is only checked by the ride,
+    so the plain doors work without power.
+  - If you'd rather drop the piece entirely: remove `raven_10_simonmd_elevators.json` and its manifest line, the 5 Lua
+    files, `kbwravencreekelevator.tiles`, `texturepacks/KBWRavenCreekElevator.pack`, the two mod.info lines and the
+    translation keys above.
+
+### 86. TikiTown industry pieces (TikiTown, NEW file 53) (2026-11-30)
+- **What:** `53_tikitown_industry.json` (7 buildables, generated by `src/pz_craft_loops/tikitown_industry.py`) from
+  tterika's `industry_tterika_01`, tiles 0-11, 32-33 and 40-41 only (user's choice). Pack tiles, no copies.
+  - Wall Vent (High / Upper / Middle / Low), tiles 0-7 (N / W pairs), one card "TikiTown Wall Vents". Hung on the
+    wall and walk-through (the file 39 object flags). They heat on electricity: note 84.
+  - The High vent sits a few pixels above the top of the wall. That is Drazion's art (no offset in our definition);
+    the user checked it in game and keeps it as is.
+  - Electrical Cabinet, tiles 8-11 (S / E / N / W). Solid. Decoration: the tile has no container.
+  - Wall-Mounted Computer, tiles 32-33. Walk-through, decoration. Other mods that look for a computer by sprite
+    name (e.g. Server Economy's `appliances_com_01_72`-`79` list) won't count it.
+  - Window Air Conditioner, tiles 40-41. A copy of KBW VE's Wall Air Conditioner (same recipe and flags), which is
+    decoration too.
+- **Test status:** CONFIRMED in game (user, 2026-11-30, test bundle): the four vents, the electrical cabinet
+  and the wall-mounted computer. The Window Air Conditioner is not reported yet.
+
+### 87. TikiTown stair railings and railings (TikiTown submod: NEW files 54 and 55) (2026-12)
+- **What:** stair railings that need no floor, plus railings and posts, from three TikiTown sheets. Each piece clones the
+  matching KBW Vanilla Expanded definition (recipe, knowledge magazine, object flags) with our sprites swapped in.
+  The stair railing is ONE piece in two layers, laid out like VE's Wooden Stair Railing (`requiresFloor: false`, the
+  2-tile upper part one level up over the first two squares). This removes the "needs a floor on the upper level" and
+  "break the stairs and rebuild" steps. Railings are hoppable like VE's.
+- **File 54** (`54_tikitown_railings.json`, `src/pz_craft_loops/tterika_railings.py`), sheet `fixtures_railings_tterika_01`, 21 pieces:
+  Dark Brown Wood (stair, railing, railing with tall post, tall post), White Wood (the same four), Wood and White
+  (stair, stair top, landing railing, landing corner, landing post, landing end), Dark Wood (the same six), Grey Metal (stair only).
+- **File 55** (`55_tikitown_railings_02.json`, `src/pz_craft_loops/tikitown_railings_more.py`), 11 pieces: sheet
+  `tikitown_railings_02`, five colours (Green, Red, Cream, Blue, Taupe Baluster), each a stair railing and a railing;
+  sheet `tikitown_railings_01`, "Dark Metal Wall Stair Handrail" (wall-mounted, walk-through, 3-square run, one layer).
+- **Cost:** copied from the VE piece each one clones. Wood stair railing: hammer, 6 planks, 6 nails, 4 screws, Woodwork 4.
+  White Wood and Wood and White add a paintbrush and white paint. Metal stair railing (Grey Metal, Dark Metal handrail):
+  welding mask, 2 small sheet metal, 6 metal bars or pipes, torch and welding rods, 4 screws, MetalWelding 4. Runs and
+  posts: planks, nails, Woodwork 3 (white ones with paint). The five baluster colours use the plain wood cost (VE has no
+  coloured-paint recipe).
+- **How the tile order was checked:** by rendering every stair on its 3+2 layout and looking at the handrail join
+  (`zomboid/railings/_stair_check_tterika.png`, `_stair_check_ts02.png`, `_probe_ts01.png`). All five tterika finishes and all
+  five baluster colours join cleanly.
+- **Second pass (2026-12, same files, built and checked, NOT tested in game):** file 54 is now 27 pieces: Wood and White
+  "Stair Rail Stub" (tterika 54 / 70, pass-through like the landing post) and five Grey Metal pieces cloned from WE's own
+  "Stair Fence" styles 1 / 2 / 3 (tterika 104-110, 112): Stair Fence, Stair Fence B (second run variant), Stair Fence Sloped End,
+  Stair Fence Corner, Stair Fence Post. Cost and object flags are WE's, with the floor requirement dropped and hoppable on the
+  runs and the corner. File 55 is now 41 pieces: per baluster colour Short Railing (ts02 13 / 14), Short Railing B (13 / 15),
+  Tall Post (7), Newel Post (20), Newel Post (Rear) (21), Post (23); they clone VE's railing / railing post / tall post
+  (posts walk-through). Renders in `zomboid/railings/_leftover_*.png`.
+- **Skipped (reasons in `zomboid/TODO_stair_railings.md`):** Community `railings_ddd_01` (no tile properties or addon entry;
+  panels do not sit on a tile edge, and the steep panels do not follow a stair, `_ddd_on_diamond.png`, `_ddd_stair_try_*.png`),
+  tikitown_railings_01 12-15 (floor spurs) and 19 / 20 (V pair on two diagonal squares). No new Community file was made.
+- **Files:** NEW `TikiTown/.../definitions/54_tikitown_railings.json`, NEW `55_tikitown_railings_02.json`, manifest, `IG_UI.json` (names).
+- **Test status:** built and checked (ids unique, every sprite in the tiledefs, JSON valid, no vanilla sprites left), NOT
+  tested in game. To check: stairs going up both ways (W and N) place without a floor above and the handrail joins; the
+  wall handrail walks through and sits flush to the wall; railings can be hopped. In the test bundle (In Progress).
+- **Stair Top End versions (user, 2026-11-30):** the stair railing is one two-level piece, so a separate Stair Top
+  Railing couldn't go at its upper end (and needed a floor there). Wood and White and Dark Wood now also have
+  "<finish> Stair Railing (Stair Top End)": the same piece with its highest upper tile swapped for the finish's
+  Stair Top tile (W 53 / 77, N 64 / 88), which turns into the landing. The separate Stair Top Railing no longer
+  needs a floor. The other finishes and colours have no Stair Top tile. Checked by render
+  (`_stairtop_final.png`), NOT tested in game.
+
+### 88. Dirkies radiators heat on electricity (Community submod: NEW file 76, shared Lua now holds both lists) (2026-12)
+- **What:** two new buildables in `76_community_dirkies_radiators.json` (generated by `src/pz_craft_loops/dirkies_radiators.py`),
+  from Dirkies' `edit_ddd_RUS_decor_house_01` tiles (pack tiles, no copies): "Cast Iron Radiator (White)" (tiles 4 W, 5 N,
+  6 E, 7 S; id `community.dirkies.radiators.radiator_white`) and "Cast Iron Radiator (Weathered)" (13 W, 12 N, 15 E, 14 S;
+  `...radiator_weathered`). Category Furniture and Appliances, subcategory Climate. Facing = the wall edge, read off the art.
+  They stand on the floor against a wall and are walk-through (same object flags as the wall vents), because the pack
+  tiles are not solid.
+- **Cost (copied from Knox VE's Air Conditioner inputs, scaled down):** screwdriver + wrench (kept), 2 sheet metal,
+  2 small sheet metal, 2 thin copper pipe, 3 electric wire, 2 electronics scrap, 8 screws. Electricity 4, MetalWelding 2.
+- **Heating:** same as the vents (note 84): radius 6, temperature 35, power only, one right-click switch per piece, only
+  pieces built from our definitions heat. Stage `onCreate = "KBWElectricHeat.OnCreate"`, tag `electric-heater`.
+- **Lua clash (please check):** `KBWElectricHeat.lua` now ships at the SAME path in BOTH submods (TikiTown and Community),
+  byte-identical, each containing the vent AND radiator ids and sprites. Two mods with one path load only one copy, so
+  identical files make it safe whichever loads, and the radiators' `onCreate` resolves with Community alone (Knox refuses
+  a build whose `onCreate` is unavailable). If you merge it into one place, keep one copy of this file.
+- **Files:** NEW `Community/42/media/KnoxBuildworks/definitions/76_community_dirkies_radiators.json`, NEW
+  `Community/42/media/lua/shared/KBWElectricHeat.lua`, CHANGED `TikiTown/.../KBWElectricHeat.lua` (longer lists, same code),
+  `IG_UI.json` (2 names).
+- **Test status:** tested against mocks (`_electric_heating_test.py`: built radiator heats, power cut, switch, map tile
+  ignored, both lists, identical file; 0 failures), Lua syntax and Kahlua scan clean. NOT tested in game. Same open
+  questions as note 84, plus: the radiator art/facings are read from the tiles only, and the walk-through setting on a
+  floor object (`canPassThrough`) is untested. In the test bundle (In Progress).
+- **CONFIRMED in game (user, 2026-11-30, test bundle, single player):** both radiators work (heat, switch). A server is not
+  reported yet.
+
+### 89. Dirkies stairs can stack straight above each other (Community, file 60) (2026-11-30)
+- **Symptom (user, in game):** a flight of our stairs can't be built directly above the flight below, so stairwells have to
+  be offset on every level.
+- **Cause:** Knox's `Placement.validate` requires a floor on the anchor square unless `placement.requiresFloor` is `false`.
+  Above a flight there is no floor (vanilla's stairs `OnIsValid` forbids one over every stair square), so the next flight
+  up is refused with "floor required". Vanilla `ISWoodenStairs` has no floor rule (`isFreeOrMidair`).
+- **Fix:** the 7 Dirkies stairs get `"requiresFloor": false` in their placement (`dirkies_stairs.py`). Nothing else in the
+  file changed. Knox still runs `BuildRecipeCode.stairs.OnIsValid` on each tile (no floor above, a clear top).
+- **Note for you:** KBW Vanilla Expanded's own stairs (`stairs.json`) have the same limit. They aren't ours, so we didn't
+  touch them; the same one-field change would fix them.
+- **Test status:** built and checked. NOT tested in game. In the test bundle.
+
+### 90. Rest of Dylan's Diorama, Electronics, Future Room and Random Furniture sheets (Community, files 77-80) (2026-12)
+
+- **What:** 141 new pieces from the Community pack's `dylanstiles` sheets, all on OUR OWN copies of the art (the user wrote
+  "FandomFurniture"; `dylanstiles.tiles` has no such set, the match is DylansRandomFurniture01-04).
+  - 77 `community_dylan_diorama.json` (38): 16 diorama blocks (moon sand / grey, 8 grass; tables, Surface 30), 18 models that
+    stand on them (table-top pieces), 4 wall posters / boards.
+  - 78 `community_dylan_electronics.json` (36): computers, printers, radios, media players, mics, keyboards, fan tower, server
+    rack, 3 vacuum cleaners, wall air-conditioner unit, security camera, and the Retro Teal Refrigerator.
+  - 79 `community_dylan_future_room_more.json` (4): DylansFutureRoom01 4-11 (plant pod, delivery robot, black low table,
+    treatment chair). The user counted 2 missing pieces; the unused tiles hold 4 distinct ones. Drop what you don't want.
+  - 80 `community_dylan_random_furniture.json` (63): RandomFurniture01-04 (pet beds, cradles, safe, benchtop machines, casino
+    tables, photocopiers, office / lab / radio equipment, electrical boxes, whiteboard, sacks, rope ladders, desk racks).
+- **Why copies:** Fort Waterfront registers a different `dylanstiles`, so raw Dylan names place the wrong tiles, and WE's private
+  `WECommunity_*` set covers only 139 sprites (none of these). The build would refuse the sync on unmapped Dylan sprites; it
+  didn't (no raw Dylan names in the work copy).
+- **Copies:** `KBWCommunityIceShell_320..577` (258 tiles) in the existing tileset `KBWCommunityIceShell`, a new FIXED block after the
+  monitoring TV screens (last used 317). Existing indexes unchanged. `kbw_tilepatch.DYLAN_MORE_BASE`, catalogue in
+  `dylan_more_data.py`, definitions by `dylan_more_sheets.py`. Tileset is now 584 tiles (was 320). **No new tiledef, no change to
+  WE's mod.info.** Depth: the pack's cell for the source tile where the pack has one; 139 copies (most of RandomFurniture03 / 04, unused
+  Electronics / Diorama / Future Room cells) have no depth cell and draw with the engine default, like the Blackwood copies.
+- **Table-top pieces:** raised art (counter height) is Surface 34 (diorama models 30) + IsTableTop + IsSurfaceOffset and its sprites are
+  added to WE's `KBWCommunity_TableTop.lua` SPRITES list (WORK copy, done by the build: `sync_we_tabletop_sprites`). **Flag to
+  the WE dev:** that WE-owned file changed again.
+- **Not functional (decoration):** TVs, radios, lamps, computers, the treatment chair (no seat). Only storage (safe, vending cooler,
+  4 sacks, with Reinforced versions) and the Retro Teal Refrigerator (vanilla fridge flags, VE refrigerator cost) work.
+- **Costs (closest existing piece):** electronics = Dylan CRT Television (file 53; small items half amounts); metal items = Future low
+  table (50); wood = Future bed (50), half for diorama blocks; fabric decor = Dylan punching bag (53); containers = Dylan locker
+  (41) / crate (41) for sacks; plant table = Future planter (67); fridge = VE white refrigerator.
+- **Orientation is read from the art** for Diorama / Electronics / FutureRoom (no tile properties): first tile of a pair = Facing S.
+  RandomFurniture uses the pack's Facing. Contact sheets + composites: `zomboid/communitytilepack/dylan/`.
+- **Skipped:** Diorama 8 / 15 / 33 (hung from above), 39 and 56-63 (empty); RandomFurniture02 14 / 15 / 44-47 and 04 22 / 23 / 28-31
+  (empty); RandomFurniture04 12-19 (metal racks, duplicates of existing shelving, with fill overlays).
+- **Whiteboard (user, 2026-11-30):** RandomFurniture03 40-43 are one 2-tile whiteboard in two orientations, now
+  "Whiteboard on Stand (2 Wide)": W face 41 (north square) over 40, N face 42 (west) + 43 (east), joins checked by composite.
+  41 / 43 are copies 578 / 579, appended after the others, so no earlier copy index moved. The KBWCommunityIceShell tileset
+  (584 tiles) now has 4 free slots (580-583).
+- **Test status:** built and checked. NOT tested in game. Files are `In Progress` in the test bundle ("Dylan").
+
+### 91. Working TVs, radios, lamps and optional-mod pieces in the Dylan Electronics sheet (Community, file 78) (2026-12)
+
+- **What became functional** (file 78, same piece ids, so existing definitions keep their ids; generated by `dylan_more_sheets.py`
+  + `dylan_more_data.FUNC`, tile data in `kbw_tilepatch`):
+  - **Grey CRT Television** (DylansElectronics01 12 / 13) and **Retro Portable TV** (18 / 19): working TVs (`nativeObject` television,
+    vanilla TV tile flags, own generated screen frames, test card / broadcast / tape as every other TV). Cost = the Dylan CRT
+    Television (file 53). Renamed (the "Prop" is gone). Category Appliances / Radios & TVs.
+  - **Orange Retro Radio** (27 / 28) and **Boombox** (56 / 57): `nativeObject` radio. The copies got vanilla radio tile flags
+    (`IsoType=IsoRadio`, `signal=radio`, `CustomItem=Base.RadioBlack`, table-top as before). Cost = Vanilla Expanded's ValuTech Radio
+    (receiver, amplifier, speaker, bulb, scrap, wire, aluminium, sheet metal, screws; CraftMakeshiftRadio knowledge or Electricity 7).
+  - **Tripod Table Lamp** (7) and **Studio Spotlight** (16, on a stand): `nativeObject` lightSwitch with vanilla light flags on the copy
+    (`lightswitch`, `lightR/G/B`, `LightRadius`: lamp 240/240/200 radius 6 like vanilla's lamp, spotlight 255/250/240 radius 8 like the
+    floor lamp's radius). No lit art exists, so there is no `HasLightOnSprite`: the light switches, the sprite does not change (the TikiTown
+    pole copies work the same way). Cost = TikiTown lamps (VE basic light setup: 10 electronics scrap, 4 wire, 5 scrap metal, bulb,
+    5 screws, Popular Mechanics: Lighting or Electricity 5), the spotlight + 1 metal pipe (floor lamp rule). Now in Lighting / Table
+    Lamps and Floor Lamps. B42 lights are radial, so the spotlight is just a light.
+  - **Black Alarm Clock Radio (32 / 33) and Brown Alarm Clock Radio (34 / 35) are working radios now (user, 2026-12, note 92):** they were
+    "Black / Brown Media Player" (decoration); the user says they are nightstand alarm-clock radios. Same ids, renamed, `FUNC` `"radio"`:
+    `nativeObject` radio, vanilla radio tile flags on their copies, cost = the same ValuTech radio cost as the Orange Retro Radio / Boombox.
+  - Left as decoration on purpose: the Desktop Speaker Bar (22 / 23): flat unlabeled box, not clearly a radio (the radios in file 80,
+    e.g. the Field Radios, are not touched either).
+- **TV tiles are not in the ice shell.** A TV's own index +16 / +32 / +48 must hold its screens (IsoTelevision.setupDefaultScreens adds
+  those sprites before WE's TVScreens Lua replaces them; on an ordinary copy that draws some other piece's tile, the bug the Wall Screen
+  TV copies were made for). So the 4 TV art tiles are at `KBWCommunityTVScreens_32..35` (the generated-screens tileset, tiledef 8186,
+  already in WE's mod.info) with the screens at +16 / +32 / +48 (48-51, 64-67, 80-83). The tileset grew from 30 to 88 tiles
+  (8 x 11); existing indexes unchanged. The old IceShell copies of 12 / 13 / 18 / 19 stay where they are, unused (index never
+  moves; TVs already built from them stay decoration). Facing was read against vanilla's TVs: 12 / 18 are Facing E (KBW face W),
+  13 / 19 Facing S (face N), the reverse of the sheet's "first tile of a pair = S" rule. **That rule may be wrong for other Electronics
+  pairs too** (it only matters for pieces whose behaviour depends on the facing).
+  Screen quads measured from the art, checked by composite (`_tvpreview91.png`).
+- **REMOVED by the user (2026-12, note 92): the Sapph's Cooking blender hook.** `KBWCommunity_DylanOptional.lua` no longer touches the
+  blender tiles (only the Lifestyle record player hook stays); the Red Blender is plain decoration again with its earlier small-electronics
+  cost (`elec_s`, half the Dylan CRT Television), same id. The paragraph below is history.
+- **Sapph's Cooking blender (nothing to hook into; hook since removed):** the mod (Workshop 3409143790, id `SapphCooking_B42`) has **no placed blender**. `SapphCooking.Blender`
+  is a hand-held `base:weapon` item (scripts/items/SapphCooking_items_misc.txt), used as the BaseItem of its evolved recipes
+  (milkshake, smoothie, puree, juice) and in BlendContents recipes. Craft recipe "SapphCooking Make Electrical Blender" (recipesPans.txt):
+  2 Small Sheet Metal, 2 Electronics Scrap, 1 Electric Wire, screwdriver (kept), MetalWelding 2 + Electricity 1, time 60.
+  Our blender now costs exactly that. With the mod active, `KBWCommunity_DylanOptional.lua` sets `IsMoveAble` + `CustomItem=SapphCooking.Blender`
+  on our two blender tiles, so vanilla's pick-up of the built blender gives the real item (the item is only set if the item
+  script exists). Without the mod the blender stays decoration. It cannot be "used" in place: B42 evolved recipes work on inventory items.
+- **Records / record player:** vanilla B42 has no vinyl and no record player (media scripts and Lua: only the Oldies Jukebox
+  `recreational_01_0 / 1` / `Base.Mov_Jukebox`, a plain moveable with an ambience sound). No installed mod has records or a
+  record player: no True Music (not installed), no vinyl mod; the "Vinyl" hits are vehicle roofs and Melos' Tiles for Miles distribution names.
+  The only working player is **Lifestyle: Hobbies** (3403870858, id `LifestyleHobbies`): its jukebox and its table-top **Gramophone**
+  (tile `LS_Inventions_2 / 3`, built from its Inventions skill) are found purely by tile properties: `CustomName=Jukebox`
+  (ContextSelfNames, server command handlers, interaction scan) with `GroupName=Gramophone` for the table-top version (no lights).
+  It needs power (`sqrHasEnergy`); music is its own tracks (+ True Music tracks if that mod is present). With the mod active the
+  same shim sets `CustomName=Jukebox`, `GroupName=Gramophone`, `IsMoveAble` on our two Record Player tiles (its gramophone tile has the
+  same table-top flags), so Lifestyle's menu (on / off, styles, volume) applies. Cost = Lifestyle's gramophone: 20 scrap metal,
+  10 electronics scrap, 10 brass scrap, 20 screws, 2 amplifiers, 3 electric wire, speaker, CD player, plank (+ screwdriver). Its own skill
+  (Inventions 7) has no KBW equivalent: **Electricity 5 instead** (my choice). Properties are set at runtime so without the mod
+  the tile stays a plain "Record Player". There are no records to play (it uses Lifestyle's tracks); real vinyl needs a record mod.
+- **Optional Lua (new, Kahlua-safe, guarded):** `KBWCommunity_DylanOptional.lua` (shared, in the Community submod, generated by
+  `dylan_more_data.write_optional_lua`, registered in `build_community_mod.py` and `build_merged_test_mod.py`). Uses `getActivatedMods():contains`,
+  `getScriptManager():FindItem`, `getSprite(n):getProperties():set` (vanilla's MOFarming uses the same call), all in pcall; runs at load, OnGameBoot,
+  OnGameStart and OnServerStarted until it has applied. Tested with lupa mocks (`_dylan_electronics_test.py`, `next = nil`): no mod, one
+  mod, both, item script missing, sprites not loaded yet, no Events table.
+- **WE-owned files changed (flag to the WE dev):** `KBWCommunity_TVScreens.lua` in `work/World Essentials (base, our files only)` got 4
+  rows (`KBWCommunityTVScreens_32..35` -> their 3 screens each), added by the build (`sync_we_tv_screens`). Nothing else WE-owned.
+- **mod.info:** no new lines. The TV tiles use the existing `tiledef=kbwcommunity_tvscreens 8186`, the other tile changes are in
+  the existing `kbwcommunity_iceshell 8181`. The new Lua file is an ordinary file of the Community submod (not in WE's owned lists).
+- **IceShell:** 584 tiles, slots 580-583 still free. Radio / lamp / spotlight tile flags changed on their existing copies
+  (400 / 401, 416 / 417, 438 / 439, 442): pieces already built from them are plain objects with the new flags, still decoration.
+- **Not done / needs the user:** no depth cells for the 4 TV tiles (default depth, like the Blackwood copies); the speaker bar (the media players became radios, note 92)
+  stay decoration; spotlight and lamp have no lit sprite.
+- **Test status:** built and checked (JSON valid, ids unique, no raw Dylan names, every sprite in a shipped tiledef, WE sync not refused,
+  `_lua_check.py` OK) and Lua tested against mocks. NOT tested in game. Pending item added.
+
+### 92. Dylan store sheets: neon beer sign, gun store shelf, Bookies_Store; blender hook removed, alarm clock radios (Community, files 78, 81, 82) (2026-12)
+
+- **New tileset, NEW tiledef: WE's Community `mod.info` needs two new lines** (the IceShell has only 4 free slots, so the copies could not go there):
+  ```
+  pack=KBWCommunityStore
+  tiledef=kbwcommunity_store 8170
+  ```
+  8170 was checked free in every installed `mod.info` (Steam workshop, base game, Zomboid\mods + Workshop, our WE copies) and every builder
+  (8173 = elevator doors, test bundle; 8174-8189 used; 8190 ceiling). Our canonical build's mod.info (`build_community_mod.py`) and the test
+  bundle (`build_merged_test_mod.py`) have the lines; the WE work copy's mod.info is WE-owned and was NOT touched. New files for WE
+  (synced into `work/World Essentials - Community Buildworks`): `media/kbwcommunity_store.tiles`, `media/texturepacks/KBWCommunityStore.pack`,
+  `common/media/depthmaps/DEPTH_KBWCommunityStore.png` + `DEPTH_KBWCommunityStore_on.png`, `media/lua/server/Items/KBWCommunity_StoreOverlays.lua`,
+  definitions 81 / 82. The tiledef holds two tilesets (`KBWCommunityStore` and its lit twin `KBWCommunityStore_on`, same grid), exactly like
+  Simon MD's `KBWRavenCreek` + `KBWRavenCreek_on`: the game shows `<tileset>_on_<i>` for a lit `HasLightOnSprite` tile, so no third line is needed.
+  Code: `store_data.py` (catalogue, data only), `store_assets.py` (pack with 2 px gaps via `_write_pack`, tiledef, depth, overlay Lua),
+  `store_sheets.py` (definitions). 65 copies (72 cells). Copy numbering is by first use in `PIECES`: **append new pieces at the end only**.
+- **Where `bookies_store.png` comes from:** tileset `Bookies_Store` (8 x 8, 64 tiles) in `dylanstiles.tiles` / `DTilesPack.pack` of the Community
+  Tile Pack (3628736763, `UnofficialMappersCommunityTilePack`), by Dylan, the same author and pack as every other Dylan sheet we use, so it is
+  used the same way (tiles read from the installed pack, art copied into our own pack). It also exists in the original Dylan's Tiles (2599752664)
+  and in Fort Waterfront B42 (3486814612) under the SAME tiledef with different contents (Fort Waterfront: `DylansBar01` is 8 x 8 there, 8 x 6 in
+  the Community pack; fewer tiles carry properties). **So DylansBar01, Bookies_Store and DarthGunStore all have the Fort Waterfront clash
+  risk**: copies, no raw names (checked: none in files 77-82).
+- **A. Neon Beer Mug Sign** (file 81, `community.dylan.store.neon_beer_sign`): DylansBar01 0 (Facing S, attachedN = face N) and 1 (Facing E,
+  attachedW = face W) are **two facings of one sign**, not off / on (art: a red neon beer mug, "BEER"; the pack already marks both `lightswitch`
+  but with a near-white 255 / 200 / 200). No unlit / lit pair, so as Simon MD's Tsargate lamp: **lit = the pack art** (`KBWCommunityStore_on_<i>`),
+  **unlit = the pack art dimmed x 0.45** (`KBWCommunityStore_<i>`). Light colour from the art: the mean of the bright saturated pixels is
+  (180, 79, 79), scaled to max 255 = **255 / 112 / 112 (RGB 0-255, not HSB)**, radius 6. Stage `nativeObject: {type: lightSwitch}`; tile flags
+  `lightswitch`, `lightR/G/B`, `HasLightOnSprite`, `IsMoveAble`, `PickUpWeight 50`, `MoveType WallObject`, `attachedN / W`, `IsHigh` (the pack's
+  `PickUpTool/PlaceTool Electrician` and the shared `Neon Beer` GroupName are dropped; single tiles need no grid). Cost = the TikiTown neon sign
+  recipe for 1 tile (file 47: 2 electric wire, 4 electronics scrap, 1 small sheet metal, 1 bulb, screwdriver, Electricity 3) with Simon MD's
+  red bulb (`Base.LightBulbRed`), same construction (120, BuildWallNoTool, Electricity 20) and walk-through wall object. Pack depth cells 0 / 1
+  are used for both tilesets. The other DylansBar01 tiles (stools, beer-sign letters, rugs, counters, machines) were not asked for (counters 40-47
+  are already built in file 41).
+- **B. Gun Store Shelf (2 Wide)** (file 81, `community.dylan.store.gun_shelf`, container `shelves` 40 per tile, tag `reinforce` -> Reinforced version):
+  DarthGunStore 38 (west, left end panel) + 39 (east, right end panel), both Facing S = face N, row [38, 39]. **Generated orientation = face W
+  (Facing E)**: each tile mirrored left-right, rows north -> south = [mirror 38], [mirror 39]. This is the same relation the pack itself shows for
+  the identical Oakwood shelf in Bookies_Store (12 / 13 are the S pair, 15 over 14 the E pair: overlay 19 is pixel-exactly the mirror of 8, 17 of 10,
+  18 of 9, 16 of 11). Mirror 38 is the NORTH square (the index order of the pack's own E pair is swapped the same way). Fill overlays 36 / 37
+  (ammunition boxes) are mirrored with it. Registration: `KBWCommunity_StoreOverlays.lua`, the same vanilla `getContainerOverlays():addOverlays`
+  call as `KBWCommunity_GunRackOverlays.lua`, `{ name = "other", tiles = {...} }` per shelf tile, as the pack's `WorldFiller_dylan.lua` does for
+  38 -> {36}, 39 -> {37, 37}; the mirror's tiles map to the mirrored overlays. **The pack has no depth for DarthGunStore 36-39** (cells empty in
+  `DEPTH_DarthGunStore.png`), so there is nothing to mirror: these copies draw with the engine default, like the other Dylan copies without a cell.
+  The shelf is wood art; cost = the Dylan Store Bookshelf (file 54) requirements. Composite: `zomboid/communitytilepack/store/_gun_shelf_orientations.png`
+  (both orientations join, overlays sit on their shelf).
+- **C. Bookies_Store** (file 82, 12 pieces + 7 Reinforced versions). Storage pieces are containers (`shelves`, capacity 40 as on the pack tiles,
+  tag `reinforce`), signs / poster / boxes are decoration, all with BOTH orientations (the sheet has them; **no mirror was generated** for Bookies):
+  - Dark Wood Bookcase (22 / 23, overlays 20 / 21), Book Display Stand (26 / 27, 24 / 25), Cardboard Book Bin (30 / 31, 28 / 29), Blue Book Bin
+    (38 / 39, 28 / 29), Book Display Table (42 / 43, 40 / 41), Gray Metal Store Shelf End (60 / 61, 56-59): containers, 1 tile.
+    The grey shelf pair 44-47 and the Oakwood shelf pair 12-15 are **not rebuilt**: they already exist in file 41 (`Bookies_Store_13` "Wooden Bookstore
+    Shelf", `_45` "Metal Bookstore Shelf", on WE's `WECommunity_Bookies_Store_*` copies, confirmed in game).
+  - **Books for Charity Drop Box** (36, container): the pack has ONE orientation (S; cell 37 is empty). It carries lettering, a mirror would print it
+    backwards, so it is single-facing (face N only), not mirrored.
+  - **BOOKIES Wall Sign (3 Wide)** (0-2 on the W wall, 3-5 on the N wall; reads B-book-KIES on both, checked by composite
+    `_bookies_sign.png`), Quiet Please Wall Sign (32 / 33), Store Notice Poster (34 / 35), Big Sale Sign (62 / 63): wall pieces, walk-through
+    (`canPassThrough`), `_wallobject_solid_audit.py` lists none of them.
+  - **Stacked Storage Boxes** (6 / 7): table-top decoration (`IsTableTop`, Surface 34). The pack gives them `ContainerCapacity 15` but no `container`
+    type, i.e. they are not containers in the pack either, so I built decoration; their two sprites are on WE's table-top list.
+  - Costs: wood containers = Dylan Store Bookshelf (file 54), metal ones = the Dylan pegboard gun rack (file 66), bins = the Dylan crate (file 41),
+    signs / poster / boxes = the Dylan decor class (punching bag, file 53). No depth: the pack ships no `DEPTH_Bookies_Store`, so they use the
+    engine default.
+  - **Overlays registered for the new pieces AND for the 8 existing file-41 shelves** (on `WECommunity_Bookies_Store_12-15, 44-47`, the sprite names
+    those pieces really use; the pack only registers the raw `Bookies_Store_*` names, which those pieces don't use) using overlay art copies 8-11,
+    16-19, 48-55. That makes the existing, game-confirmed shelves show their fill when stocked: **a visible change to confirmed pieces**; drop the
+    first 8 rows of `OVERLAYS` / `EXISTING_SHELVES` in `store_data.py` to undo.
+  - Names went through `name_tooltip_pass` ("Grey" -> "Gray").
+- **D. File 78 (user):** the Sapph's Cooking blender hook is removed (see note 91). The Black / Brown Media Players are now **Black / Brown Alarm Clock Radio**
+  (same ids, `nativeObject` radio, radio tile flags on the copies, cost = Orange Retro Radio's). `_dylan_electronics_test.py` updated and passing.
+- **WE-owned files changed (flag to the WE dev):** `KBWCommunity_TableTop.lua` in `work/World Essentials (base, our files only)`: +2 sprites
+  (`KBWCommunityStore_38`, `_39`), added by the build. `mod.info` of the Community submod needs the two lines above (not edited in our work copy).
+- **Test status:** built and checked (JSON valid, 873 ids unique, every sprite in a shipped tiledef, no raw Dylan names, WE sync not refused,
+  `_lua_check.py` OK on `KBWCommunity_StoreOverlays.lua` / `KBWCommunity_DylanOptional.lua`, `_dylan_electronics_test.py` OK, `_verify92.py`). Composites
+  in `zomboid/communitytilepack/store/`. NOT tested in game. Files 81 / 82 are `In Progress` in the test bundle (prefix `community.dylan.store.`).
+
+### 94. Light bulbs of the two-storey street / traffic lights can be changed from the ground (TikiTown, NEW Lua) (2026-12)
+
+- **Symptom (user, in game):** on our street and traffic lights the "Add / Remove light bulb" entry shows but nothing happens.
+- **Cause (vanilla code, read from the game files):** the head (z+1) and its pole (z) are two `IsoLightSwitch` objects of one
+  sprite grid, each with its OWN bulb (`bulbItem`, default `Base.LightBulb`). `ISWorldObjectContextMenu.onLightBulb` does
+  `luautils.walkAdj(player, light:getSquare())`. For a head one storey up, `AdjacentFreeTileFinder.Find` finds no free tile on
+  that level, so `walkAdj` returns false and queues nothing (it has already cleared the player's queue): silent. Clicking
+  the pole works as an action, but it puts the bulb into the pole (radius-1 light) while the head keeps its old or burnt bulb.
+  Toggling worked because the pole is a switch and `switchLight` walks the grid.
+- **Fix:** `KBWTikiTown_StreetLightBulbs.lua` (NEW, shared, generated by `tikitown_lighting.py`; built by
+  `build_tikitown_mod.py` and the test bundle). It treats head + pole as one unit (found by sprite number and the square
+  one level up / down; other lights are untouched): the right-click menu always works on the pole (event
+  `OnPreFillWorldObjectContextMenu` swaps `fetchVars.lightSwitch`; the pole's displayed bulb follows the head), and
+  `ISLightActions` Add / Remove light bulb (`isValid*` / `complete*` wrapped) apply to the head and mirror onto the pole
+  (`setBulbItemRaw`, colours, `syncCustomizedSettings`). No WE-owned file changed.
+- **MP:** `complete()` runs on the server and edits both objects there, then broadcasts. No distance check is involved.
+- **Not covered:** a player standing on the upper storey. Disassembling a light (ISDisassembleMenu) still takes only one bulb.
+- **Test status:** Lua tested against mocks only (`_street_light_bulbs_test.py`, `_lua_check.py` OK). NOT tested in game.
+
+### 95. Dylan garden sheets (DylansGardenStuff01 / 02) on our own copies (Community, NEW files 83, 84) (2026-12)
+
+- **Why:** note 72 left the Dylan garden stuff out (raw `dylanstiles` names clash with Fort Waterfront, sprites not in `WECommunity_Dylan`).
+  Since we ship our own copies now (note 92), they are built on **KBWCommunityStore (tiledef 8170, the tileset of note 92)**. **No new
+  tiledef and no new `mod.info` lines**: the two lines from note 92 are enough. The tileset grew from 8 x 9 to **8 x 23 (184 cells, 179 copies)**; copy indexes 0-64 (files 81 / 82) did not move (checked against the old list), the 114 garden copies are
+  `KBWCommunityStore_65` .. `_178`. Code: end of `PIECES` in `store_data.py`, `store_assets._garden_props`, `garden_sheets.py`.
+- **Source of the entries:** the 45 "skipped" Dylan Building Menu addon entries (Plant_Containers / Plant_Shelves: `PlantCrateRecipe`,
+  `FlowerBedRecipe`) plus the rest of the two sheets. Already built from WE's `WECommunity_*` copies and NOT rebuilt: GardenStuff01 8-11, 18 (crates,
+  file 41), GardenStuff02 8-13 (trellis walls, file 44).
+- **File 83, Vegetation (57 pieces):** Wooden Plant Crates (G1 20, 22-31, 11 variants) and Stacked Plant Crates (G1 19, 21); Shrub Planters (G2 2, 14 / 15
+  with sign, 3); Stone Flower Planters (G2 4-7); Raised Garden Beds (G2 16-31 = 8 beds, each pair is one bed seen from both sides: N = 16 + k,
+  W = 31 - k); Tiered Plant Stands (G2 32 / 33 planted, 34 / 35 empty); Flower Barrels (G1 38-42, "Barrel Planters"); Potted Shrubs (G2 42, 43, 45-47),
+  Empty Plant Pot (44), Stacked Empty Pots A / B (49-52); Iron Flower Stand (G1 0 / 1); Sunflowers (G2 0 / 1); table-top Small Plant Crate (G1 4 / 5) and
+  Sapling Tray (G2 40 / 41); Plant Displays (G2 48, 53-61, plants on cardboard boxes).
+- **File 84, Decorations and Landscaping / Fencing (15):** Wheelbarrow (G1 2, 3, 6, 7 = four views), Lawnmower Red (32 / 33) and Yellow (60-63, four views),
+  Step Ladder (43 / 44), Garden Spade (36 / 37), Garden Gnome (34 / 35), Pink Hat Garden Gnome (45 / 46), Wooden Bee House (G2 62 / 63, a roofed box with
+  a bee badge; no name in the pack, my reading), 3 Bicycles (orange / red / green, 2 tiles, N face = G1 49 over 48 etc., W face = 50 beside 51),
+  wall pieces Green Wall Plant Shelf (G2 36 / 37) and Ivy Garden Art Frame (38 / 39) (walk-through), low hoppable fences Garden Picket Fence (G1 12 / 13)
+  and Short Wooden Divider (16 / 17) ("Fencing / Low", `hoppable`, no corner or post tiles exist). Colour / size variants are group cards.
+- **Tile properties:** copied from the pack tile (`BlocksPlacement`, `IsMoveAble`, `PickUpWeight`, `CanScrap`, `Material*`, `solidtrans`, `IsLow`, `IsHigh`,
+  `ForceSingleItem`), plus: Facing = opposite of the KBW face, `SpriteGridPos` / `GroupName` (= the piece name, never the pack's colour label) for the
+  bicycles, wall pieces get `MoveType WallObject` + `attached<face>` and lose `BlocksPlacement`, fences get `wall` + `WallN/W` + `HoppableN/W`, table-top
+  pieces `IsTableTop` / `IsSurfaceOffset` / `Surface 34`. A piece blocks its square only where the pack tile has `solidtrans` (checked by an assert).
+  Facing-less pairs (spade, gnome, sunflowers, flower crate, sapling tray, bee house, bed views) are two faces of one piece.
+- **Planters are decoration, not farming plots** (as the Dirkies pots, the TikiTown barrel planters and the Future Planter): category Vegetation, a dirt bag
+  drain, Farming XP, nothing growing. **No container among them, so no Reinforced versions.**
+- **Costs:** plant crates, beds, shrub boxes, tiered stands = the addon's `PlantCrateRecipe` (shovel + hammer, 4 planks, 5 nails, 2 uses of a dirt bag, Woodwork 4,
+  Farming 2; defaults of the addon's sandbox values); stone planters = `FlowerBedRecipe` (shovel, 5 stones, 1 dirt bag use, Farming 4). **The addon's water
+  buckets are left out** (no KBW piece takes water). Closest existing piece otherwise: barrels = TikiTown barrel planter (file 46), pots / plants / sunflowers /
+  trays = Dirkies Marigold Pot (file 64), metal tools / bicycles = Dylan Future low table (file 50, ladder / spade half), gnomes / wall pieces = Dylan decor
+  (file 53), bee house = the wood part of the plant crate recipe, fences = Dirkies Picket Fence (file 59; the divider without paint).
+- **Depth:** the pack's depth cell where it has one (flipped with the art); 48 of the 114 copies have none (the pack's cell is empty for them, e.g. the plant crates, wheelbarrow,
+  bicycles, barrels), they draw with the engine default.
+- **Not built:** GardenStuff01 14 / 15 / 47 (no art in the pack), no gates (the sheets have none).
+- **Check:** `_verify95.py` (ids unique over all 764 buildables, every sprite in the shipped tiledef and pack, no raw Dylan names, old indexes unchanged),
+  `_wallobject_solid_audit.py` lists none, WE sync not refused. Composites: `zomboid/communitytilepack/garden/_garden_pieces_1-6.png`.
+  Files 83 / 84 are `In Progress` in the test bundle (prefix `community.dylan.garden.`). NOT tested in game.
+
+### 93. Marble counter tops hidden on the Dirkie Black Counter (and 4 other counter families) (Raven Creek, in the Expansion) (2026-12)
+- **Defect (user, in game):** the marble top drew below the Dirkie "Black Counter" (`d_furniture_kitchen_01_107`); only a thin strip
+  showed at the front edge. Measured by `_countertop_scan.py` / `_countertop_black_composite.py` (composites
+  `zomboid/simonmd/_countertop_black_*.png`): our top is drawn as an attached sprite right after the counter with the depth cell of
+  vanilla's counter, so it only shows where its depth is <= the counter's own. Dirkie 48-111 and sofaking 8-15 have a depth 1 step nearer than vanilla's
+  (marble visible on 17-39% of its pixels, 100% on vanilla) and a silhouette 2-5 rows higher (top-edge shift measured against vanilla).
+  TikiTown `fixtures_counters_tterika_01` (all 168 tiles) lead by 1-2 steps (1-9% visible), also medical_ddd_01_8 and the theatre glass counters.
+- **Fix:** three more marble sets in a NEW tileset `KBWRavenCreekTops` (the 512-tile KBWRavenCreek is full): B = depth 2 steps nearer,
+  C3 / C4 = art 3 / 4 rows higher as well. The Lua picks the set from the counter's own sprite name (table baked from the scan,
+  `simonmd_countertop_variants.json`); a counter not in the table, or a missing tileset, uses the old set. Vanilla counters are unchanged.
+- **For the dev (Expansion):** `42/media/lua/shared/KBWRavenCreek_CounterTops.lua` (our change on top of your file: only added lines, your
+  `RemoveTileObject(part, false)` kept), NEW `42/media/kbwravencreektops.tiles`, `42/media/texturepacks/KBWRavenCreekTops.pack`,
+  `common/media/depthmaps/DEPTH_KBWRavenCreekTops.png`, and two lines in the Expansion's mod.info: `pack=KBWRavenCreekTops` and
+  `tiledef=kbwravencreektops 8172`. No definitions change. The existing pack / tiles / depth files are untouched.
+- **Still partly hidden:** vanilla crafted counters (`carpentry_02` 17-39: 9-15% of the marble's edge pixels, their depth leads by 4-6). Not fixed.
+- **Test status:** composites and a lupa mock test only; NOT tested in game. Test bundle In Progress.
+
+### 96. Neon lights can be built (and placed) where a counter or upper cabinet is already on the square (TikiTown, Community, Raven Creek in the Expansion, NEW Lua) (2026-12)
+- **Defect (user):** "our neon lights should be buildable even when an upper counter is in the way. lower too."
+- **Cause (Knox Buildworks `Validation/Placement.lua`, `Placement.validate`):** a piece with `placement.needToBeAgainstWall` takes the
+  against-wall branch (~line 527). A sprite with MoveType WallObject (Simon MD strips, OPEN sign, Dylan beer sign) is tested by
+  `hasAttachedWallSupport` (~147), which refuses when the square holds another WallObject on the same attachment that is IsHigh while ours is
+  IsHigh (every upper cabinet) or has neither IsHigh nor IsLow. A sprite without MoveType (TikiTown neon signs, file 47) goes through the generic
+  loop (~549) that answers "square already occupied" for ANY non-floor IsoThumpable on the square (every Knox-built counter / cabinet). The stage
+  `onIsValid` runs per tile after that branch (~647), so it can't override it; the solid check (~712) already ignores high wall objects.
+- **Fix:** the 49 neon pieces that had `needToBeAgainstWall` lose it (`requiresFloor` unchanged) and get the stage callback
+  `KBWNeonPlacement.OnIsValid`: the wall the tile's `attachedN/W/E/S` names (E / S = the neighbour's W / N wall; door and window frames count as in
+  Knox), and none of our neon pieces on the same edge. Counters, cabinets, upper cabinets are ignored. Corner / cap pieces never had the flag: unchanged.
+  The same file wraps vanilla's moveable Place (`ISMoveableSpriteProps:canPlaceMoveableInternal`) for our neon sprites (vanilla's yes kept, a no
+  re-checked with the same rule; vanilla refuses an IsHigh object next to an upper cabinet / counter, `ISMoveableSpriteProps.lua` ~1766 / ~1800).
+- **Pieces changed:** TikiTown 47: 5, 52: 1 (OPEN sign); Community 81: 1 (Dylan Neon Beer Sign); Raven Creek 07 (Simon MD strips and signs): 42, same 42
+  in the Expansion's `raven_07_simonmd_decor.json`. Nothing else in any definition changed (diffed before / after).
+- **For the dev:** NEW `42/media/lua/shared/KBWNeonPlacement.lua`, the IDENTICAL file in TikiTown, Community and the Expansion (same path in two mods:
+  only one loads, and the stage callback must resolve at build time, so each mod that has a neon piece ships it). Definitions: TikiTown
+  `47_tikitown_entertainment.json`, `52_tikitown_lighting.json`; Community `81_community_dylan_store_bar_gun.json`; Expansion
+  `raven_07_simonmd_decor.json` (our change on top of YOUR file: only the `needToBeAgainstWall` line removed and a `callbacks.onIsValid` block added
+  per piece, your CRLF / formatting kept). No tile, pack, mod.info or manifest change. The raven_07 change must go with the Lua file.
+- **Test status:** a lupa mock test (`_neon_placement_test.py`: wall present / absent per face, upper cabinet, counter, second neon on the edge, door
+  / window frame, moveable Place) and the Kahlua syntax check only; NOT tested in game. Test bundle In Progress.
+
+### 97. Hand-pump sinks renamed to "Well Water" (Community) (2026-11-30)
+- **What (user):** "hand pump" was a confusing name. The sinks are now "<Sink> (Well Water)", the card is "Well Water
+  Sinks", the medical sinks are "Large Industrial Sink (Well Water)" / "(Well Water, Reinforced)", and the tooltips say
+  "Draws well water". The picked-up item name (tile `CustomName`) is "Well Water Sink".
+- **Unchanged:** every id, translation key and sprite, so sinks already built keep working. Only the display text changed.
+- **Test status:** built and checked (no "hand pump" text left in the work copy or the test bundle). NOT checked in game.
+
+### 98. IceShell tileset over the 512-tile limit: radios / blender / keyboard floated, fridge not a fridge; Dylan TVs now table-top and solid (Community, files 77-80) (2026-12)
+
+- **User report (test bundle):** Grey CRT TV, Black / Brown Alarm Clock Radio, Red Blender, Electronic Keyboard, Boombox, Orange Retro Radio float
+  at table height on the floor; Grey CRT TV and Retro Teal Refrigerator have no collision; the fridge is not a fridge; the Retro Portable TV
+  only places on the ground.
+- **Root cause of the floating, the no-collision fridge and the dead fridge (one bug, found in the game log
+  `Zomboid\Logs\2026-12-04_17-30_DebugLog.txt` line 3384):** `java.io.IOException: ...kbwcommunity_iceshell.tiles: invalid number of tiles 584,
+  must be from 0 to 512 in KBWCommunityIceShell`. Note 90 grew the tileset to 584 tiles. The game rejects the tileset, so the **whole
+  KBWCommunityIceShell tileset loaded without ANY tile properties** (art still shows, the texture pack loads separately). So 398-417 had no
+  `IsTableTop` / `IsoRadio` / `signal` (no height fix, not radios), the blender and keyboard no `IsTableTop`, and the fridge 448 / 449 no
+  `solidtrans` / `container=fridge` / `IsFridge` / `Freezer` (walk-through, no container). This hit **every** IceShell piece in that session
+  (couches, Future fridges, pump sinks, Blackwood copies ...), not only the Dylan ones. Not caused by the table-top Lua: it logged no
+  "offset" line because no radio tile had `IsTableTop`. The definitions of these pieces already match the working ones (the fridge stage is
+  `{isProp, dismantable, blockAllSquare}` exactly like the confirmed Future fridge tiers, file 70).
+- **Fix:** the tileset is now split inside the same `.tiles` file (no mod.info change, same texture pack): `KBWCommunityIceShell` keeps slots
+  0-511 (512 tiles, the maximum; firstId 1) and the new **`KBWCommunityIceShellB`** (firstId 2) holds slots 512-579 as `KBWCommunityIceShellB_0..67`
+  (`dylan_more_data.slot_name` / `copy_name`, `kbw_tilepatch.write_iceshell_assets`, second depth map `DEPTH_KBWCommunityIceShellB.png`).
+  **Names of the 68 Dylan copies at slots 512-579 changed** (they cannot exist in a 512-tile tileset): pieces built in a test world from
+  the old `KBWCommunityIceShell_512..579` names become unknown sprites (test worlds only, nothing shipped). Indexes below 512 did not move.
+  The builder now raises if any tileset has more than 512 tiles.
+- **Dylan TVs (separate cause, `KBWCommunityTVScreens_32..35`, that tileset loads fine):** in note 91 I stripped the vanilla table-top flags
+  from the TV tiles. The art is table-height art (lowest pixel at rows 208-214; vanilla's Surface-15 table TVs `appliances_television_01_0-5` 206-211,
+  vanilla's floor TV 8 / 9 at 238), so on the floor both TVs hovered, and without `solidtrans` the CRT was walk-through. The tiles now carry **all** of
+  vanilla's TV flags (`IsTableTop`, `IsSurfaceOffset`, `Surface 15`, `BlocksPlacement`, `IgnoreSurfaceSnap`, `solidtrans`; only `CanScrap` stays dropped), and the
+  four sprites are on the table-top height list, so the finalize hook (KBW's native IsoTelevision gets no offset) lowers them on the floor and seats them on a
+  table / counter. Screens unchanged (+16 / +32 / +48).
+- **Why the radios / blender / keyboard need nothing else:** radios and TVs are native objects (KBW's `radio` / `television` handlers do not set a table-top
+  offset, only `lightSwitch` and `mannequin` do), so the existing `NativeObjectFactory.finalize` wrap in `KBWCommunity_TableTop.lua` applies it; the blender and
+  keyboard go through vanilla `placeMoveableInternal`, which applies it itself. Both only act when the tile has `IsTableTop`, which the lost props prevented.
+- **Other pieces in files 77-84:** all table-top / radio / lamp / fridge pieces of files 77-80 had the same cause (fixed by the split). Files 81-84 use
+  `KBWCommunityStore` (184 tiles) and are not affected. Every tileset of the canonical build is at most 512 tiles (checked by `_dylan_electronics_test.py`).
+- **WE-owned file changed (flag to the WE dev):** `KBWCommunity_TableTop.lua` (work copy, by the build): +4 sprites `KBWCommunityTVScreens_32..35`, and the
+  Dylan copies at 512+ are listed as `KBWCommunityIceShellB_<n>` (the old `KBWCommunityIceShell_512..` lines came off). Files for WE (synced): the second
+  tileset is inside the existing `kbwcommunity_iceshell.tiles`, its sprites in the existing `KBWCommunityIceShell.pack`, plus
+  `common/media/depthmaps/DEPTH_KBWCommunityIceShellB.png`. WE's mod.info needs no new line.
+- **Test status:** `_dylan_electronics_test.py` updated (tileset sizes, names, props of the six pieces, TV flags, table-top list), passing; `_lua_check.py` OK.
+  NOT tested in game. Needs a full game restart.
+
+### 100. Grey Metal stair top railing and Stair Top End (TikiTown submod: file 54, extends note 87) (2026-12)
+- **What:** the "Stair Fence Sloped End" (tterika 107 W / 112 N) is the metal stair top, not a fence end. A render
+  (`zomboid/railings/_stairtop_metal.png`) shows it matches the wood stair tops: a sloped last section plus the turn into the
+  landing, and it replaces the highest upper tile of the Grey Metal stair railing (W row 0 = vanilla 84, N column 0 = 97).
+- **Changes (`tterika_railings.py`):** renamed to "Grey Metal Stair Top Railing" (same id `...railing_metal_fence_slope`, so built
+  pieces still work; no floor needed, as before). NEW "Grey Metal Stair Railing (Stair Top End)" (`...railing_metal_stair_topend`):
+  the Grey Metal stair railing with 107 / 112 as its top upper tile, same cost and placement. File 54 is now 30 pieces.
+  The builder shows "Gray" in built names. Built and checked, NOT tested in game.
+
+### 99. Dylan test round 2026-12-04: what the 584-tile IceShell caused, and the real bugs (Community, files 77-84)
+
+- **Follow-up (user, in game): thin line across the Black Low Table (2 Wide).** Each of Dylan's tiles is anti-aliased along the
+  edge it shares with the other half (alpha ~200 on both sides), so together they never reach full opacity and the floor shows
+  through. `kbw_tilepatch._dylan_close_seams` now makes such pixels opaque on our copies when they lie inside the piece's
+  silhouette (composited on the iso grid); outer edges keep their anti-aliasing. It runs for every multi-tile Dylan copy: it
+  changed the Black Low Table (226 px), the Casino Roulette Table (296 px) and the Whiteboard on Stand (38 px). Art only: same
+  sprite names, no definition change. Checked by composite (`zomboid/communitytilepack/dylan/_lowtable_seam_fixed.png`), NOT
+  re-checked in game.
+
+- **Rule used:** the 2026-12-04 test ran with `KBWCommunityIceShell` over 512 tiles (log line 3384 "invalid number of tiles 584"), so every
+  file 77-80 piece had NO tile properties. Knox's `applyPartFlags` sets `blockAllTheSquare` from the tile's `BlocksPlacement` and
+  `canPassThrough` from `solidtrans`; a thumpable without them blocks only ONE edge, the placement check (Placement.lua ~712) never
+  fires, and light / container props are gone. Files 81-84 (`KBWCommunityStore`, 184 tiles) were not affected.
+- **1 Garden Picket Fence / Short Wooden Divider (file 84): real bug.** They were `placement.kind = wall` with `wall` / `WallN` / `HoppableN`
+  tile flags, so Knox's `findReplaceableWall` replaced the wall on that edge. Now plain walk-through decorations (kind object,
+  `canPassThrough`, no wall flags, no BlocksPlacement so an N and a W edging can share a corner), category Decorations / Garden Edging.
+  Same ids and names. They are no longer hoppable. Two on the same edge can stack (an edging, not a solid piece).
+- **2 Studio Spotlight / Tripod Table Lamp (file 78): old tileset (no light, no switch props) plus a real gap (no lit art).** Both moved to
+  `KBWCommunityStore` copies 179-181 (appended) with `HasLightOnSprite`, the light flags, and lit twins in `KBWCommunityStore_on`
+  (shade / light panel pushed to warm white, `store_assets.lit_lamp`; `_lamps_lit.png`). Vanilla lamp flags checked
+  (`lighting_indoor_01_8` / `_56`: `lightswitch`, `lightR/G/B`, `LightRadius`, `HasLightOnSprite`, table-top flags on the lamp); same ids,
+  nativeObject lightSwitch unchanged. The old IceShell copies stay, unused. The lamp is on the table-top list (Store name).
+- **3 Storage Sacks, 7 Roulette / Poker Table, 5 stacking (file 80 and the rest of 77-84): old tileset, hardened.** Without the tile props
+  the pieces blocked one edge only. Now also `blockAllSquare: true` is set in the definition for every solid piece, containers included
+  (their cost-source object had no flag). `_audit99.py` reads the built mod: 90 solid pieces, every tile has BlocksPlacement +
+  solidtrans, so the solid-on-solid check refuses a second one. No shared onIsValid was needed. Exempt as asked: table-top pieces,
+  wall pieces, walk-through floor decor (the lamps / TVs / radios on tables, planters made walk-through).
+- **4 Safe container title: real bug.** Vanilla B42 has no `safe` type (IG_UI.json lists none). `container_titles.py` adds
+  `IGUI_ContainerTitle_safe = "Safe"` to our IG_UI for any container type vanilla lacks (only `safe` today; `counter`, `shelves`,
+  `vendingsnack` are vanilla's). **The test bundle build needs the same call** (`ig_ui.update(container_titles.missing_titles(all_buildables))`).
+- **6 Black Low Table (file 79): real bug.** 8 + 9 are the two halves of one table (9 north, 8 south). Now one 2-tile piece "Black Low Table
+  (2 Wide)": face W = [9], [8]; face N = the mirrored picture, row west to east [mirror 9, mirror 8] (new copies `IceShellB_68 / _69`, appended).
+  Composite `communitytilepack/dylan/_black_low_table.png`. Same id.
+- **8 / 9 Diorama: models: old tileset (no IsTableTop). Bases: real change.** The models were already table-top pieces (Surface 30) on the height
+  list; `KBWCommunity_TableTop.lua` seats one on a base through `IsTable` + `Surface` (30 + base offset - 30). Bases now have no collision (no
+  solidtrans, walk-through object) but keep `IsTable`, `Surface 30` and BlocksPlacement.
+- **10 BOOKIES sign: real change.** Art of Bookies_Store 0-5 moved up 114 rows (measured on vanilla walls: tightest gap top 119 rows, bottom 5;
+  the shift makes them equal and no art leaves the tile), `IsHigh` on the tiles, no depth to move (pack has none). Composite
+  `store/_bookies_sign_raised.png` (before / after, W and N).
+- **11 Neon beer mug sign: real bug (depth).** Pack depth cell put it behind the wall. Tiles are on the right edges (tile 0 = N, 1 = W, checked
+  by `store/_neon_walls.png`). Depth is now the wall plane of the sign's own edge, 12 steps nearer (`NEON_DEPTH_BIAS`, the gun rack margin); lit twin same.
+- **12 Bicycles, Step Ladder, Wheelbarrow (file 84): real change.** Walk-through (solidtrans dropped from our tiles, object blockAllSquare false).
+- **Not touched / flag:** `build_merged_test_mod.py` (status sets, container titles call). `kbw_tilepatch._dylan_more_props` now adds `GroupName`
+  to multi-tile copies (whiteboard, low table, same value as the piece name). WE-owned `KBWCommunity_TableTop.lua`: +`KBWCommunityStore_179`
+  (tripod lamp), `IceShellB_*` unchanged. Needs a full game restart. Built and checked (`_audit99.py`, `_dylan_electronics_test.py`, `_lua_check.py`),
+  NOT tested in game. No new Lua.
+
+### 102. BOOKIES sign ends inside its wall, Ivy Garden Art Frame no longer spills over the next square, Short Wooden Divider is a fence again (Community, files 82 / 84) (2026-12)
+
+- **1 BOOKIES sign (user, in game: the last "S" stuck into the next wall).** Measured on 3 vanilla wall squares (`_bookies102.py`, composite `communitytilepack/store/_bookies_w_edge.png`):
+  W face: tile 2 (north square) art reached 28 px (757 px of art) past the wall's end line; N face: tile 3 (west) 23 px (820 px) before the west end and 84 px of tile 5 at the east end. The art is 216 / 218 px
+  long along the wall and the 3 squares are 193 px, so it cannot be shifted in. Fix: `store_data.WALL_FIT` + `store_assets._art`: the 3 tiles are compressed along the wall plane (scale ~0.89, same shear as the wall slope, premultiplied
+  bicubic) so the art spans the wall with a 2 px margin; 0 px outside after, both faces. Same sprite names, art only. The N face had the same defect (mirrored), so it was fixed too.
+- **2 Ivy Garden Art Frame (user: see-through spot in the wall east of the W version / south of the N version).** Cause (measured, `_ivy102.py`, `_ivy102_render.py`, `garden/_ivy_frame_fit.png`): the pack's art is 77 / 81 px wide on a 65 px wall
+  square, so 1208 / 1495 px of the art (W / N) lay over the neighbouring square, and its pack depth cell (a frame shape, a median 11 steps nearer than the wall plane) went with it: nearer depth over the neighbour's wall
+  hides the wall there. Fix: the art is fitted into the wall square the same way (`WALL_FIT` groups `IVY_W` / `IVY_N`, faint halo cut at vanilla's wall silhouette) and its depth is the wall plane of its own edge, 12 steps nearer
+  (`WALL_PLANE_SLUGS`, the Neon Beer Mug Sign method of note 99; vanilla preset cell 4 / 5, `_wall_plane_depth`). Now 0 depth pixels outside the preset's own wall footprint. Wall pieces checked, files 81-84: Neon Beer Mug Sign (wall-plane
+  depth already, no spill), BOOKIES / Quiet Please / Store Notice / Big Sale signs (no depth cell at all, so nothing to draw nearer; art spill only on the signs' own continuation or <= 71 px), Green Wall Plant Shelf (pack depth 44 steps nearer,
+  239 / 459 px of art + depth up to 7 px over the next square; user confirmed it fine, so NOT changed. If it ever shows the same hole, add `garden.wall_plant_shelf` to `WALL_PLANE_SLUGS` and a `WALL_FIT` group).
+- **3 Short Wooden Divider: a fence again, same id.** `kind object`, object `{isThumpable, blockAllSquare false, hoppable true}` (as the TikiTown railings of file 54), tiles carry only `HoppableN` / `HoppableW` (+ Facing, materials): no `wall` /
+  `WallN` / `WallW`, no `BlocksPlacement`, no `IsMoveAble` / `MoveType`. Knox's `findReplaceableWall` runs only for `kind wall` (`Placement.validate`, `cursor.canPassThrough ~= true`), so it can no longer replace the wall on the edge; with HoppableN / W
+  `applyPartFlags` sets `canPassThrough false`, so the divider blocks crossing its edge and is vaulted. Category "Fencing / Low" (as the Dirkies picket). The Garden Picket Fence stays the walk-through edging of note 99.
+- **Files:** `store_data.py`, `store_assets.py`, `garden_sheets.py`; regenerated `82_*`, `84_*` (and 81 / 83, unchanged content); checks `_bookies102.py`, `_ivy102.py`, `_ivy102_render.py`, `_fence102.py`. No new Lua, no builder run.
+  Built-and-checked only, NOT tested in game; needs a full game restart.
+
+### 101. Dylan files 77-80 test round: table-top placement, invisible borders, diorama depth, merges, lanterns, overlays (Community) (2026-12)
+
+- **Log (2026-12-04_20-19):** no tile or Lua error for our tilesets (no "invalid number of tiles", every texture pack loaded, TableTop hooks
+  installed, TVScreens gave all four Dylan TVs their screens). The table-top Lua fired as designed: radios lowered by 34 on the floor, figures by 30.
+- **Table-top pieces could not go on a table / counter / diorama block (3, 5, 15):** Knox's solid-on-solid check (Placement.lua ~718) sends an
+  `IsTableTop` tile to vanilla `ISMoveableSpriteProps:canPlaceMoveable`, and `canPlaceMoveableInternal` only accepts a tile with `IsMoveAble`
+  (`s.isMoveable`); without it `canPlace` stays false. Vanilla's radios / TVs / lamps and the working Blackwood / TikiTown table-top tiles have it,
+  ours did not. Every Dylan table-top copy now has `IsMoveAble` (126 tiles: models, figures, computers, desk phone, printers, lab gear ...).
+  The Blue Electrical Cabinet (RF03 28 / 29) is a floor box (art rows 178-244), left as a floor piece.
+- **Diorama (4):** the block's top face is the Surface-21 plane, not 30 (composite `dylan/_p101_onbase.png`). With 30 the models were lowered 60 px
+  on the floor, their feet landed on the square in front, whose floor is nearer: legs hidden. Models and blocks are now Surface 21 (on a block
+  offset 0, on the floor -21, feet on the floor diamond). Depth: every table-top / floor copy is capped at the floor depth it is drawn over (note 64
+  clamp, `_dylan_floor_cap`); models never farther than the block top (Moon Sand 1's cell); the 15 blocks without a pack cell use that cell.
+  `dylan/_diorama_on_base.png`. Game consoles (6): renamed "Game Console (Orange Cartridge)" (same id), both consoles and the VCR are table-top Surface 15.
+- **Invisible border (2):** the pack art has a ring of nearly transparent pixels (alpha 1-40, plus faint shadow and specks: 101 around the Orange
+  Retro Radio's 327 opaque ones), and the pack depth cell is 1-2 px wider than the art. Faint pixels still write depth, so they cut a ring out of
+  whatever is behind. `_dylan_polish` clears pixels under alpha 64 on single table-top copies, under 41 on the rest; depth is masked to the cleaned art
+  and its holes filled. TV art and its three screen frames get the same clean-up (screens clipped to the TV).
+- **Alarm Clock Radios (1):** art was 14-24 px off the tile centre and 6-8 px low. Radios, alarm clocks, boombox, speaker bar are moved so the bbox centre is
+  x 64 and the bottom is where vanilla's radio sits (Surface-34 plane + w/4); depth moves with them. `dylan/_radios_on_table.png` (vanilla radio first).
+- **Treatment Chair (8):** one 2-tile chair: face N = [10, 11] west to east, face W = mirrored, rows [m10], [m11] (copies `IceShellB_70 / _71`, appended).
+  Same id. `dylan/_treatment_chair.png`.
+- **Whiteboard (12, 14):** the line came from the halves overlapping (882 px: 838 are one half opaque under the other's anti-aliased rim). Note 99's
+  seam closing alone made 38 rim pixels opaque, i.e. a harder line. Now `_dylan_dedupe_overlap` draws each pixel once (rim cleared where the other half is
+  opaque, both-partial pixels merged into one tile), then the seams are closed. Built overlap 0 px. `dylan/_whiteboard_seam.png` (pack vs built, 2x and 0.5x).
+  Same pass on the low table, roulette table, chair. Walk-through now.
+- **Merges (9, 13):** "Reel Audio Recorder Cabinet" = RF03 20-23 (pack Facing S/E/N/W, KBW N/W/S/E); "Telescope on Tripod" = RF03 8-11 (Facing N/W/S/E ->
+  S/E/N/W), walk-through. Ids kept: `rf.recorder_cabinet`, `rf.telescope_tripod`. **Dropped:** `rf.dark_cabinet`, `rf.telescope_refractor`.
+- **Overlays (10, 11):** pack `WorldFiller_dylan.lua`: RF04 25 -> 24, 26 -> 27; RF03 54 -> 52, 55 -> 53, 60 -> 62, 61 -> 63 (the file-41 Lab Shelving, on WE's
+  `WECommunity_DylansRandomFurniture03_*`). New `KBWCommunity_DylanOverlays.lua` (ours, server/Items, mock-tested). The Black Desk Shelf Rack is a table-top
+  container (`shelves` 20, Reinforced version). **Dropped:** `rf.desk_papers`, `rf.flasks`, `rf.flask_rack` (copies stay as overlay art, no props).
+- **Lanterns (7):** "White Lantern" / "Red Lantern" (same ids) = lightSwitch floor lamps on **`KBWCommunityStore_182 / _183`** (appended at the end of
+  `store_data.PIECES`), lit twins in `KBWCommunityStore_on` (paper panels brightened, `store_assets.lit_lantern`), light 255/245/215 and 255/70/60, radius 5.
+- **Copies:** no index moved (`_p101_nomove.py` vs the test bundle). WE-owned `KBWCommunity_TableTop.lua` (work copy): +`IceShell_384-387, 412, 413`,
+  -`IceShellB_40-43, 62, 63`. `build_merged_test_mod.py` also writes the overlay Lua (status sets untouched). Tests: `_dylan_electronics_test.py`, `_audit99.py`
+  (its divider check now follows note 102), `_lua_check.py`, `_wallobject_solid_audit.py`. Built and checked, NOT tested in game. Needs a full game restart.
+
+### 103. Dylan garden test round: five cards, pots on tables, no endless stacking, halo clean-up, stone item, item checker (Community, files 83 / 84) (2026-12)
+
+- **Correction (master session):** the two garden gnomes stay FLOOR pieces (confirmed in game as built); this note's change
+  that made them table-top was reverted.
+
+- **1 Cards (user: merge by type).** Groups of file 83 (ids kept, only the group blocks changed): `plant_displays` "Plant Displays" (10), NEW `potted_plants` "Potted Plants" (9: 5 potted shrubs, Empty Plant Pot,
+  Stacked Empty Pots A / B, Iron Flower Stand; replaces `potted_shrubs`), `flower_barrels` "Flower Barrels" (5), `plant_crates` "Plant Crates" (14: 11 wooden, 2 stacked, the table-top Small Plant Crate;
+  replaces `plant_crates` "Wooden Plant Crates" and `stacked_crates`), `raised_beds` "Raised Garden Beds" (8). Unchanged cards: Shrub Planters, Stone Flower Planters, Tiered Plant Stands, Lawnmowers, Bicycles.
+  Cause of the loose pieces in the test bundle: `build_merged_test_mod.COMM_KEEP_GROUPS` dropped every group of 83 / 84; added `"83"`, `"84"` (one targeted edit, status sets untouched).
+- **2 Pots below tables.** Empty Plant Pot, 5 Potted Shrubs, Stacked Empty Pots A / B and the 2 Garden Gnomes were floor pieces with floor-height art. Now `kind tt` like the Small Plant Crate:
+  tile `IsTableTop` + `IsSurfaceOffset` + `Surface 34` + `BlocksPlacement` + `IsMoveAble` (no `IsLow`), tag `table-top`, on WE's table-top list through the existing sync (WE-owned `KBWCommunity_TableTop.lua`
+  work copy: +14 sprites `KBWCommunityStore_111..120, 153..156`). Art is raised like table-top art (the Lua lowers a Surface-34 piece 68 px on the floor): `kbw_tilepatch._dylan_recentre` for the centred pieces
+  (shifts -56..-73 px), a plain 68 px lift for the stacked pots (they stand in a corner of the square; centring would make A and B identical). Depth moves with the art, `_dylan_floor_cap`. Floor-only pieces
+  unchanged: barrels, displays, beds, crates, tiered stands, iron stand, sunflowers, spade, tools, bikes. Small Plant Crate and Sapling Tray were already correct (art not moved).
+- **3 Endless stacking.** Cause: the pack tiles of the pots / shrubs had no `BlocksPlacement`, so Knox's solid-on-solid check (Placement.lua ~712) never fired. As table-top tiles they carry it, and Knox then asks vanilla
+  `canPlaceMoveableInternal`, which refuses a second `IsTableTop` object on a square (`not square:has("IsTableTop")`). Every other square-filling garden piece already had `BlocksPlacement` (checked on all 72 pieces).
+  Exempt (intended): wall pieces, Garden Picket Fence (edging), Short Wooden Divider (fence). `_audit99.py` now checks files 83 / 84 (BlocksPlacement on every non-exempt tile, complete table-top props, on the list) and prints the cards.
+- **4 Halo.** `kbw_tilepatch._dylan_clear_halo` (factored out of `_dylan_polish`, same behaviour: alpha < 64 on single table-top copies, < 41 on the rest). `store_assets._garden_polish` runs it on all 110 garden copies with art
+  (40,875 px) and masks every depth cell to the cleaned art (`_mask_depth`, then `_fill_depth_holes`). Ivy frame depth stays the wall plane (note 102). `_garden103_check.py`: 0 faint pixels left, 0 depth outside art (except the ivy wall-plane cells, intended).
+- **5 Stone.** `Base.Stone` does not exist in B42. Stone Flower Planters (4) and the Stone Shrub Planter (cost class `stone_bed`) now use `Base.Stone2` (vanilla "Stone"; WE's vehicle ramps, file 73, use it too). NEW `_check_items103.py`
+  checks every item in `deliverables/*.json` against vanilla scripts + KnoxBuildworks / VanillaExpanded / UnofficialMappersCommunityTilePack: 55 distinct references, 1 missing (`Base.Stone`), now 0.
+- **Files:** `store_data.py`, `store_assets.py`, `garden_sheets.py`, `kbw_tilepatch.py` (halo helper), `build_merged_test_mod.py` (COMM_KEEP_GROUPS), `_audit99.py`; regenerated 83 / 84; built with `build_community_mod.py`. Checks: `_audit99.py`,
+  `_wallobject_solid_audit.py` (nothing from 83 / 84), `_dylan_electronics_test.py`, `_verify95.py`, `_lua_check.py`. WE-owned file changed: `KBWCommunity_TableTop.lua` (+14 sprites). Needs a full game restart and REBUILT pieces
+  (the pots / gnomes built earlier were plain floor pieces). Built and checked, NOT tested in game. No new Lua.
+
+### 104. Furniture "invisible pixel outline" and the Red Lantern's half-bright strip (Community, IceShell / IceShellB / KBWCommunityStore) (2026-12)
+
+- **User:** "most items under Furniture still have a small invisible pixel outline"; the lit Red Lantern had a few half-bright pixels left of the centre post.
+- **Engine facts (read from `media\shaders\tileWithDepth.frag`, `IsoSprite.setupTileDepth`, `TileDepthTextureManager`):** the tile shader writes `gl_FragDepth` wherever the depth cell's `r > 0` and discards only where `r == 0`,
+  whatever the art's alpha. A pixel with depth and transparent / faint art draws (almost) nothing but hides everything farther that is drawn later. The cell is its own 128 x 256 texture sampled GL_NEAREST (no bleed past its mask).
+  A tile with NO cell of its own is drawn with `media\depthmaps\DEPTH_whole_tile.png` (a 28,672 px slab of the whole tile diamond prism): it covers every transparent pixel of the art.
+- **Measured (`_depth104_measure.py`, `_depth104_alpha.py`, on the old test bundle, 448 Dylan / Store copies with art):** 243 copies had NO cell (all of IceShellB, the walls / posters, some solid pieces, the Store shelves): with the slab, the
+  Black Binocular Microscope had 27,311 depth pixels over empty art and the Green Radio Cabinet 12,570. The 205 copies with a cell had 0 depth over empty art (note 101 masked them) but 121,874 depth pixels under semi-transparent rim art
+  (41,861 under alpha < 128; lanterns 314 under alpha < 41). Vanilla tiles of the same kind (radios, tables, TVs, fridges, storage): depth never over empty art on the tight cells, and depth also under 3-10 % faint rim pixels
+  (vanilla has the same soft rim; its cells stop AT the art's alpha edge, `edge_in` ~ the outer art ring, never beyond it). So the visible outline came mostly from the 243 slab copies; the soft rim made it worse on the others.
+- **Fix (shared helpers, every copy rebuilt, no copy index moved):** `kbw_tilepatch._depth_rim_snap` (rim pixels alpha < `RIM_ALPHA` 128 cleared, the rest made opaque: no semi-transparent pixel writes depth) applied to every Dylan copy
+  (not overlays, not wall-hung pieces whose cell is the wall plane) in `_dylan_polish`'s caller and to every Store copy (`store_assets._store_polish` / `_store_snap`, garden copies too); `_default_depth_cell` = the engine's slab values
+  but only under the art (copies with no pack cell, incl. all of IceShellB, the Store shelves; wall pieces get `_wall_plane_depth`); `_art_union`: a container's cell covers its fill overlays' art too (they are drawn with it);
+  `_depth_no_zero`: the 2 x 2 px at (63-64, 63-64) where the slab (and the pack cells of tall solid pieces) have `r == 0` were holes in the art (40 art pixels over 10 pieces); `r` is 1 there now. The 4 Dylan TVs get a cell from their
+  art too. The lit twins use the unlit tile's cell.
+- **After (`_depth104_measure.py` on the new build):** depth over empty art 0 on every floor / table-top / solid / slab / container piece; 0 depth under semi-transparent art on those (wall-hung pieces keep their soft art and the wall plane);
+  410 tiles with a cell, 38 without (fill overlays, drawn with their parent's cell); art pixels without depth: 0 (was 40 on the solid pieces). What remains is wall-hung pieces (neon signs, Ivy frame, BOOKIES signs, posters): wall-plane
+  depth and soft art by design (like vanilla wall objects), and the two fill-overlay containers whose cell is wider than their own art (Black Desk Shelf Rack, shelves).
+- **Red / White Lantern lit art (`store_assets.lit_lantern`):** membership is decided from the UNLIT pixel by hue, not brightness. Red panel: `g / r <= 0.37`, `r - g >= 55`, `r >= 80` (panel g/r 0.25-0.36 incl. its dark shaded part; brown post 0.7-0.85;
+  the blends of the two 0.40-0.6 stay as they are). White panel: neutral grey (spread <= 8, lum >= 100; the brown post / blends are spread >= 10). The 8 red / 6 white blend pixels at the post are no longer brightened.
+  Composite `communitytilepack/store/_lantern_lit_fix.png`.
+- **Composite** `communitytilepack/dylan/_outline_fix.png`: three pieces with a farther striped object behind them (shader rule simulated: depth > 0 hides it), before / after, 1x and 2x.
+- **Files:** `kbw_tilepatch.py`, `store_assets.py`; helpers / reports `_depth104_*.py`, `_lantern104*.py`, `_outline104_render.py`, `_nod104*.py`, `_cnt104.py`. Rebuilt with `build_community_mod.py`; `_dylan_electronics_test.py`, `_audit99.py`,
+  `_wallobject_solid_audit.py`, `_verify95.py` pass; every tileset <= 512. TikiTown / Raven Creek tilesets untouched, NOT measured for the same defect. Built and checked, NOT tested in game. Needs a full game restart and REBUILT pieces. No new Lua.
+
+### 105. Pots clipped into tables, Short Wooden Divider drew over players: depth fixes (Community, KBWCommunityStore / IceShell / IceShellB / TVScreens) (2026-12)
+
+- **User:** the table-top pots (file 83 "Potted Plants") showed the table texture instead of their bottom when placed on a table; the Short Wooden Divider (file 84) drew over player
+  models instead of under / over them like a vanilla low fence.
+- **Pots, measured (`_p105_measure.py`, test bundle, offset 0 + 2 px for a Surface-34 piece on a Surface-33 table):** vanilla `furniture_tables_high_01_0` top depth is a plane,
+  186 at row 140, 166 at 150, 147 at 160, 127 at 170 (about 466 - 2 y). The pots' bottom rows had 162-171 at rows 159-164 (stacked pots A: 214 at row 141, B: 135 at row 180), i.e. 15-70
+  steps farther than the table under them, so the table won the depth test: 125-283 pixels per pot lost (shrubs 111-115: 128 / 125 / 283 / 155 / 173, empty pot 164, stacked pots 118 / 164 / 197 / 232).
+  Cause: the pots' depth was the pack's floor cell moved up 68 px with the art and capped only by `_dylan_floor_cap` (floor depth 637 - 2 y at the lowered row, a 35-step looser cap than the table top: 501 - 2 y vs 462 - 2 y).
+  The confirmed-working vanilla radios (`appliances_radio_01_0 / _1`): 0 pixels lose on the same table; Small Plant Crate, Sapling Tray, storage boxes: 0.
+- **Fix, shared helper `kbw_tilepatch._dylan_table_cap(cell, surface)`:** the note 64 round 4 clamp (`simonmd_doors_furniture._tabletop_row_cap`: per row no farther than the 90th percentile of vanilla's Surface-34 table-top depth,
+  rows >= 140, non-increasing, 2 steps nearer), looked up at row `y - 2 * (34 - surface)` for a piece of another Surface; above row 140 the cap continues 2 steps farther per row (the stacked pots stand in the back corner);
+  then `_dylan_floor_cap` (min of both, so the floor case holds: the table cap is ~35 steps tighter than the floor cap at the same rows). Used for every `tt` copy of `store_assets.write_store_assets` (garden and store: pots, shrubs, stacked pots,
+  Small Plant Crate, Sapling Tray, lamps, boxes, desk rack), for every `tt` / `ttcont` Dylan copy in `write_dylan_more_assets` (IceShell / IceShellB) and for the four Dylan TVs (`write_tv_screen_assets`, Surface 15).
+- **Dylan checked with the same measurement (`_p105_measure_all.py`, 171 table-top copies of IceShell / IceShellB / Store / TVScreens against four vanilla table tops, Surface-adjusted offsets):** they had the defect too: Surface-21
+  models / figures (IceShell 337-369: 1-32 px each, a few more on the vanilla high table), the Surface-15 consoles / VCR (384-387, 412-413: 58-249 px) and the four TVs (TVScreens 32-35: 92-317 px). 38 copies / 3,978 px lost before, 0 / 0 after.
+  Fixed in the same helper, so the Dylan files 77-80 changed too. Art, tile properties and copy indexes are unchanged.
+- **Divider, measured (`_p105_divider.py`):** the pack's cell for DylansGardenStuff01 16 / 17 was ~100 steps nearer than a vanilla fence at the same row (row 149: median 77 / 84 vs 189 for `fencing_01_1`; row 162: 92 / 100 vs 182).
+  Everything standing on either side lost to it, so it drew over players. Vanilla gives every HoppableN railing `fixtures_railings_01` depth cell 0 and every HoppableW railing cell 4 (`tileDepthTextureAssignments`; a slab on the edge plane, rows 0-229).
+  `kbw_tilepatch._hoppable_edge_depth(edge, art)` copies that cell under the divider's art (N -> 0, W -> 4; the few art columns the cell does not cover, x < 50 on N, get the plane fit of the cell). Now row 149: 148-230 (N), row 162: 140-238, the range of the vanilla fence (147-217) and railing (133-234).
+  Only `garden.wooden_divider` uses it; the Garden Picket Fence (edging) keeps its own cell and flags. `_fence102.py` OK.
+- **Composites:** `communitytilepack/garden/_pots_on_table.png` (7 pieces, before / after, on a vanilla table and on the floor, depth rule simulated; the floor case is unchanged and complete),
+  `communitytilepack/garden/_divider_depth.png` (N and W edge: before, after, vanilla iron fence; a flat red silhouette behind and in front. Before: the divider hides the character in front; after: it behaves like the vanilla fence).
+- **Files:** `kbw_tilepatch.py` (`_dylan_table_cap`, `_hoppable_edge_depth`, three call sites), `store_assets.py` (two call sites); helpers `_p105_measure.py`, `_p105_measure_all.py`, `_p105_divider.py`, `_p105_cap.py`, `_p105_render.py`.
+  Regenerated 83 / 84 / 77-80, rebuilt with `build_community_mod.py`; `_dylan_electronics_test.py`, `_audit99.py`, `_wallobject_solid_audit.py`, `_verify95.py`, `_fence102.py` pass; no tileset over 512.
+  Built and checked, NOT tested in game. Needs a full game restart (depth maps) but NOT rebuilt pieces. No new Lua, no copy index moved, TikiTown / Raven Creek tilesets untouched.
+
+### 106. Lantern lit art: border pixels stay dark; the lanterns in all the neon colours (Community, KBWCommunityStore) (2026-12)
+
+- **User:** 3 pixels on the right of the lit Red Lantern still stuck into the post; "like the neon strips, create all the colours using the white one as the base".
+- **Border pixels (`store_assets.lantern_masks`):** note 104's hue rule still passed anti-aliased pixels along the panel / frame border whose hue is the panel's (dark red mixed with the post). Now a panel pixel touching a frame pixel
+  (opaque, non-panel 4-neighbour) gets coverage `(own - frame) / (panel - frame)` (mean channel; panel = the 1-2 pixels straight inward); below 0.75 (red) / 0.5 (white) it stays the unlit pixel. Red: 27 pixels given back
+  (right side e.g. (68,202), (68,216), (66,198), (66,218); the bottom diagonals; the same on the left), white: 1 ((43,217)). Composite `communitytilepack/store/_lantern_lit_fix2.png` (6x, changed pixels marked).
+- **Colours:** the neon strips are one card per colour (cyan, pink, red, orange, yellow, green, blue, purple, magenta, white; light colours in `simonmd_doors_furniture`). Red and white already exist, so 8 new lanterns, each its own card "<Colour> Lantern"
+  (Lighting / Floor Lamps, one piece per card, so no group). Light RGB = the neon one: cyan 20/220/255, pink 255/60/200, orange 255/128/20, yellow 255/255/20, green 20/255/20, blue 20/20/255, purple 128/20/255, magenta 255/20/255 (lightR non-zero).
+  Ids `community.dylan.rf.lantern_<colour>` (file 80, written by `dylan_more_sheets.py` from `store_data.PIECES`, no change needed there). Same cost, flags, radius 5 and depth cell as the White Lantern.
+- **Art:** `store_assets.recolour_lantern` recolours the White Lantern's panels (same mask as its lit art; frame, post and blends untouched). Unlit = the colour at the grey's brightness; lit = pulled toward the colour (+15 % white), strength as the white lit art.
+  Copies `KBWCommunityStore_184-191` (+ `_on_`): cyan, pink, orange, yellow, green, blue, purple, magenta; no index moved; tileset 184 -> 192 tiles (limit 512). Composite `communitytilepack/store/_lantern_colours.png`.
+- Regenerated with `store_sheets.py` / `garden_sheets.py`; checked with `_lantern106_check.py` (temp output). NOT built, NOT tested in game. Needs a full game restart and REBUILT lanterns; `dylan_more_sheets.py` must be run to add the 8 ids to file 80.
+
+### 107. Cream Equipment Cabinet (stackable container), Desk Safes (containers), Reel-to-Reel Tape Deck renamed (Community, file 78 / 80) (2026-12)
+
+- **Cream Equipment Cabinet** (`rf.cream_cabinet`, RF02 34 / 35): now a `locker` container, capacity 30, plus a Reinforced version (tag `reinforce`, capacity 100), and **stackable 3 high**.
+  Tile props: `IsStackable` + `IsTable` + `Surface 32` (+ `BlocksPlacement`, `solidtrans`), the Dirkies military case rule (vanilla allows another while stack height + Surface <= 96: 2 * 32 + 32 = 96, a 4th is refused).
+  Measured: the art body is 66 px tall at 2x (= 2 * 33), so 32 sits flush; 34 leaves a visible gap (composite `communitytilepack/dylan/_p107_cabinet_stack.png`, 3 stacked at Surface 28 / 30 / 32 / 34, both facings).
+  Rule in code: a `cont` Dylan piece with a `surface` is stackable (`kbw_tilepatch._dylan_more_props`); the Reinforced sibling shares the sprites, so it stacks too (and mixes with the base one).
+- **White / Black Desk Safe** (`rf.safe_white`, `rf.safe_black`): kind `ttcont` (same as the Black Desk Shelf Rack), container type `safe` (the Heavy Safe's, titled "Safe" by `container_titles.py`), capacity 15, still Surface 34 table-top, tag `reinforce` (Reinforced versions get the counter rule's capacity 100).
+- **Reel-to-Reel Tape Deck -> "Ham Radio Transceiver"** (`electronics.reel_recorder`, EL 2): the art is a grey receiver box with a tuning dial, meters, switches and a handheld walkie-talkie leaning on a base unit (`dylan/_p107_EL_2.png`), no reels. Rename only, still decoration (not made a working radio: untested gameplay change).
+- Checks: `_dylan_electronics_test.py` (new "OK note 107" block, ttcont container type fixed to the type per piece), `_audit99.py`, `_wallobject_solid_audit.py`, `_p107_verify.py` (built mod: both Reinforced siblings, tile props); every tileset <= 512 (IceShell is exactly 512). Regenerated 77-80, built with `build_community_mod.py`. Built and checked, NOT tested in game. Needs a full game restart and REBUILT pieces. No new Lua.
+
+### 108. The ten lanterns share one "Lanterns" card (Community, file 80) (2026-12-05)
+- **User:** one tile in 10 colours with no other pieces, so a single card (unlike the neon strips, which have several pieces per
+  colour). Group `community.dylan.rf.lanterns` "Lanterns", levels White 1, Red 2, then Cyan, Pink, Orange, Yellow, Green, Blue,
+  Purple, Magenta. Ids unchanged; only the group block is new (plus its IG_UI title key `IGUI_community_dylan_rf_lanterns_group`).
+- **Test status:** built and checked. NOT tested in game.
+
+### 109. For the WE dev: "Tile Floors - Style 1-8" can't be broken; suggest building them like our Simon MD floor wedges (WE Knox Buildworks Expansion, `05_floors.json`) (2026-12)
+
+- **Player report (server, 12/1):** "When you build certain floors they become unbreakable"; marked Resolved, still happens. Admin Nemi removed the stuck tiles by hand. Not one of our pieces; we changed nothing.
+- **Pieces:** `worldessentials.kbw.floors_exterior_tilesandstone_01_16` .. `_23` (Styles 1-8). Same setup, so likely the same bug: `blends_natural_01_1 / _8 / _72` ("Natural - Style 2-4") and `blends_street_01_33 / _40` ("Road - Style 2-3").
+  All are `placement.kind: "overlay"`, `requiresFloor: false`. Sprites (Style 1: `_16` W, `_24` N, `_32` E, `_40` S) have `FloorOverlay`, `attachedFloor`, `exterior`, `solidfloor`, and no `IsMoveAble` / `PickUpTool`.
+- **Why they can't be removed (Knox Buildworks, Workshop 3772269882):**
+  - On a square with a floor, `KBWBuildingObject.lua` (~1447, "overlay" + FloorOverlay + `target:getFloor()`) attaches the sprite to the map's floor (`AttachedSprites.attach`, tracked in the floor's `modData.KBWAttachedSprites`). No object is made, so the sledgehammer has nothing to pick.
+    The only way off is Knox's right-click "Remove Tile Floors - Style 1" (`Client.lua` `attachedSpriteContextMenu`, server `handleRemoveAttachedSprite`), with no materials back.
+  - On a square with no floor, the build falls through to the prop branch (~1529): a plain `IsoObject` with the solidfloor sprite (older Knox builds made an `IsoThumpable`, the final else). Vanilla `ISDestroyCursor.lua` line 360 (`if props:has(IsoFlagType.solidfloor) then return object:getZ() > 0 end`) refuses solidfloor objects at z = 0, and there is no pick-up. These are permanent on the ground floor.
+  - Knox's comment at that branch, "Pieces built before this change stay as they are", suggests an update changed this path (my inference).
+- **The sprites are half-tile borders, measured** (`Tiles2x.floor.pack`, alpha > 0 pixels of 4096 in the 64x64 floor diamond: full tiles `_0` and `_8` 4096; `_16` 2048, `_24` 2112, `_32` 2048, `_40` 2048, `_17` 1984, `_23` 2046).
+  They are meant to lie on top of another floor, so building them as a real floor on their own would leave half the square bare.
+- **Suggested fix: do what our Simon MD floor wedges do** (`worldessentials.simonmd.floor_wedge_*`, Raven Creek Buildworks `08_simonmd_floor_wedges.json`, copies `KBWRavenCreek_208..299` and `385..408`; confirmed in game 2026-11-17).
+  The wedges are half-square floor art too, and they can be picked up and sledgehammered:
+  - **Own tile copies with moveable props.** Vanilla sprite props can't be changed by a mod, so the wedges are copies in our tileset with: `FloorOverlay`, `attachedFloor`, `IsMoveAble`, `MoveType FloorTile`, `PickUpTool Hammer`, `PickUpLevel 1`, `PickUpWeight 20`, `PlaceTool Hammer`, `CanBreak`, `Material Wood`. **No `solidfloor`.**
+  - **`placement.kind: "object"`** (not `"overlay"`). Knox's `isFloorAttachmentSprite` (true for `FloorOverlay` / `attachedFloor` / `MoveType FloorRug`) sends them down the prop branch (~1529, `ISMoveableSpriteProps:placeMoveableInternal`), the rug path. They become a moveable world object, never attached to the map floor.
+  - Result: a hammer picks them up (moveable + `PickUpTool`) and the sledgehammer takes them (no `solidfloor`, so `ISDestroyCursor` line 360 doesn't refuse them at z = 0).
+  - **Depth:** each copy gets vanilla's rug depth cell (`floors_rugs_01_0`) trimmed to the art (`simonmd_doors_furniture.py`, `WEDGE_DEPTH_FROM`), so it lies flat on the floor below.
+  For WE that means: copy the 32 border sprites `floors_exterior_tilesandstone_01_16..47` (plus the blend pieces' sprites above) into a WE tileset (<= 512 tiles) with those props (`Material Stone` and a stone pick-up / break result instead of wood), point the definitions at the copies, and switch them to `kind: "object"`.
+  The existing `object` block (`isThumpable`, `dismantable`, `canPassThrough`, `blockAllSquare: false`) can stay; the wedges use `isThumpable`, `canPassThrough`, `blockAllSquare: false`, `canBarricade: false`.
+- **Alternatives (if copies are unwanted):**
+  - (a) Real floors (`kind: "floor"`, Knox ~1466 `target:addFloor`): only works paired with a full base tile (e.g. the matching `floors_exterior_tilesandstone_01_0..15` as the floor with the border on it), built and removed as one floor. Changes the look (replaces the floor under it).
+  - (b) Keep `kind: "overlay"` but set `requiresFloor: true`, so every build takes the attach path (never the unremovable object), and have Knox's "Remove" refund the plank + nails. Removal stays right-click only (no sledgehammer).
+- **What happens to tiles already placed (any of the fixes):** changing the definition does not touch anything already in the world.
+  - Attached to a floor (the common case): stays. Right-click "Remove ..." keeps working, because the menu reads the floor's `modData.KBWAttachedSprites`, not the definition (if the id is deleted it shows the sprite name instead).
+    With the wedge fix, new builds use the copy sprites, so old and new pieces can sit on the same square; the old one still comes off with "Remove". (With alternative (a), a new real floor on that square should also clear it, since `addFloor` replaces the floor the border is attached to. NOT verified: Java `addFloor` not read.)
+  - Standalone objects (built with no floor underneath, or by an older Knox): stay unremovable on the ground floor. They need a one-time cleanup: e.g. an admin context option / server command that removes objects on the square whose sprite is one of these 32 (`floors_exterior_tilesandstone_01_16..47`) plus the blends above, and whose `modData.KBW` is set (so map-placed borders are left alone).
+  - Multiplayer: the definition change changes Knox's registry hash; server and clients need the same WE version (normal for any update).
+- **Asked the player (open):** z-level of the stuck tiles, whether "Remove Tile Floors - Style 1" shows on right-click, and the sprite names from the debug tile info. That tells which of the two cases they hit.
+- **Test status:** read-only investigation (Knox and WE Lua / JSON read, sprite art measured, wedge props read from the built `kbwravencreek.tiles`). Nothing changed, NOT tested in game.
+  Wedge pick-up / sledgehammer is from the code path; the in-game confirmation (2026-11-17) covered building and the look, not removal.
+
+### 110. Lantern colours: halo around the coloured panels (Community, KBWCommunityStore) (2026-12)
+
+- **User:** the unlit Magenta, Purple, Blue and Pink lanterns show "invisible pixels around the coloured part" (Orange a few); the lit Blue and Purple the same, Blue worst, bottom-left, running into the post. White, Red, Cyan, Yellow, Green were fine.
+- **Measured (`recolour_lantern` on the White tile, 403 panel pixels):** alpha is not the cause (only 0 / 255, panel alpha 255, all colours). The mask only takes neutral-grey pixels (spread <= 8, lum >= 100), so the grey / brown blends beside the panel
+  (spread 9-20, lum 70-170, e.g. (46,197) 109/103/98, (43,200) 135/129/126, the bright (63,198) 170/169/178) stayed GREY in every colour. Against the dark saturated blue / purple / magenta / pink panel
+  (unlit max channel ~160, but R/G at 8-13 % of it) they read as a light fringe or holes; against cyan / green / yellow (bright at the same max channel) they hide. The same pixels stay un-lit in the lit art, so the lit Blue / Purple fringe is the same grey.
+- **Fix (`store_assets.recolour_lantern`, new constants `LANTERN_FRAME_RGB` (58,46,33), `LANTERN_FRAME_SPREAD` 25, `LANTERN_FRINGE_REACH` 2, helper `fringe_ok`):** every opaque non-mask pixel within 2 px of the panel mask (mean > 60) is treated as a blend
+  `orig = (1 - c) F + c G` of the brown frame F and a neutral grey G: panel share `c = 1 - spread / 25`; pixels with c >= 0.25 become `(1 - c) F + c * recoloured(G)` (unlit and lit formulas as before). 44 pixels changed per colour, in both unlit and lit tiles.
+  `lantern_masks`, `lit_lantern`, White and Red untouched (not proven buggy).
+- **Files:** `store_assets.py` only. Regenerated with `store_sheets.py` and `garden_sheets.py` (192 copies of KBWCommunityStore, no index moved). Tiles changed: `KBWCommunityStore_184-191` and `_on_184-191` (cyan, pink, orange, yellow, green, blue, purple, magenta; all 8 get the 44 pixels, effect visible on blue / purple / magenta / pink).
+- **Composite:** `communitytilepack/store/_lantern_halo_fix.png` (6x, grey and dark background, per colour: before unlit / lit above, after below; blue, purple, magenta, pink, orange, cyan).
+- **Test status:** Regenerated and checked, NOT built, NOT tested in game. Needs a full game restart and REBUILT lanterns.
+
+### 111. Alarm clock radios on nightstands, diorama blocks against walls, equipment cabinet stacks 2 high (Community, files 77 / 78 / 80) (2026-12)
+
+- **1 Alarm Clock Radios on nightstands (user: "cannot be placed on tables like the nightstand ... should be centered on the top", d_furniture_bedroom_02_37).**
+  - **Cause (data, not Lua):** the Dirkies nightstands (`d_furniture_bedroom_01..05` 36-39, "Swikea Table") carry `IsTable` + `Surface 15`, but their art top face is the Surface-22 plane
+    (top diamond: top vertex row 161-163, left / right vertices rows 179.5-181.5, plane centre row = 224 - 2 * Surface -> 21.3-22.3; the Surface-34 shelf 52 measures 34.5 the same way, the Surface-22 tables 58 / 59 sit right).
+    Every table-top piece gets `renderYOffset = table height - own Surface` (vanilla `placeMoveableInternal`, Knox `getStackRenderOffset` / `NativeObjectFactory`, our `KBWCommunity_TableTop.lua`). With 15 the radio (art drawn on the Surface-34 plane) was lowered by 19 instead of 12 units, 14 px at 2x too low,
+    sunk into the top. The placement checks themselves accept the nightstand (Knox `Placement.lua` 715-727 -> `canPlaceMoveableInternal`: `IsTable`, no `IsTableTop` on the square, height <= 64); I found no code path that refuses it, so if the radio was really refused in game, that is NOT explained by this fix (please re-test).
+  - **Fix:** `Surface 22` on tiles 36-39 of the five sheets via `kbw_tilepatch._PATCH_OVERRIDES` (+ empty `_PATCH_GROUPS` entries so the five sheets are emitted into the existing `kbwcommunity_tvpatch.patch.tiles`, 5 x 64 tiles, no new tiledef line). It applies to everything table-top (computers, phones, lamps, models ...), not only the radios.
+    Verified by generating the patch: all 20 tiles read 22; 58 / 59 stay 22, 62 / 63 stay 15 (box-shaped, measured 17, left alone).
+  - **Left over:** the nightstand art is not centred in its own tile (top-face centre x 59 / 66 / 61 / 63.5 for 37 / 36 / 38 / 39 vs tile centre 64), so a radio at x 64 is up to 5 px (2x) off the middle of 37. Not fixable in data without moving Dirkie's art. Table-top pieces already standing on a nightstand in a save keep the old offset only if they are not in the table-top Lua list (ours re-seat on load).
+- **2 Diorama blocks clip into walls (user: "when placed next to a wall, the diorama block's upper portion clips into the wall and gets cut off").**
+  - **Cause (depth map):** the 16 blocks (`community.dylan.diorama.*` slabs, IceShell 320-335) are full-tile boxes whose top face runs along the base of a wall on that tile edge. Against vanilla's wall cells (`walls_exterior_house_01_0 / _1` = `preset_depthmaps_01_4 / _5`, simulated with the engine depth rule) the Moon / Grey blocks lost 122 px (W wall) / 193 px (N wall), all in rows 149-181 (the top face),
+    farther than the wall by up to 6 / 8 steps. The Grass blocks lost 188-1227 / 281-1107 px (tree pixels carry the extended plane, up to 70 steps behind the wall).
+  - **Fix:** `kbw_tilepatch._wall_clear_depth(cell)`: every block depth pixel that lies under a pixel of the vanilla W / N wall cell and is not nearer than it becomes wall - 1 (nearer of the two). 586 px per Moon / Grey block, 738-2422 per Grass block, max change 9 steps (70 for the biggest tree). Called in the IceShell depth loop for `slab` copies; the model cap (`_b`, models never farther than the block top) now uses the same adjusted cell.
+    After: 0 px lost against either wall for all 16 blocks. Art, props and indexes unchanged. Anything in front still draws over the block (character silhouette test unchanged).
+  - **Figures unchanged:** compared the whole built `DEPTH_KBWCommunityIceShell.png` (old build vs new): only cells 320-335 differ; no figure / model cell changed a single pixel (their cap was already >= 2 steps nearer than the new block values).
+  - Composite `communitytilepack/dylan/_diorama_wall_fix.png` (Moon Sand 1 and the pine grove block, W and N wall, before / after, with and without a character in front). Not measured: Knox-built walls of other packs (TikiTown, Raven Creek ...) if their wall cells differ from vanilla's preset 4 / 5 (they were not compared).
+- **3 Cream Equipment Cabinet stacks, 2 high (user: "can't be built on top of each other ... model too big to stack 3 high").**
+  - **Cause 1 (why nothing stacked):** Knox sends an `IsStackable` piece on an occupied square to vanilla `ISMoveableSpriteProps:canPlaceMoveable` ("stack blocked"), and `canPlaceMoveableInternal` (stack branch, `ISMoveableSpriteProps.lua` 1772) only runs for a tile with `IsMoveAble` (`s.isMoveable`). The Dirkies military cases (`furniture_storage_ddd_01` 4 / 9), which stack in game, have it; the cabinet tiles (note 107) did not.
+    Same defect as note 101's table-top pieces. Fix: `IsMoveAble` on every stackable `cont` copy (`kbw_tilepatch._dylan_more_props`), only the cabinet today.
+  - **Cause 2 (clipping):** the art box is 73 px (36.5 units) tall (left edge rows 151-224), not 66; Surface 32 sank each cabinet 4-5 units into the one below (`dylan/_cabinet_stack2.png`, first column).
+  - **Fix:** `Surface 36` (`dylan_more_data.CABINET_SURFACE`). Vanilla: another is allowed while stack height + Surface <= 96. 2nd: 36 + 36 = 72 ok. 3rd: 72 + 36 = 108 refused. Exactly 2 high. 36 vs 37: both sit flush within half a unit (ideal 36.5); 36 overlaps the lower top by 1 px (hidden) instead of leaving a 1 px gap.
+    The Reinforced version shares the sprites and props, so base / Reinforced / mixed stack the same. Side effect: a table-top item cannot be put on a stack of two (vanilla limit 64 < 72); on a single cabinet (36) it can.
+  - Composite `communitytilepack/dylan/_cabinet_stack2.png` (painter's order only; the engine's depth handling of a stacked object is not modelled, it is the same mechanism as the Dirkies cases).
+- **Files:** `kbw_tilepatch.py` (`_PATCH_OVERRIDES`, `_PATCH_GROUPS`, `_wall_clear_depth`, `DYLAN_WALL_CLEAR`, IceShell depth loop, `_dylan_more_props`), `dylan_more_data.py` (`CABINET_SURFACE`), `_dylan_electronics_test.py` (cabinet asserts: Surface 36, IsMoveAble, 2 high). `dylan_more_sheets.py` re-run (77-80 JSON, no content change). **No Lua changed, nothing WE-owned changed**; the new nightstand Surface travels in the existing tile patch file.
+  `store_assets.py` / `build_*` / `we_sync.py` untouched. Checks: `_dylan_electronics_test.py`, `_audit99.py`, `_wallobject_solid_audit.py`, `_verify95.py` pass; no tileset over 512 (IceShell 512, patch tilesets 64-128; the build itself was NOT run, the depth map was generated into a temp dir and diffed).
+- **Test status:** built and checked (mock / simulation only). NOT tested in game. Needs a full game restart (tile props + depth maps) and, to be safe, REBUILT cabinets and radios (all three fixes are tile properties / depth, so old pieces should pick them up after the restart, but stacked cabinets built at Surface 32 keep their old render offset); rebuilt blocks are not needed.
+
+### 112. Street lights: sledgehammer the whole light, light bulbs; Restore Window (TikiTown) (2026-12)
+
+- **Reports (user, test bundle "TikiTownCommunityTest", in game):** (1) "Destroying our streetlamps only destroys the bottom half." (2) "The lightbulb still cannot be removed or replaced." (3) "I don't see the Restore Window option for a broken window."
+- **1 Sledgehammer, cause:** the bundle does NOT run WE's patched `WorldEssentialsBuildworksMultiPart.lua` (note 80). It runs its own `KBWCommunity_MultiPart.lua` (generated by `container_caps.py`, `_MULTIPART_LUA`), whose `groupMembers` scanned only the clicked object's level (`getGridSquare(x0 + dx, y0 + dy, z)`), so the head one storey up (same KBW groupId) was never found. **Fix:** it now scans z-1 .. z+1. WE's own file already handles it (its group is built from the stage cells with `dz`, and `M.allowed` accepts one level of difference), so nothing WE-owned changed.
+- **2 Light bulbs:** the bundle does ship `KBWTikiTown_StreetLightBulbs.lua` (shared) and loads it (no error in `console.txt`), but it printed nothing, so the log can't show whether the menu hook fired. Static reading found two real gaps (both fixed in `tikitown_lighting.py`, `BULB_LUA`): (a) a light was recognised only by the sprite name `KBWTikiTownLights_<n>`; a LIT light may report `KBWTikiTownLights_on_<n>`, which was not recognised, so vanilla's pole-only path ran (the pole's bulb came out, the head kept its bulb and the light stayed on); (b) `syncDisplay` copied the head's bulb onto the pole only when the pole still had one, so a pole that had lost its bulb in the earlier tests (vanilla path) showed "Add light bulb" while the head still held a bulb, and Add did nothing; the head now decides. The hook now prints `[KBWStreetLightBulbs] menu on a two-storey light: head bulb .., pole bulb .., can modify ..` on each right-click, or `no head / pole pair found for <sprite>` once, so the next console shows where it stops. Vanilla's menu does not conflict (no other installed mod touches `ISLightActions`). `can modify` must be true, otherwise vanilla shows no bulb entries at all (needs `IsMoveAble` on the pole copy, which `copy_tiles` sets). I could not prove from the files that (a) / (b) is what the user hit: this is the least certain of the three.
+- **3 Restore Window (corrected, user 2026-12-05):** the option must appear ONLY once the broken glass has been removed, and the window the user tested HAD its glass removed, so the cause was not the broken-only state. The old `M.canRestore` needed `isGlassRemoved()` AND the window's CURRENT sprite in the `REMOVED` table (built from each tile's `GlassRemovedOffset`). That sprite check is the only part that can fail for a Knox-built, glass-removed TikiTown window, so most likely the engine reports a different sprite name than the table expects (not confirmed in game). **Fix:** a Knox-built window whose `modData.KBW.buildableId` starts with `tikitown.` / `worldessentials.tikitown.` now qualifies by its id once `isGlassRemoved()` is true; the sprite table is only the fallback for pieces without an id. A broken window with the glass still in the frame gets nothing (the first version of this fix offered it from broken too; reverted). The entry is still shown greyed out, with a tooltip, without the glass pane or Glassmaking 5.
+- **Files:** `pz_craft_loops/container_caps.py` (multipart template), `tikitown_lighting.py` (bulb Lua), `window_restore.py` (restore Lua + doc), new `_note112_test.py`. Generated Lua is NOT rebuilt yet (the master session runs the build chain).
+- **WE-owned flags:** none changed. For WE: nothing to hand over for the sledgehammer (the patched file from note 80 is already there); the bulb and window files are TikiTown submod files regenerated by `build_tikitown_mod.py`.
+- **Test status:** tested against mocks only (`_note112_test.py`: pole and head destroyed together from either half; Restore Window offered only when the glass is removed (also when the sprite is not in the table), not when just broken, never for map windows or other packs; `_street_light_bulbs_test.py` still passes; `_lua_check.py` clean). NOT tested in game. Needs a rebuild and a full game restart. Check the console for the `[KBWStreetLightBulbs]` lines if bulbs still fail.
+
+### 113. Dylan: printers and microscope merged into their computers / microscope, Field Radio mirrored + working, Desk Shelf Rack overlay outline (Community, files 78 / 80) (2026-12)
+
+- **User (test bundle):** the Beige Office Printer is the rear view of the green-screen PC; the Beige Line Printer is two rear views with no front; the White Binocular Microscope is the rear view of the black one;
+  Field Radios need a mirrored orientation and should work as radios; the Black Desk Shelf Rack overlay (papers) has invisible pixels.
+- **1 Beige Office Printer = back of the Beige PC with Green Screen.** Pack props, RandomFurniture02: 40 Facing E, 41 S (screen), 42 N, 43 W (back, no screen), all "Computer" / Electric / Surface 34. One piece `rf.green_screen_pc` now has
+  4 faces: N 41, W 40, S 42, E 43. Dropped id: `community.dylan.rf.beige_printer`. Copy order (41, 40, 42, 43) unchanged, no copy index moved.
+- **2 Beige Line Printer** (30 N / 31 W, "Computer", Mechanical): renamed "Beige Computer (Rear View)", id `rf.line_printer` kept, still 2 faces. No front exists: 28 / 29 (same property group, Facing S / E) is a dark-grey box of different art;
+  18 / 19 (beige CRT PC) carries the same Facing labels N / W as 30 / 31 and has a tapered CRT back, 30 / 31 is a flat box, so they do not match. Left unmerged (composite `communitytilepack/dylan/_n113_zoom.png`: 18 19 30 31 40 41 42 43).
+- **3 White Binocular Microscope = back of the Black one.** RandomFurniture03: 4 S, 5 E, 6 N, 7 W, all "Microscope" / Pipes. `rf.microscope_black` has 4 faces (N 4, W 5, S 6, E 7). Dropped id: `community.dylan.rf.microscope_white2`.
+  The Old White Microscope (0 / 1, "Lab Scope", different art) stays.
+- **4 Field Radios (grey / yellow / blue / orange, RandomFurniture03 12-15, one pack orientation each).** Second face = the left-right mirror (`i + 1000`) of each tile through the same `_IOD.mirror` as the other Dylan mirrors (table-top art, not floor art, so no `_iso_flip`).
+  New copies appended: `KBWCommunityIceShellB_72..75` (slots 584-587; total copies 268, IceShell stays at 512, IceShellB has 76). Now working radios like the Orange Retro Radio (note 91): FUNC `radio` = tile props `IsoType IsoRadio` / `signal radio` /
+  `CustomItem Base.RadioBlack`, nativeObject `radio`, VE ValuTech Radio cost, category Appliances / Radios & TVs (card "Field Radios" kept, 4 colours). No Lua. Art re-centred like the other radios (`RECENTRE`): bottoms were 3-5 px below the Surface-34 seat
+  and up to 2.5 px off x 64; shifts (-2..2, -4..-5), depth moves with it.
+- **5 Desk Shelf Rack papers (overlays RandomFurniture04 24 / 27) with invisible pixels.** Cause (javap, `IsoSprite.getParentSpriteDepthTextureToUse`): an overlay sprite is drawn with ITS OWN depth cell; the container's is used only for a `WallOverlay` or a
+  sprite with `SDF_USE_OBJECT_DEPTH_TEXTURE`. Note 104 assumed "overlays are drawn with their parent's cell": wrong. The overlays had no cell, so they got the whole-tile slab. Measured (`_n113_measure.py`, temp build):
+
+  | tile | before | after |
+  |---|---|---|
+  | papers 24 / 27 | slab cell: 28,668 depth px, 26,475 over empty art, 535 art px under alpha < 128 | own cell: 1,658 px = the art, 0 over empty, 0 faint |
+  | rack 25 / 26 | cell widened to the papers' art: 848 depth px over empty art | 0 over empty (3,640 = the art) |
+  | Lab flasks 52 / 53 / 62 / 63 (overlays of WE's Lab Shelving) | slab, 25-26k px over empty art, 1,305-1,452 faint | own cell = the art, 0 / 0 |
+
+  Fix (`kbw_tilepatch.py`): overlays get the halo clear + hard-edge rim snap like the other copies; each tile's cell covers its own art only (the `_art_union` widening is gone for the Dylan copies); the rack papers' cell is the rack's cell on the union art
+  (same table cap), cut to the papers; the Lab overlays get the engine slab values under their art. Composite `communitytilepack/dylan/_desk_rack_overlay_fix.png` (stripes = a farther object; before / after, empty rack and rack + papers).
+  Reinforced rack uses the same sprites. **Same defect probably exists on `store_assets.py` overlays (Bookies / gun-store shelves, `ovl_keys` union): not touched, another agent owns it.** TikiTown / Gun Rack overlays (`GunRackOverlays`) not measured.
+- **Status for the master:** no list in `build_merged_test_mod.py` names the dropped ids (status is by sheet / prefix: file 80 and 78 are not in COMPLETED_SHEETS, `community.dylan.rf.` is in INPROGRESS_ID_PREFIXES). So `green_screen_pc` and `microscope_black`
+  stay **In Progress** (they were never confirmed; the 4-face versions are new). Nothing was edited in `build_merged_test_mod.py`. Translation keys of the two dropped ids disappear on the next build.
+- **Files:** `dylan_more_data.py`, `kbw_tilepatch.py`, `_dylan_electronics_test.py` (note 113 block), helpers `_n113_measure.py` / `_n113_comp.py`. Regenerated files 78 / 80 with `dylan_more_sheets.py` (142 pieces).
+- **Test status:** `_dylan_electronics_test.py` passes against a freshly generated tiledef (temp dir; against the built mod it fails until the master rebuilds: the 4 new IceShellB tiles are missing there), `_audit99.py` 0 fails,
+  `_wallobject_solid_audit.py`, `_verify95.py` pass, no tileset above 512. No Lua changed. NOT built into the mod, NOT tested in game. Needs a full game restart and REBUILT pieces (merged PC / microscope, field radios, rack).
+
+### 114. TikiTown bar counters and their cladding (tikitown_furniture_02 40-43, 48, 49, 56-64) (2026-12)
+- **Tiles (pack data + art, contact sheets `zomboid/tikitown/_furniture02_bar.png`, `_furniture02_cladding_zoom.png`, `_furniture02_counters_zoom.png`):**
+  - 56-63 are "Custom Bartop" counters (container counter, 10): the same eight silhouettes as `fixtures_counters_tterika_01` 0-7. Corners N 56, E 58, S 60, W 62; straights N 57, E 59, S 61, W 63. The pack's Facing props on these tiles are inconsistent (59 W, 63 E, 58 N, 60 W, 62 N), so the faces follow the art. 64 is empty.
+  - 40-55 have NO tile properties in the pack (art only). 40 low panel on the E edge, 41 low panel on the N edge, 42 low corner (W + N panels), 43 thin post, 48 tall panel with brass foot rail on the W edge, 49 the same on the N edge. 44-47 and 50-55 are empty.
+  - None of this sheet was implemented before (23_tikitown_furniture.json only uses tterika counters / desks; the sheet is listed `[ ]` in TILESHEET_INDEX.md).
+- **New:** file `56_tikitown_bar_counters.json` (generator `pz_craft_loops/tikitown_bar_counters.py`, added to `build_tikitown_mod.py` SRC_FILES). Pack sprites used directly, no copies, no new tileset.
+  - Card "Counter - Dark Wood Bar": Corner and straight, all four facings, container counter. Same requirements / knowledge / construction as the tterika counters (copied from `brown_countertop_modern`). Reinforced versions come from `counter_variants` (2 added).
+  - Card "Bar Counter Cladding" (category Wall Paint & Cladding / Bar Cladding): Low Panel (N 41, E 40), Low Corner (42), Post (43), Tall Panel with Foot Rail (W 48, N 49). Cost: hammer, 3 planks, 4 nails, Woodwork 4 plus the Counters magazine gate.
+  - Ids `worldessentials.tikitown.tikitown_furniture_02.{bar_corner,bar_straight,cladding_low_panel,cladding_low_corner,cladding_post,cladding_tall_panel}` (+ `.reinforced` on the two counters).
+- **Placement choice:** the cladding tiles have no props, so there is nothing to attach. They are standalone walk-through edge pieces (same object flags as the barrel planters: not solid, `canPassThrough`), placed on the square edge in front of a bar counter. No Lua, no copies. Alternative if you want it solid: needs our own tile copies with wall props (like the note 93 / wall-overlay copies).
+- **Depth:** the pack's `DEPTH_tikitown_furniture_02.png` covers every tile used except 58 (E corner) and 60 (S corner), which have none. Left as is (no copies made); those two corners may draw without depth sorting.
+- **Build:** `build_tikitown_mod.py` ran clean (8642 buildables, 36 files, all tilesets <= 512). `KBWTikiTown_Rotation.lua` got offset entries for 57 / 59 / 61 / 63 (from the pack's Facing props). Not tested in game.
+
+### 115. Custom counter top texture mapped onto the marble top shapes (Raven Creek, KBWRavenCreekTops) (2026-12)
+- **Texture (user's `461223169.jpg`, 750x750, dark green malachite-like marble):** copy kept in `zomboid/simonmd/countertops/source/`; the generator reads that copy. Already seamless (wrap step 9.1 vs 8.7 between neighbouring pixels), so no blend was needed; `seamless_texture()` would do an offset blend otherwise.
+- **Method (`simonmd_custom_tops.py`):** the 8 marble shapes (White Marble set, overlays_Simon_MD 64-71) are slabs: top face + 5 px front lip. Top face = 2:1 iso floor plane, u-v = (sx-64)/64, u+v = (sy-123)/32 (123 fitted so the corner shapes span u,v = 0..1). Texture sampled at (u,v) wrapped, **1 repeat per tile** (every square shares one sprite, so the period must be one tile), 4x4 supersampling from a box-filtered 256 px copy. Same world mapping for every shape and facing. Shading: lip = texture's bottom-edge colour extruded down x the marble's lip luminance ratio x 0.82; 1 px rim keeps the marble's rim darkening. Marble veins are not transferred. Alpha = marble's.
+- **Tiles:** 32 APPENDED to `KBWRavenCreekTops` (96-127, tileset now 128 tiles, <= 512): `96 + set*8 + shape`, set 0 = A (vanilla counters, depth bias 0), 1 = B, 2 = C3 (art 3 rows up), 3 = C4 (4 up), depth built as for the marble sets. Marble indexes 0-95 unchanged. No new tiledef / mod.info lines.
+- **Buildable:** `worldessentials.simonmd.countertop_green`, "Green Marble Counter Top" (group "Marble Counter Tops", level 5), same cost / callbacks as the marble tops. Placeholder sprites `KBWRavenCreekTops_96..99`.
+- **Lua (`simonmd_countertops.py` template -> `KBWRavenCreek_CounterTops.lua`):** `topIndex` maps tops-tileset 96-127 to a 5th colour (FIRST+32+shape); `OnCreate` picks set A (`CFIRST + shape`) or the counter's variant set (`CFIRST + (set+1)*8 + shape`). Marble path unchanged. `_lua_check.py` OK; mapping checked with lupa.
+- **Preview:** `zomboid/simonmd/countertops/_custom_top_preview.png` (marble vs custom per shape; run of straights + corner over vanilla counters, marble left, custom right).
+- **Test status:** `simonmd_countertops.py` and `build_simonmd_mod.py` ran clean (241 buildables). NOT tested in game; needs a full game restart. Scale (1 repeat per tile) and name are open for the user.
+
+### 116. Restore Window: restored windows keep the see-through fade (TikiTown) (2026-12)
+- **Report (single player, test bundle):** a restored storefront / commercial window drew fully solid blue even with the player next to it. Intact and still-broken neighbours faded correctly.
+- **Engine cause (javap on `projectzomboid.jar`):** `IsoWindow.setSmashed(false)` only writes fields (`destroyed=false`, `sprite = open ? openSprite : closedSprite`, `health=maxHealth`, `glassRemoved=false`). It never calls `IsoObject.setSprite`, which is the call that does `invalidateRenderChunkLevel(256)` (DIRTY_OBJECT_MODIFY) on the game thread. `IsoWindow.syncIsoObjectReceive` (MP clients) also writes the sprite field directly and only calls `square.RecalcProperties()`. The FBO renderer (`FBORenderCell.renderOneLevel` / `calculateObjectRenderInfo`) computes each object's render layer, target alpha and the cached square lists (e.g. `CutawayWindowFrames`) only when a chunk level is rebuilt. So the window keeps the render info it got while broken until the chunk is rebuilt. The fade itself is `calculateObjectTargetAlpha` (`_DoorOrWall` branch, uses the current sprite's `IsoSprite.cutW/cutN`).
+- **Ruled out:** wrong sprite. `setSmashed(false)` restores `closedSprite`, and Knox's native window factory builds the `IsoWindow` with the same `getSprite(name)` instance, so the restored sprite is identical to a never-broken window. `IsoSprite.cutW/cutN` are only set in `IsoWorld.LoadTileDefinitions`, so they are the same for both.
+- **Fix (`window_restore.py`):** new `KBWWindowRestore.refresh(window)` (client side, skipped when `isServer()`): `window:setSprite(window:getSprite())` (same sprite, but runs the chunk invalidation), `square:RecalcAllWithNeighbours(true)`, `window:invalidateRenderChunkLevel(18688)` (256 + DIRTY_CUTAWAYS 2048 + DIRTY_REDO_CUTAWAYS 16384), each in `pcall`. `complete()` calls it directly in single player / host. On a server it does `sync()` and then `sendServerCommand("KBWWindowRestore", "refresh", {x,y,z})`; the client menu file has an `OnServerCommand` handler that calls `refresh` on the windows of that square. Rules unchanged: glass removed only, TikiTown id, greyed-out tooltip.
+- **Windows already restored in a save:** no code change touches them, but the stale data is only in memory. A reload (or walking far enough away that the chunk unloads and loads again) rebuilds the chunk render info, so they should fix themselves then; no re-restoring needed. If one still stays solid after a reload, the cause is something else and the engine reading above is incomplete.
+- **Files:** `pz_craft_loops/window_restore.py` (-> `KBWTikiTown_WindowRestore.lua`, `KBWTikiTown_WindowRestoreMenu.lua`), `_note112_test.py` (new section 3: SP calls refresh, server syncs and sends the command). Ran `build_tikitown_mod.py`, `build_merged_test_mod.py`, `we_sync.py`.
+- **Test status:** tested against mocks (`_note112_test.py`, `_lua_check.py` clean). NOT tested in game. The "render cache is stale" part is read from bytecode, not reproduced. Check: restore a window with the player next to it; it should fade like its neighbours straight away. Also restore one on a server and watch a second client.
+### 117. Stacked cabinet seam, Ham Radio Transceiver works, lantern light colours, Electrical Cabinets card (Community, files 78 / 80) (2026-12)
+
+- **1 Stacked Cream Equipment Cabinet, hatched V pattern (user screenshot).** Cause, from `projectzomboid.jar` (javap): a stacked object has `renderYOffset` = stack height (`ISMoveableSpriteProps` 2474-2480). `IsoSprite.setupTileDepth` passes `z + renderYOffset / 96` and `startTileDepthShader` moves that object's depth range nearer by `(z2 - z) * 0.0028867084` (SQUARE_DEPTH). One tile spans 2 * SQUARE_DEPTH = 255 cell steps, so Surface 36 = **47.8 steps nearer**, and the art is drawn 72 px higher.
+  The cabinet's pack cell (RF02 34 / 35, built cell in IceShell slots 511 / 510) is the same for both cabinets. Where the upper one's lowest rows lie over the lower one's top rows (3048 / 3074 px), cell(y + 72) - cell(y) is 48 (sometimes 47), so the margin lower - upper is **-0.2 steps in 2457 / 2476 px (lower wins) and +0.8 in the rest**: a near-tie decided by integer rounding, i.e. the lower top face drawn over the upper front faces in a hatched pattern (reproduced by simulation, `communitytilepack/dylan/_cabinet_stack_seam.png`, before / after, same V shape as the screenshot). Not note 104's rim snap.
+  The Dirkies cases (`furniture_storage_ddd_01_4 / _9`) have NO pack cell (engine default slab) and tie the same way (margin +0.2, -0.8 in 1645 of 6057 px); not touched, they were reported fine.
+  **Fix:** `kbw_tilepatch._stack_seam_bias` (new, `STACK_MARGIN` 3, called for `cont` copies with a surface, i.e. the cabinet only): the cell pixels of the top rows that a piece one Surface higher covers are moved farther (raise of 4 steps = 9e-5 depth units) until the upper one wins by 3.8 steps. 3048 / 3074 px changed, nothing else (the upper piece's own pixels are untouched). Built cell re-measured: margin 3.8125 on every overlap pixel, lower wins 0. A single cabinet (and items on top, now 4 steps in front of the top) is unaffected.
+- **2 Ham Radio Transceiver (`electronics.reel_recorder`) is a working ham radio.** `IsoWaveSignal` builds the device data from the tile's `CustomItem` item (javap; Knox's `NativeObjectFactory` "radio" is `IsoRadio.new(cell, square, sprite)`), so the tile now has vanilla's ham tile flags (`appliances_com_01_0`): `IsoType IsoRadio`, `signal radio`, `CustomItem Base.HamRadio1` (TwoWay, TransmitRange 7500, MicRange 5, BaseVolumeRange 10, battery or power), `CustomName Radio`, `PickUpWeight 150`; Surface 34 and table-top / floor placement unchanged. `nativeObject radio` on the definition, new `FUNC` "ham" (`dylan_more_data`, `kbw_tilepatch`, `dylan_more_sheets`). Cost = VE's Premium Technologies Ham Radio (`kbw.vanillaexpanded.world.appliances.premium_ham_radio`): receiver, transmitter, amplifier, speaker, microphone, 2 bulbs, scrap, wire, aluminium, sheet metal, screws; **Electricity 7 and the CraftMakeshiftHAMRadio knowledge (RadioMag3 or Electricity 9), hidden until learned** (as VE's own ham radio; say if the Dylan one should be cheaper). Built tiles 430 / 431 checked. Needs rebuilt pieces (old ones are decoration).
+- **3 Lantern light colours.** The art and the light shared one table (`store_data.LANTERN_RGB`); new `LANTERN_LIGHT` holds the emitted light of five lanterns and `store_assets` reads it first, so **the art is unchanged** (neon colours). The Simon MD neon strips use their own table in `simonmd_doors_furniture` (not touched, no shared path).
+  Engine: `IsoLightSwitch` reads `lightR/G/B` / 255 into `IsoLightSource` and `LightingJNI.addLight` (native, not readable). The tile is multiplied by (ambient + light) and each channel is clamped at 1, so only the channel ratio survives and weak channels wash out near the lamp. So: brightest channel 255, the others pushed down, 0 is fine (vanilla's traffic light has `lightB 0`). New values (hue): orange 255/90/0 (21, was 255/128/20), yellow 255/230/0 (54, was 255/255/20), pink 255/105/180 (333, was 255/60/200), magenta 255/0/255 (300, was 255/20/255), purple 110/0/255 (264, was 128/20/255). Cyan, green, blue, white, red unchanged. Hue gaps: orange-yellow 33 deg (G 90 vs 230), pink-magenta 33, magenta-purple 36, purple-blue 24. My choice, NOT seen in game.
+- **4 "Electrical Cabinets" card:** group `community.dylan.rf.electric_cabinets` (Blue 1, Yellow 2), ids unchanged (`dylan_more_data.ELECG`).
+- Regenerated store / garden / 77-80, `build_community_mod.py`, `build_merged_test_mod.py`, `we_sync.py`, `_we_collision_check.py` all ran clean. `_dylan_electronics_test.py`, `_audit99.py`, `_wallobject_solid_audit.py`, `_verify95.py` pass; no tileset over 512 (IceShell 512, IceShellB 80, Store 192). No Lua changed. `build_merged_test_mod.py` not edited.
+- **Test status:** built and checked, depth simulated. NOT tested in game. Needs a full game restart (depth map, tile props, light colours) and REBUILT ham radios and the five lanterns (stacked cabinets: re-check the existing ones too, the depth map is shared).
+
+### 118. Radio / TV floating text height on the floor (Community, Dylan electronics) (2026-12)
+
+- **Report (user, in game):** the text a radio shows when on stays at table height when the radio stands on the ground; same on all the new radios and TVs.
+- **Engine cause (javap, `projectzomboid.jar`):** `IsoWaveSignal.renderlast` (shared by `IsoRadio` / `IsoTelevision`, neither overrides it) places the text at `IsoUtils.XToScreen/YToScreen(getX(), getY(), getZ())` minus `IsoCamera.getOffX/Y` minus `IsoObject.offsetX / offsetY`, then +64 / +100, / zoom. `getX/Y/Z` are the square's integers. It never reads `renderYOffset`, the sprite's `Surface` or `IsTableTop`, and `ChatElement` has no offset of its own. `IsoObject.render` draws the ART at `offsetY + renderYOffset * 2` (default `offsetY` 192, set in `IsoObject.<init>`). Our radio / TV art is baked at the table plane (Surface 34 / 15) and `KBWCommunity_TableTop.lua` lowers it on the floor with `renderYOffset = -Surface` (68 / 30 px). So the art moved down and the text did not. Vanilla ignores `renderYOffset` in the text too (nothing in vanilla Lua sets `offsetY` either).
+- **Not the cause / why not "art at floor level":** baking the art at floor level changes nothing for the text, which is anchored by `offsetY` alone whatever the art does. The only Lua-reachable lever is `offsetY` (`setOffsetY`, public), and it also moves the art, so it has to be traded against `renderYOffset`.
+- **Fix:** in `fixHeight` of `KBWCommunity_TableTop.lua`, for the 22 radio / TV sprites in a new `TEXT_LIFT` list, when the object stands on the floor (nothing under it, want = -Surface < 0): `offsetY = 192 + 2 * want`, `renderYOffset = 0`. Art total `offsetY + 2 * renderYOffset` is identical (same pixels), the text drops by the same 68 px (Surface 34) / 30 px (TV, Surface 15). On a table / counter nothing changes (renderYOffset = table - Surface, offsetY 192), so table placement and table text are exactly as before. Applied client and single player only: the dedicated server keeps `-Surface` (what it saves and sends). Applied from `fixHeight` (placed, built), plus a `LoadGridsquare` handler and an `OnObjectAdded` handler of its own for those sprites (`offsetY` is not saved and the saved `renderYOffset` is now 0 on the floor; a client also never runs the server's finalize hook). Idempotent: every call recomputes from the table underneath.
+- **Trade-off (depth):** `renderYOffset` also shifts the depth (`IsoSprite.render` adds `renderYOffset / 96` to z). A floor radio / TV now has `renderYOffset` 0 instead of -34 / -15, so its depth is the baked table-height depth: ~45 steps (Surface 34, ~0.18 tile) / ~20 steps (TV) nearer than before. Something standing within that distance in front of it could be drawn behind it. Not simulated beyond the arithmetic; check in game.
+- **Pieces affected (22 sprites):** Orange Retro Radio, Boombox, Black / Brown Alarm Clock Radio, 4 Field Radios (both facings), Ham Radio Transceiver, Grey CRT Television, Retro Portable TV. Wall-mounted TVs (Future Room, monitors) are not table-top and are not touched. Record Player / lamps have no broadcast text.
+- **Files:** `kbw_tilepatch.py` (`_TABLETOP_LUA` template, new `text_lift_sprites()`, `write_tabletop_lua`; the TikiTown copy gets an empty list), `_n118_port.py` (ports the same code into the WE work copy), `_n118_test.py` (mock test). **WE-owned `KBWCommunity_TableTop.lua` changed in the work copy `work/World Essentials (base, our files only)/...`: flag to the WE dev** (new `TEXT_LIFT` / `BASE_OFFSET_Y`, changed tail of `fixHeight`, the new handlers block). Ran `dylan_more_sheets.py`, `build_community_mod.py`; the generated Community copy has the same code. `build_merged_test_mod.py` / `we_sync.py` not run (the bundle gets it through `write_tabletop_lua`).
+- **Test status:** `_n118_test.py` (lupa, `next` removed): floor client 0 / 124, 30-high table -4 / 192, server -34 / 192, other table-top pieces untouched. `_dylan_electronics_test.py`, `_audit99.py`, `_wallobject_solid_audit.py`, `_verify95.py` and `_lua_check.py` pass. NOT tested in game. Needs a full game restart; pieces already standing get it on load, no rebuild needed. Check: each radio / TV on the floor (text just above it) and on a table (text as before), re-load a save, a second client in MP (text only lowers once its chunk loads). Unverified: that `getOffsetY` / `setOffsetY` are exposed to Lua in B42 (the code skips quietly if not), and the depth effect above.
+
+### 119. More counter top textures (Raven Creek, KBWRavenCreekTops) (2026-12)
+- **Input (`zomboid/new_countertops`, contact sheet `zomboid/simonmd/countertops/_new_textures_contact.png`):** `461223163.jpg` red 750x750 (same format as the green one, seam step 11.4 vs 7.0, so `seamless_texture()` blended it); 5 PBR "unity" sets (2048 albedo used; ao / height / normal / metallic ignored; the `_preview.jpg` spheres ignored); `MARBLE SET-3-FREE-1` = 10 slabs, each a 1024 sphere render (ignored) + a folder of 2.6-5.2 k px `-diffuse.jpg` photos (used; ao / displacement / normal / specular ignored). Slab photos are not seamless (seam 3-27x the pixel step) and not square: a centred square (short side) is cropped, resized to 1024, then offset-blended.
+- **Used (12 new, level 6-17):** red, almond_granite, cloudy_quartz, gray_granite, stringy_marble, white_marble (unity, already seamless), bardiglio, azul, basalt, fantastico, babylon, bamboo (slab crops, blended). **Skipped:** Alaska White, Bianco Fumo Mercury, Bianco Lasa Vena Nera, Bianco Lasa Venato Gold (usable, but near duplicates of White Marble / Bardiglio / Basalt / Babylon; the tileset is full at 13 textures). Adding them later needs a second tops tileset.
+- **Sources:** 1024 px copies in `zomboid/simonmd/countertops/source/` (the slab ones are the crops). `simonmd_custom_tops.py` now has `TEXTURES = [(slug, name, file)]`; `make_tiles(ti)`, `texture_array(ti)`, `seamless_info(ti)`; `python simonmd_custom_tops.py new` writes `_new_tops_preview.png`.
+- **Tiles:** texture `ti` (0 = green) = indexes `96 + ti*32 + set*8 + shape` (sets A / B / C3 / C4 as note 115). Red 128-159 ... bamboo 480-511. KBWRavenCreekTops is now **512 / 512 tiles (full)**; 96-127 unchanged, append-only.
+- **Buildables** (`worldessentials.simonmd.countertop_<slug>`, group "Marble Counter Tops", same cost / callbacks): Red Marble (6), Almond Speckled Granite (7), Panda White Marble (8), Gray Granite (9), Beige Veined Marble (10), Cloud White Marble (11), Bardiglio Dark Marble (12), Azul Valverde Limestone (13), Brushed Basalt (14), Bianco Fantastico Marble (15), Babylon White Marble (16), Bamboo Quartzite (17), all "... Counter Top".
+- **Lua:** only `ccount` 1 -> 13 in the generated `KBWRavenCreek_CounterTops.lua` (the mapping already generalised). Checked with lupa (127 -> colour 5, 128 -> 6, 511 -> 17, 512 -> nil), `_lua_check.py` clean.
+- **Test status:** `simonmd_countertops.py` and `build_simonmd_mod.py` ran clean (253 buildables, depth map 1024x16384 = 512 tiles). NOT tested in game, needs a full game restart. Scale is 1 repeat per tile for all.
+
+### 120. S/E-facing storefront windows: see-through fade when broken / repaired (TikiTown) (2026-12)
+- **Report (single player, test bundle, blue full storefront window):** after note 116 one orientation fades correctly (intact and repaired); the other (south / east run) does not fade, and that includes broken ones, not only repaired ones.
+- **Engine facts (javap, `projectzomboid.jar`):** `IsoWorld.LoadTileDefinitions` sets `IsoSprite.cutW` / `cutN` only for the keys `cutW` / `cutN`, `WindowW` / `WindowN` (upper case), `WallW` / `WallN` (+ Trans), `DoorWall*`, `WallNW*`, `WallSE`, `UnbreakableWindow*`. The lower-case `windowW` / `windowN` set no cut flag. `FBORenderCell.calculateObjectTargetAlpha` sends a sprite to the fading `_DoorOrWall` branch (0.4 near the player) only when `cutW` xor `cutN` (or a door type) is set; otherwise `IsoWindow` falls to `calculateWindowTargetAlpha`, a different rule meant for a window inside a separate wall. The cutaway wall lists are built from the squares' `cutW` / `cutN` flags, which come from the CURRENT sprites of the objects (`RecalcProperties`), so when a window's sprite changes to a tile with no flag, the square drops out of the cutaway.
+- **Cause (tile data, Drazion's `tikitown_tiles.tiles`):** in the glass-wall sheets the pane is the wall, but only the INTACT pane tiles carry a cut flag. Every SMASHED (`SmashedTileOffset`) and GLASS-REMOVED (`GlassRemovedOffset`) tile (e.g. `walls_commercial_tterika_07_44 / 45 / 36 / 37`) has only `GrimeType` / `MaterialType`, in both orientations. In `walls_commercial_tterika_*` 7 of the 10 N panes (among them styles 24, 72, 88, 96, 112 at +1) also have only `windowN`, no cut flag, so those never fade even intact (W panes all have `WindowW`). The blue "full" style (40 / 41) has both flags when intact. Same gap in `tikitown_walls_commercial_01..05` and `tikitown_walls_exterior_01` (smashed / removed tiles only). A repaired window gets its intact sprite back, so with note 116's refresh it is right again for the style-40 panes; the N-panes without a flag and every broken state are what the data fixes. I could NOT explain from the data why the other orientation's broken windows seemed fine for the user (same missing flags); the W / N difference may come from `calculateWindowTargetAlpha` and the neighbour squares. Unverified.
+- **Fix (data, `kbw_tilepatch.py`, new separate TikiTown section `tt_window_cut_plan` / `_tt_window_cut_groups`, appended to the TikiTown patch groups, Dylan parts untouched):** the patch adds the key `cutW` or `cutN` (the pane's own side, no value) to the smashed and glass-removed tiles of every pane in sheets whose panes already carry the flag, and to intact N panes that lacked it. A tile with any cut flag is left alone; no conflicts found. Only sheets with the pane as wall are touched: `walls_commercial_tterika_01..05,07,08` (36 tiles each), `tikitown_walls_commercial_01..05` (22 each), `tikitown_walls_exterior_01` (6). Not touched: `tikitown_windows_*`, `newburbs_windows`, `fixtures_windows_tterika_01`, `entertainment`, `hospital`, `train_station` (true windows in a separate wall). `cutW` / `cutN` alone change nothing else (no collision / pathing / tile type), and no art changed. It applies to map-placed copies of those tiles too (same sheets).
+- **Files:** `pz_craft_loops/kbw_tilepatch.py` (TikiTown section only). The patch goes into the existing `kbwtikitown_tterika.patch` (tiledef id 8180, already in WE's TikiTown `mod.info`) and the test bundle's shared patch. Rebuilt with `build_tikitown_mod.py` (8642 buildables); `we_sync.py` and `build_merged_test_mod.py` NOT run (master).
+- **WE-owned flags:** none (`mod.info` already has the 8180 line). For WE: `media/kbwtikitown_tterika.patch.tiles` grows by 16 sheets (115,931 bytes).
+- **Existing broken windows in a save:** they are tile properties, read at game start, so after a full game restart every broken / glass-removed / repaired window fades with no rebuild or repair.
+- **Test status:** `_note112_test.py` and `_lua_check.py` pass; built patch re-parsed and checked (e.g. `walls_commercial_tterika_07` 25 / 29 / 33 / 37 / 45 `cutN`, 28 / 32 / 36 / 44 `cutW`). NOT tested in game. Check: full restart, the blue full storefront window in both orientations: intact, smashed, glass removed, restored, and a second client. Also a style-24 N pane (previously never faded). If a broken one still stays solid, send a screenshot and which side.
+
+### 121. Street lights: bulbs and sledgehammer, from the in-game console (TikiTown) (2026-12)
+
+- **Evidence (`console.txt`, test bundle, single player, after note 112):** `[KBWStreetLightBulbs] no head / pole pair found for KBWTikiTownLights_22` (Traffic Light 2, W head) and `_19` (Double Street Light, N head), each followed by `IsoObjectUtils.dumpContentsInSquare` / `safelyRemoveTileObjectFromSquare > Failed to find all parts of a multi-tile object!`. `[KBWCommunity] MultiPart: sledgehammer ...` was installed, so the hook was there. User: bulb cannot be removed, sledgehammer only destroys the bottom row.
+- **Index map (`tikitown_lighting.py`, `POLE_HEADS`, `POLE_BASE` 48):** heads are copies 8-15, 18-23 (z+1); each head has its OWN pole copy 48-61 (z). Street W/N/E/S 8-11 -> 48-51; Double Street W/N 18/19 -> 52/53; Traffic 1 W/N/E/S 12-15 -> 54-57; Traffic 2 W/N/E/S 22/23/20/21 -> 58/59/60/61. Both console sprites are HEADS (z+1), so the user clicked the upper part; 19 pairs with 53, 22 with 58.
+- **One root cause for both: the built definitions were stale.** `zomboid/tikitown/52_tikitown_lighting.json` is a generated file that the builders only COPY. It was last written 2026-11-14 (first pass: shared poles 16 / 17 + `nativeObject.poleSprite`), while `tikitown_lighting.py` was changed later to per-head poles 48+ (grid props already in the tile copies, so the tiles were fine). `build_tikitown_mod.py` / `build_merged_test_mod.py` never ran the generator. The bundle (`90_merged_test_all.json`) therefore built pole = `KBWTikiTownLights_16` / `_17` (plain IsoObject, because the test pole guard returns nil for `poleSprite`) under heads 19 / 22 that carry `SpriteGridPos 0,0` / `SpriteGridLevel 1`. Checked: the built `.tiles` has grid props on 19 / 53 / 22 / 58 and none on 16.
+- **Bulbs (`BULB_LUA`, `M.pair`):** looks for an `IsoLightSwitch` with sprite 48-61 at z-1. The built pole was sprite 16, not a switch, so no pair. Not a table or z bug.
+- **Sledgehammer (bytecode, `projectzomboid.jar`):** `IsoObjectUtils.isObjectMultiSquare` is true for any sprite with an `IsoSpriteGrid`. `getSpriteGridMultiTileObjects` walks the grid including levels (`z + gridZ - posZ`) and needs the object on each square with EXACTLY the grid's sprite (`verifyObject` is `==`). For head 22 it wants sprite 58 at z-1, found 16, so `getAllMultiTileObjects` fails, `safelyRemoveTileObjectFromSquare` warns and returns without removing. The pole (no grid) is removed as a plain object, and our `MultiPart` removes the "other" members. Net: the clicked head stays or the pole goes alone. The grid is z-aware, so the sprite-grid props are right and are kept (dropping them would also lose the vanilla toggle of head + pole and vanilla pick-up).
+- **Fix 1 (root cause):** `tikitown_lighting.regenerate()` (main now calls it); `build_tikitown_mod.py` and `build_merged_test_mod.py` call it at the start, so file 52 can no longer go stale. Regenerated: only the 4 two-storey pieces changed (pole 53 / 58 etc., no `poleSprite`).
+- **Fix 2 (robustness, `container_caps.py` `_MULTIPART_LUA`, `installDestroy`):** after vanilla's `complete`, the loop now also retries the CLICKED tile (single player / server only) and, when the engine still refuses a tile (incomplete grid, `getObjectIndex() ~= -1` after `transmitRemoveItemFromSquare`), removes it with `RemoveTileObject`. This makes lights already in a save (old pole 16) destroyable. Not verified: that a client sees the removal in multiplayer on that fallback path (new lights never reach it).
+- **Fix 3 (diagnostics, `BULB_LUA`):** the "no head / pole pair found" line now lists what stands on the squares above and below (`M.describeNeighbours`), so a future failure shows the real sprites.
+- **WE-owned:** nothing changed. `WorldEssentialsBuildworksMultiPart.lua` builds its group from the definition's cells and needs the exact sprite names; with the regenerated definition and the complete grid, vanilla removes both halves from the first member. With a legacy-built light (pole 16) its `members()` returns false (no destroy at all), so for WE old lights must be rebuilt. WE's submod copy (`work/World Essentials - TikiTown Buildworks`) got the regenerated `52_tikitown_lighting.json` and the bulb Lua via `we_sync.py`; its `.tiles` already had the grid props.
+- **Lights already in the save:** do NOT fix themselves (sprites are saved with the object). Rebuild them. In the bundle the old ones can now at least be sledgehammered whole (fix 2); their bulbs stay unfixable (the old pole is no switch).
+- **Files:** `pz_craft_loops/tikitown_lighting.py`, `container_caps.py`, `build_tikitown_mod.py`, `build_merged_test_mod.py`, `_note121_test.py` (new), generated `52_tikitown_lighting.json`, `KBWTikiTown_StreetLightBulbs.lua`, `KBWCommunity_MultiPart.lua`.
+- **Test status:** tested against mocks only. `_note121_test.py` (all 14 real head / pole indexes incl. 19 -> 53 and 22 -> 58; grid groups unique; emulation of the vanilla grid check passes for current builds and fails for pole 16; bulb Remove from head and pole clicks; sledgehammer on complete, legacy and client cases), `_note112_test.py`, `_street_light_bulbs_test.py`, `_lua_check.py` pass. Built in order: `build_tikitown_mod.py`, `build_merged_test_mod.py`, `we_sync.py`, `_we_collision_check.py` (all exit 0). NOT tested in game. Needs a full restart AND newly built lights (street, double street, traffic 1 and 2). Check: Remove / Add Light Bulb on the pole and on the head, then sledgehammer from the ground. If bulbs still fail, send the `[KBWStreetLightBulbs]` line (it now lists the sprites below). Pick-up of a light was not examined (no console evidence).
+
+### 122. Counter tops: seam between neighbouring tops; green and red removed (Raven Creek, KBWRavenCreekTops) (2026-12)
+
+- **Defect (user, screenshot, light grey top on an L of counters):** a thin light dotted line across the top where two neighbouring squares meet.
+- **Cause (measured, `_seam_fix.py`):** the join edges are the ends of the straight shapes (shape 0 / 2: v = 0 and 1; shape 1 / 3: u = 0 and 1) and the corner edges that reach u / v = 0 or 1 (e.g. shape 6: v = 1 and u = 1). Our top copied the marble's 1 px rim shading onto them: 92-206 px per tile changed by 0.78x-1.12x (mix of lighter and darker, so a bright dotted line on a pale texture). The marble's own alpha at those edges is partial too (45-108 px per edge with alpha < 255, mean about 215): two edge pixels from neighbours stack to about 0.9-1, with the lip of the previous square under them.
+- **Original Simon MD marble:** same edge alpha and rim, but only about 2 % rim luminance difference (216 / 210 vs 215 interior) and busy veins, so it shows at most a faint light diagonal in a zoom. Not changed.
+- **Fix (`simonmd_custom_tops.py`, `make_tile`):** an edge counts as a join edge when the top reaches within `JOIN_EXTENT` of u / v = 0 or 1. Pixels within `JOIN_TOL` (0.06) of it get no rim shading and alpha 255 (top face stays on its own pixels, the existing 1 px overshoot of the diamond, -0.01..1.05, overlaps the neighbour, so no gap: measured 0 pixels with composite alpha < 1 along the seam). Rim stays on the outer front / back edges and the lip. Texture is unchanged and periodic (1 repeat per tile), so it is continuous across the boundary. `JOIN_FIX = False` gives the old look (used by `_seam_fix.py`). Interior partial-alpha pixels of an L: 626 -> 388 (the rest are outer edges / lip).
+- **Composite:** `zomboid/simonmd/countertops/_seam_fix.png` (L of corner + straights over vanilla counters; marble original / before / after, Panda White and Cloud White, plus 8x zoom of the seam).
+- **Green and red removed:** `countertop_green` and `countertop_red` have no buildable any more (`RETIRED` in `simonmd_custom_tops.py`, skipped in `simonmd_countertops.build()`). Their tile blocks 96-159 are still generated as before (not blanked), so no index moves and tops already placed still draw; the Lua `topIndex` mapping and `CCOUNT = 13` are unchanged. Group levels are 1-15 consecutive (4 original + 11).
+- **Files:** `simonmd_custom_tops.py`, `simonmd_countertops.py`, `build_merged_test_mod.py` (only `SIMON_INPROGRESS_PREFIXES`: green, red removed), new `_seam_fix.py`.
+- **Test status:** `simonmd_countertops.py`, `build_simonmd_mod.py`, `build_merged_test_mod.py`, `we_sync.py` ran clean in that order; `_lua_check.py` passes. Test bundle: 10037 buildables, no duplicate ids, green / red gone, the 11 other custom tops `Simon MD - In Progress`, the 4 originals `Completed`. NOT tested in game. Needs a full restart; placed tops pick up the new art then (sprite names unchanged). Check: an L of counters with a light top (Panda White, Cloud White): no line where squares meet, on all facings and corners.
+- **Green and red RESTORED (user, same day: the removal request was a leftover line).** `RETIRED` is empty again; both are buildable (4 originals, then green, red and the 11 others: 17 tops) and In Progress in the test bundle (`SIMON_INPROGRESS_PREFIXES` lists green and red again). They get the seam fix too. Test bundle: 10039 buildables, no duplicates.
+
+### 124. Radio / TV floating text on the floor, second attempt (note 118 did not work in game) (Community) (2026-12)
+
+- **User (test bundle, single player, full restart):** a Grey Field Radio on the floor next to a CRT TV and a generator: the "<bzzt>" text still floats at table height (near the generator top). And the floor radio now clips against the TV (the depth side effect note 118 predicted).
+- **Console (`console.txt`, 2026-12-06 01:12):** note 118's code ran. 27 `[KBWCommunityTableTop] load:` lines, e.g. `KBWCommunityIceShellB_18 offset -34.0 -> 0.0` (Grey Field Radio), `IceShellB_72`, `IceShell_402..405`, `IceShell_430 / 431` (Ham Radio), `TVScreens_32..35 offset -15.0 -> 0.0`. No Lua error and no `[KBWCommunityLoadGrid]` error line. The dispatcher runs `fixHeight` a second time on the same object and evaluates `obj:getOffsetY()` there, so the call works and does not throw. `setOffsetY` is not logged, so the value it left is not in the log. No build happened in that session (no `placed` / `built` lines).
+- **Engine (javap, `projectzomboid.jar`):** `IsoObject.getOffsetY` / `setOffsetY` are public, with no annotation, like `setRenderYOffset`. `zombie.UsedFromLua` exists, but no Kahlua exposer class reads it. `offsetY` is written only in `IsoObject.<init>` (192), `IsoObject.reset()` (only from the pool `getNew`) and `setOffsetY`. No other class writes it, and it is not saved. `IsoWaveSignal.renderlast` (radio and TV; `ChatElement` has no offset of its own) puts the text at `YToScreen(getX, getY, getZ) - camOffY - offsetY + 100`, then / zoom. It reads no `renderYOffset`, no `sx / sy` and no sprite data. It is the only world caller of `ChatElement.renderBatched` and is called each frame from `FBORenderCell.renderInternal` (static updater list). The art is drawn at `offsetY + 2 * renderYOffset` (`IsoObject.render`; `IsoSprite.prepareToRenderSprite` caches `sy` from that). The depth follows `renderYOffset` only (note 117).
+- **Why 118 failed:** the depth part is certain. `renderYOffset` 0 on the floor gives the table-height depth, about 45 steps (radios) / 20 (TVs) nearer, so the radio clips against the TV. The text part is NOT explained. By the bytecode, `offsetY` 124 should drop the text by 68 px: from about 77 px above the field radio's art top to about 9 px above it (depth-map bbox of `IceShellB_18`, rows 109-172, lowered 68). The user saw no move. That fits `offsetY` still being 192 at render time, and then the art would also have stood 68 px up, at table height. I found no engine path that could reset it. Unverified either way; it needs an in-game read-out of `getOffsetY()`.
+- **Why there is no single-sprite fix (derived):** with one sprite, `offsetY` moves the art and the text, `renderYOffset` moves the art and the depth, and the baked art position moves the art and its depth cells. Lowering the text only on the floor, keeping the art and depth correct on the floor and on tables, and leaving the table text where it is gives contradictory equations. Option (b) (art baked at floor level, raised by a positive `renderYOffset` on tables) is exactly what vanilla does. It keeps the text at the same anchor (sy - 92) on the floor and on a table, because nothing changes `offsetY`, so vanilla radios on the floor float their text the same way. Option (a): no Lua hook exists (no text offset setter, `renderlast` is Java). What would work: a floor-only twin sprite per device (art and depth shifted 2 x Surface up in the tile, sprite swapped on the floor and back on a table, plus shifted TV screen overlays, moveable / pick-up handling), with `offsetY` lowered on the client. That is 22 new copies plus the TV overlays, and it rests on the `offsetY` lever that showed no effect in game. Not done.
+- **Fix (chosen: match vanilla):** note 118 is reverted. `fixHeight` again sets only `renderYOffset = table - Surface` (floor -34 / -15) on client and server and never touches `offsetY`. Removed: `TEXT_LIFT`, `BASE_OFFSET_Y`, the client-only `LoadGridsquare` / `OnObjectAdded` handlers. Floor and table art and depth are exactly as before note 118. The text sits at the vanilla anchor (table height on the floor), like vanilla radios. Radios / TVs saved during a note 118 session (`renderYOffset` 0) are put back to -Surface on load by the existing load fix.
+- **Files:** `pz_craft_loops/kbw_tilepatch.py` (`_TABLETOP_LUA`, `write_tabletop_lua`; `text_lift_sprites()` kept as a reference list only), new `_n124_port.py` (reverts the WE work copy), new `_n124_test.py`, `_n118_test.py` (now runs `_n124_test.py`), `_n118_port.py` (retired, exits). Regenerated with `dylan_more_sheets.py` and `build_community_mod.py`. The TikiTown / Raven Creek TableTop copies (empty lift list, so no behaviour change) pick up the template at their next build. `build_merged_test_mod.py` / `we_sync.py` not run (master).
+- **WE-owned, flag to the WE dev:** `work/World Essentials (base, our files only)/42/media/lua/shared/KBWCommunity_TableTop.lua`: note 118's changes are taken back out. `fixHeight` is again WE's upstream body, and the only remaining difference from `upstream/` is our `SPRITES` list (plus blank lines). If WE already took note 118, it should drop it.
+- **Test status:** `_n124_test.py` (lupa, `next` removed; generated copy and WE work copy): floor client and server -34 / -15 with `offsetY` 192 untouched, objects saved at 0 restored, 30-high table -4, other table-top pieces unchanged. `_dylan_electronics_test.py`, `_audit99.py`, `_wallobject_solid_audit.py`, `_verify95.py` and `_lua_check.py` pass. NOT tested in game. Needs a full game restart; no rebuild (pieces fix themselves on load). Check: no clipping between a floor radio and the TV next to it, and the radio is drawn on the floor. The text stays at table height, like vanilla.
+
+### 125. Neon light colours to the lantern rule, Blue Lantern lit pixels (Community / TikiTown / Raven Creek) (2026-12)
+
+- **Rule (note 117):** brightest channel 255, weak channels pushed down (0 is fine). Only the emitted `lightR/G/B` changed, no neon art. Where a neon colour has a lantern colour, both use the same value, so `store_data.LANTERN_LIGHT` now also holds red, green, blue, cyan (it held 5 colours in note 117).
+- **Simon MD strips** (`simonmd_doors_furniture.NEON_COLORS`, `NEON_CYAN`, `NEON_PINK`; copy tiles built from them): red 255/20/20 -> 255/0/0; orange 255/128/20 -> 255/90/0; yellow 255/255/20 -> 255/230/0; green 20/255/20 -> 0/255/0; blue 20/20/255 -> 0/0/255; purple 128/20/255 -> 110/0/255; magenta 255/20/255 -> 255/0/255; cyan 20/220/255 -> 0/220/255; pink 255/60/200 -> 255/105/180; white 255/255/255 unchanged (nothing to push down; the White Lantern is warm 255/245/215, so these two still differ).
+- **Dylan Neon Beer Mug Sign** (`store_data.NEON_RGB`): 255/112/112 -> 255/0/0 (art mean 180/79/79, hue 0).
+- **Lanterns (changed so they match the strips, light only):** Red 255/70/60 -> 255/0/0, Green 20/255/20 -> 0/255/0, Blue 20/20/255 -> 0/0/255, Cyan 20/220/255 -> 0/220/255. Red is the one to check: the old value was the confirmed art colour; revert `"red"` in `LANTERN_LIGHT` if it looks too pure.
+- **NOT changed:** the OPEN neon sign (`lighting_outdoor_tterika_01` 6 / 7) keeps the PACK light 255/200/200 (near white; lit art 241/113/144). We only add `HasLightOnSprite` to it, and setting the light would also change map-placed signs. Say if you want it patched (kbw_tilepatch group, remove + add lightR/G/B).
+- **Blue Lantern lit pixels.** Cause: the note 110 fringe pass (`recolour_lantern`) recolours the anti-aliased grey / frame blends beside the panels, but only pixels with mean > 60 AND panel share c >= 0.25. The panel's border column next to the centre post (x 53 left, x 67 right, rows 205-217) is a blend of mean 56-66 and c 0.16-0.28: its upper rows were converted, the lower rows and the c < 0.25 ones stayed light grey-brown (76-93) beside the saturated blue, a strip that looks like a gap. The pale strip is most visible on blue because its panel is dark. Fix (`store_assets.py`, `fringe_ok`, new `fringe_blend`, `LANTERN_FRINGE_MIN_C` 0.10, `LANTERN_FRINGE_MIN_G` 75): a pixel also counts when it is clearly a blend of a bright grey, and the minimum c is 0.10. Post shading (implied grey ~ 25-40) is left alone. **41 pixels changed, the same 41 on every coloured lantern** (unlit and lit; they share the white tile's shape), where they were equally grey; White / Red lanterns are separate code (`lit_lantern`), untouched. Render before / after (lit and unlit, grey / dark, 10x): `zomboid/communitytilepack/store/_lantern_blue_on_fix.png` (columns: lit before, lit after, unlit before, unlit after).
+
+### 126. TikiTown bar cladding low panel: joins and stray piece (tikitown_furniture_02 40 / 41) (2026-12)
+- **Report:** low panel, "N/S" orientation: pieces don't connect. "E/W": they connect but a floating piece sits one tile over (upper left).
+- **Art (measured, connected components + the pack's `DEPTH_tikitown_furniture_02.png`):** 41 = panel on the N edge (runs east-west), 40 = panel on the E edge (runs north-south). Neither is a 2-tile piece; the face assignment (N 41, E 40) is right.
+  - **41:** a second component of 14 px at cols 0-1, rows 161-167, far left of the panel (x 50-124), with no depth. That is the floating piece. Otherwise it joins seamlessly (composite of 3 squares).
+  - **40:** the rail's right end is bevelled down ~6 px (cols 123-127) and its left end has an end-face block, so a run steps at every seam. Worse, the pack's depth cell for 40 is shifted 2-3 px against the art: cols 124-127 and one edge pixel per column have no depth (357 of 4415 art px), so the right 4 columns are not drawn and the panels gap. 48 / 49 / 42 / 43 not touched (no defect looked for beyond the user's confirmation).
+- **Files:** `tikitown_bar_cladding.py` (new), `tikitown_wall_overlays.py`, `tikitown_bar_counters.py` -> `zomboid/tikitown/56_tikitown_bar_counters.json`. Before / after composites: `zomboid/tikitown/_cladding_low_panel_fix.png` (41 before / after, 40 before / after). After the fix the 40 rail is nearly flat across seams, with a ~1-2 px wobble.
+- **Test status:** `write_overlay_assets` run into temp dirs (clean: 17 tilesets, all <= 512; temp removed), generator regenerated. NOT built, NOT tested in game. Needs a full restart and REBUILT low panels (old ones use the pack sprites). Master: run `build_tikitown_mod.py`, `build_merged_test_mod.py`, `we_sync.py`. mod.info needs nothing new (same pack / tiledef).
+
+### 127. Pink light softer-saturated; confirmed in game: bar counters, all counter tops, stacked stairs, glass depth; radio text won't fix (2026-12-06)
+- **Pink Lantern light (user: "too white"):** `store_data.LANTERN_LIGHT["pink"]` 255/105/180 -> 255/40/140 (saturation 0.59 -> 0.84, hue 332 vs Magenta 300, so it stays a softer rose pink, not magenta). The Simon MD pink neon strips follow it (`simonmd_doors_furniture.NEON_PINK`), as note 125 made strips match lanterns. Lit art unchanged. Built: `KBWCommunityStore_185` and 14 `KBWRavenCreek` strip tiles read 255/40/140.
+- **Confirmed in game (user, 2026-12-06):** the TikiTown bar counters (corner + straight, + Reinforced; NOT the low cladding panel, note 126), all 17 counter tops (4 Simon MD marbles + the 13 custom ones; `SIMON_INPROGRESS_PREFIXES` emptied), stacked stairs (note 89), the glass wall / window depth fix (note 78).
+- **Won't fix (user):** the radio / TV broadcast text floating at table height when the device is on the floor (note 124: no single-sprite way; vanilla radios do the same).
+- **Test status:** Pink light built and checked, NOT tested in game (full restart). Test bundle 10041 buildables, no duplicates.
+
+### 128. Emblem signs removed; record player plain decoration; confirmed: Dylan appliances, low cladding, street lights, every lantern (2026-12-06)
+- **Record player: Lifestyle: Hobbies hook removed (user).** `record_player` is no longer in `dylan_more_data.FUNC`: plain table-top decoration with the electronics decoration cost (was Lifestyle's gramophone recipe) and no `lifestyle-hobbies-optional` tag. `write_optional_lua` writes nothing (`OPTIONAL_ENABLED = False`) and deletes a stale copy; the stale `KBWCommunity_DylanOptional.lua` in WE `work/` (never shipped, not in upstream) was deleted. `_dylan_electronics_test.py` updated (checks the hook is not shipped; the disabled hook's logic is still tested from `render_optional_lua()`).
+- **Confirmed in game (user, 2026-12-06):** every Dylan appliance (Gray CRT TV, Retro Portable TV, Orange Retro Radio, both Alarm Clock Radios, the four Field Radios, Ham Radio Transceiver), the bar Low Cladding panel (note 126), the street / traffic lights (bulbs + sledgehammer, note 121), every lantern (Blue too). The record player is marked Completed as plain decoration. Every Dylan piece in the test bundle is Completed except the Small Plant Crate.
+
+### 129. Record player Lifestyle: Hobbies hook restored; confirmed: Small Plant Crate, bar cladding, in-wall bookshelf, Take Pinned, neons (2026-12-06)
+- **Record player hook back on (user: Lifestyle: Hobbies is added for the yoga test, so the jukebox hook can be tested too).** Reverses note 128's record-player part: `dylan_more_data.OPTIONAL_ENABLED = True` brings back `FUNC["record_player"] = "record"` (Lifestyle gramophone cost, tag `lifestyle-hobbies-optional`) and `KBWCommunity_DylanOptional.lua` (unchanged from note 91, in the Community submod, the test bundle and WE `work/`). Setting it False again turns the piece into plain decoration and stops shipping the Lua. `_dylan_electronics_test.py` follows the flag both ways; passes. `_lua_check.py` passes.
+- **Confirmed in game (user, 2026-12-06):** Small Plant Crate, the bar cladding Low Corner and Post (so the whole Bar Counter Cladding card), the in-wall bookshelf walk-through (note 79), Take Pinned (note 82), radio / TV floor clipping (note 124), the neon light colours (note 125) and neons next to counters / upper cabinets (note 96). The record player is In Progress again (its hook is untested in game); it is the only Dylan piece not Completed.
+- **Test status:** test bundle 10039 buildables, no duplicates. Hook built and checked, tested against mocks only.
+
+### 130. Yoga Aids: the Community pack's own PitStop2 mats count too, and a log line per session (WE base, WE-OWNED file) (2026-12-06)
+- **User test (test bundle + Lifestyle: Hobbies, single player):** yoga on our Pink Floor Mat, then away from it. `console.txt` had nothing from the hook (it logged only errors), so the log could not show a result. Sandbox: `AidObjects true`, `RequiresMat false`. No `[WorldEssentialsYogaAids]` error or "not found" line, so the wraps installed.
+- **Bug found:** the test bundle builds the floor mats on the Community pack's own sprites (`PitStop2_12..35`), but `AID_SPRITES` only listed WE's isolated copies (`WECommunity_PitStop2_*`). So in the bundle the pink mat never counted, and the on-mat and off-mat sessions got the same XP. In WE itself the mats are built on `WECommunity_PitStop2_*` and were fine.
+- **Fix (WE-OWNED, flag to the WE dev):** `work/World Essentials (base, our files only)/42/media/lua/client/WorldEssentialsYogaAids.lua`: `PitStop2_<n>` is added next to `WECommunity_PitStop2_<n>` for the 24 mat sprites (same mats; also map-placed pack tiles), and each yoga session prints one line: `[WorldEssentialsYogaAids] yoga session: aid <sprite> counts as a mat, +1 bonus` or `... no aid nearby`. The bundle copies this file from `work/`.
+- **Test status:** `_we_yoga_aids_test.py` (real Lifestyle files under lupa, `next` removed) all pass; `_lua_check.py` passes. NOT tested in game: needs a full restart, then yoga on the mat and off it; the console lines show which applied.
+
+### 131. Yoga Aids works on a Community mat in game; record player stays a static prop (2026-12-06)
+- **Yoga (in game, test bundle + Lifestyle: Hobbies, after note 130):** `console.txt` `[WorldEssentialsYogaAids] yoga session: aid PitStop2_12 counts as a mat, +1 bonus`. The pink Community floor mat is found and the bath-mat bonus is applied (`AidObjects true`). The off-mat session and `RequiresMat` are not logged yet.
+- **Record player (user):** with Lifestyle: Hobbies active our hook set `CustomName Jukebox` / `GroupName Gramophone` on both tiles (console: "properties set on 2 tiles"), but Lifestyle still offered no menu on it. Cause not found (Lifestyle's jukebox code was not read). The user chose a static prop: `dylan_more_data.OPTIONAL_ENABLED = False` (no `record` func, electronics decoration cost, no `lifestyle-hobbies-optional` tag, `KBWCommunity_DylanOptional.lua` not shipped; the stale copy in WE `work/` is deleted). Marked Completed as a prop. Every Dylan piece in the test bundle is now Completed (319).
+- **Yoga, off the mat (in game, same day):** `[WorldEssentialsYogaAids] yoga session: no aid nearby`. With the on-mat session above, the hook is confirmed in single player. Four stacked mats still gave one +1: by design (`findAid` returns the first aid object, and the bonus is one fixed slot, `boostVars[3] = 1`), so aids never stack with each other; they do stack with a real bath mat (slot 1). `RequiresMat` not tried yet.
+- **Not ours (FYI for the KBW dev):** Knox VE's "Door Mat Rug" (`kbw.vanillaexpanded.decorations.rugs.floors_rugs_01_57`, `KnoxBuildworks_Vanilla_Expanded/.../decorations/rugs.json`) has its two tiles in the wrong order for both facings (W rows `[56],[57]`, N row `[58, 59]`; the user sees the halves swapped). Vanilla gives these tiles no `SpriteGridPos`, so the order is only in Knox VE's definition. Not changed by us.
+- **Test status:** test bundle 10039 buildables, no duplicates; `_dylan_electronics_test.py` passes.
 
 ## Hand-off 2026-11-24 (tag `handoff-2026-11-24-takepinned-mp`)
 
@@ -908,8 +2082,8 @@ in this compare again):
   as the Simon MD shipping-container doors).
 - **New shared tooltip keys in Community:** `Tooltip_KBWCB_Floor` and `Tooltip_KBWCB_GarageDoor` (same text as
   TikiTown's).
-- **Not converted, by decision:** the Dylan garden stuff (45 entries), the 2 Black Coffee lockers and the Dylan
-  fridge. Their sprites aren't in your `WECommunity_Dylan` copies, and the raw `dylanstiles` names break with
+- **Not converted, by decision:** the 2 Black Coffee lockers and the Dylan fridge (the Dylan garden stuff, 45 entries, is
+  now built on our own copies, note 95). Their sprites aren't in your `WECommunity_Dylan` copies, and the raw `dylanstiles` names break with
   Fort Waterfront. We won't build them, and we aren't asking for more copies.
 - **Test status:** CONFIRMED in game (user, test bundle, 2026-08-28: all Dirkies and TK pieces).
 
@@ -968,6 +2142,7 @@ in this compare again):
     `KBWCommunityFears.pack` now copies every sprite's border 2 px into its padding (`_write_pack_ex(..., 2)`), so the
     edge blends with its own colour. Only this pack. Air compressor and anvil were fine. NOT re-checked in game. If the
     seam also shows in the pack's own (south-facing) orientation, that art is Fears' pack, not ours.
+- **Both follow-ups CONFIRMED in game (user, 2026-11-30, test bundle):** the gun racks and the Fears workbenches are good.
 
 ## Hand-off 2026-11-18 / 18b notes
 

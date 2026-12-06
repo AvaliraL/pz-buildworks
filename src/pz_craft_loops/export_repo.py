@@ -31,7 +31,7 @@ HELD = {"World Essentials - Raven Creek Buildworks"}
 SRC_SCRIPTS = [
     "build_community_mod.py", "build_tikitown_mod.py", "build_merged_test_mod.py", "kbw_tilepatch.py",
     "we_sync.py", "we_dylan.py", "tooltip_fix.py", "name_tooltip_pass.py", "we_bug_pass.py",
-    "_vendor_we_dylan.py", "_refresh_upstream.py", "_refresh_upstream_keep_work.py", "_takepinned_mp_mock.py", "_run_all.py", "patch_we_tooltips.py",
+    "_vendor_we_dylan.py", "_refresh_upstream.py", "_refresh_upstream_keep_work.py", "_takepinned_mp_mock.py", "_glass_depth_audit.py", "_run_all.py", "patch_we_tooltips.py",
     "_audit_faces.py", "classify_wall_pieces.py", "gen_wall_full.py", "export_repo.py",
     "align_appliance_costs.py", "counter_variants.py", "container_caps.py", "rotation_fix.py",
     # sheet generators + bench tools (deliverables are built from these)
@@ -44,13 +44,40 @@ SRC_SCRIPTS = [
     "ladders.py", "dirkies_decor_house.py", "dirkies_window_decor.py", "dirkies_medical.py",
     "tikitown_barrel_planters.py", "dylan_gun_racks.py", "dylan_future_room_extras.py",
     "tikitown_entertainment.py", "tikitown_rugs.py", "tikitown_signs.py", "tikitown_tile_floors.py",
-    "tikitown_commercial_glass_walls.py", "tikitown_lighting.py",
-    "build_simonmd_mod.py", "simonmd_fencing.py", "simonmd_doors_furniture.py", "ice_machine_ice.py", "simonmd_barricades.py", "simonmd_countertops.py", "simonmd_furniture2.py", "shelf_relayout.py", "knox_vegetation.py", "map_buildmenu_addons.py", "buildingcraft_b42_inventory.py",
+    "tikitown_commercial_glass_walls.py", "tikitown_lighting.py", "tikitown_industry.py", "tterika_railings.py", "tikitown_railings_more.py",
+    "build_simonmd_mod.py", "simonmd_fencing.py", "simonmd_doors_furniture.py", "ice_machine_ice.py", "electric_heating.py", "_electric_heating_test.py", "simonmd_barricades.py", "simonmd_countertops.py", "simonmd_countertop_variants.json", "_countertop_scan.py", "simonmd_furniture2.py", "shelf_relayout.py", "knox_vegetation.py", "map_buildmenu_addons.py", "buildingcraft_b42_inventory.py",
     "container_capacity_audit.py", "fix_container_caps_to_tile.py",
     "blackwood_props.py", "monitoring_tvs.py", "vehicle_ramps.py", "we_update_check.py",
     "_refresh_upstream_keep_work.py", "wallscreen_placement.py",
-    "community_addon_batch2.py",
+    "community_addon_batch2.py", "dirkies_radiators.py",
+    "dylan_more_sheets.py", "dylan_more_data.py", "_dylan_electronics_test.py",
+    "store_sheets.py", "store_data.py", "store_assets.py", "garden_sheets.py",
+    # 2026-12-06 round (notes 78-131). tikitown_xc3_neon.py is NOT listed: it holds two faction names (the withdrawn emblem signs);
+    # export_repo writes a content-free stub in its place (XC3_STUB) so the exported builders still import.
+    "tikitown_bar_counters.py", "tikitown_bar_cladding.py", "simonmd_custom_tops.py", "simonmd_elevators.py",
+    "neon_placement.py", "window_restore.py", "container_titles.py",
+    "_seam_fix.py", "_n124_port.py", "_n124_test.py", "_n118_test.py", "_n118_port.py", "_n113_comp.py",
+    "_note112_test.py", "_note121_test.py", "_street_light_bulbs_test.py", "_neon_placement_test.py",
+    "_test_elevator_mock.py", "_lua_check.py", "_wallobject_solid_audit.py", "_verify95.py", "_audit99.py",
+    "_p101_bbox.py", "_we_yoga_aids_test.py", "_we_own_diff.py", "_countertop_lua_test.py", "knox_vegetation.py",
+    "fix_inwall_bookshelf_passthrough.py",
 ]
+XC3_STUB = '''"""Stub. The generator for the withdrawn emblem neon signs is not part of the public repo (it names two
+game factions). ENABLED False means it builds nothing, which is what the shipped build does too."""
+ENABLED = False
+SIGNS = ()
+SIGN_NAME = {}
+
+
+def tile_defs():
+    return [], []
+
+
+def sprite(sign, face):
+    raise KeyError(sign)
+'''
+FACTION_A, FACTION_B = "Kev" + "es", "Agn" + "us"      # spelled in two parts so this file does not carry them
+NAME_RE = FACTION_A + "|" + FACTION_B
 TIKI_SRC = [  # build_tikitown_mod.SRC_FILES
     "21_tikitown_walls_accurate.json", "22_tikitown_doors.json", "23_tikitown_furniture.json",
     "24_tikitown_bookshelves.json", "25_tikitown_bedroom.json", "26_tikitown_glass_accurate.json",
@@ -65,7 +92,7 @@ TIKI_SRC = [  # build_tikitown_mod.SRC_FILES
     "43_tikitown_wall_paint_cladding.json", "44_tikitown_wall_trim.json",
     "45_tikitown_ladders.json", "46_tikitown_barrel_planters.json", "47_tikitown_entertainment.json",
     "48_tikitown_rugs.json", "49_tikitown_signs.json", "50_tikitown_tile_floors.json",
-    "51_tikitown_commercial_glass_walls.json", "52_tikitown_lighting.json",
+    "51_tikitown_commercial_glass_walls.json", "52_tikitown_lighting.json", "53_tikitown_industry.json", "54_tikitown_railings.json", "55_tikitown_railings_02.json", "56_tikitown_bar_counters.json",
 ]
 
 
@@ -186,6 +213,27 @@ def match_we_newlines(we_dir, baseline_dir):
     return done
 
 
+def sanitize_notes(text):
+    """Public copy of the hand-off notes without the two faction names (withdrawn emblem signs, note 123):
+    drop the whole note 123 section, rename the headings that carry the names, drop other lines with them."""
+    import re
+    out, skip = [], False
+    for ln in text.split("\n"):
+        if ln.startswith("### "):
+            skip = ln.startswith("### 123.")
+        if skip:
+            continue
+        if re.search(NAME_RE + "|Xeno" + "blade", ln):
+            if ln.startswith("### "):
+                ln = ln.replace(", " + FACTION_B + " greener", "").replace(FACTION_A + " / " + FACTION_B + " signs removed", "Emblem signs removed")
+                if re.search(NAME_RE, ln):
+                    continue
+            else:
+                continue
+        out.append(ln)
+    return "\n".join(out)
+
+
 def mirror_files(src_dir, names, dst):
     tmp = {n for n in names if os.path.isfile(os.path.join(src_dir, n))}
     return mirror(src_dir, dst, keep=lambda rel: rel in tmp)
@@ -257,7 +305,14 @@ def main():
                   # 2026-11-16 hand-off: Bushmaster Auto Manual loot spawns (base-folder patch)
                   os.path.join(K, "zomboid", "worldessentials", "HANDOFF_BushmasterManualDistribution.md")):
             if os.path.isfile(s):
-                shutil.copy2(s, os.path.join(notes, os.path.basename(s)))
+                d = os.path.join(notes, os.path.basename(s))
+                if os.path.basename(s) == "HANDOFF_NOTES.md":
+                    open(d, "w", encoding="utf-8", newline="").write(
+                        sanitize_notes(open(s, encoding="utf-8", newline="").read()))
+                else:
+                    shutil.copy2(s, d)
+        # stub in place of the faction-name generator (see XC3_STUB)
+        open(os.path.join(REPO, "src", "pz_craft_loops", "tikitown_xc3_neon.py"), "w", encoding="utf-8", newline="\n").write(XC3_STUB)
     for name, (a, c, r) in out:
         print("%-40s added %4d  changed %4d  removed %4d" % (name, a, c, r))
 

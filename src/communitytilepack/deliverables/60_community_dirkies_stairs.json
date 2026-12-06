@@ -17,7 +17,8 @@
    ],
    "iconSprite": "fixtures_stairs_ddd_01_32",
    "placement": {
-    "kind": "stairs"
+    "kind": "stairs",
+    "requiresFloor": false
    },
    "tags": [
     "community-tilepack",
@@ -134,7 +135,8 @@
    ],
    "iconSprite": "fixtures_stairs_ddd_01_40",
    "placement": {
-    "kind": "stairs"
+    "kind": "stairs",
+    "requiresFloor": false
    },
    "tags": [
     "community-tilepack",
@@ -251,7 +253,8 @@
    ],
    "iconSprite": "fixtures_stairs_ddd_01_48",
    "placement": {
-    "kind": "stairs"
+    "kind": "stairs",
+    "requiresFloor": false
    },
    "tags": [
     "community-tilepack",
@@ -368,7 +371,8 @@
    ],
    "iconSprite": "fixtures_stairs_ddd_01_0",
    "placement": {
-    "kind": "stairs"
+    "kind": "stairs",
+    "requiresFloor": false
    },
    "tags": [
     "community-tilepack",
@@ -516,7 +520,8 @@
    ],
    "iconSprite": "fixtures_stairs_ddd_01_3",
    "placement": {
-    "kind": "stairs"
+    "kind": "stairs",
+    "requiresFloor": false
    },
    "tags": [
     "community-tilepack",
@@ -664,7 +669,8 @@
    ],
    "iconSprite": "fixtures_stairs_ddd_01_16",
    "placement": {
-    "kind": "stairs"
+    "kind": "stairs",
+    "requiresFloor": false
    },
    "tags": [
     "community-tilepack",
@@ -781,7 +787,8 @@
    ],
    "iconSprite": "fixtures_stairs_ddd_01_19",
    "placement": {
-    "kind": "stairs"
+    "kind": "stairs",
+    "requiresFloor": false
    },
    "tags": [
     "community-tilepack",

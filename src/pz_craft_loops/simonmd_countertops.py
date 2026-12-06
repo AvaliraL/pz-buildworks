@@ -54,15 +54,149 @@ def _copy(colour_src, shape):
     return sdf.copy_name(sdf.CT_SHEET, colour_src + shape)
 
 
+# ---- marble sets for counters whose art / depth differ from vanilla's (user, 2026-12: Dirkie Black Counter) ----
+# Set A (the KBWRavenCreek copies 28-59) is drawn for vanilla's fixtures_counters_01 and uses that counter's own
+# depth cell. A counter from another pack can differ in two ways (_countertop_scan.py measures both):
+#   - its depth leads vanilla's by 1-2 steps (TikiTown tterika_01: 1-2, Dirkie / sofaking: 1): the counter then wins
+#     the depth test over our top, which is drawn after it with the SAME depth cell, and hides it;
+#   - its top is drawn 2-5 rows higher than vanilla's (Dirkie kitchen 48-111, sofaking): our top then sits
+#     below the counter's own top.
+# So three more sets, in their own tileset KBWRavenCreekTops (the 512-tile KBWRavenCreek is full; same pattern as
+# the elevator): index = set * 32 + colour * 8 + shape (the shapes of set A).
+#   B   art as set A, depth TOPS_DEPTH_BIAS steps nearer
+#   C3  art 3 rows higher, depth as B     (counter top 2-3 rows above vanilla's)
+#   C4  art 4 rows higher, depth as B     (counter top 4-5 rows above vanilla's)
+# Which counter uses which set: simonmd_countertop_variants.json {set: {sheet: [tile index]}}, written by
+# _countertop_scan.py --write (it scans every vanilla / Community / TikiTown counter tile) and baked into the Lua.
+TOPS_TILESET = "KBWRavenCreekTops"
+TOPS_PACK = "KBWRavenCreekTops"
+TOPS_TILEDEF_NAME = "kbwravencreektops"
+TOPS_TILEDEF_ID = 8172      # 8170 = store copies, 8173 = elevator; 8171 / 8172 unused by every builder and installed mod.info
+TOPS_SETS = [("B", 0), ("C3", -3), ("C4", -4)]          # (set, rows the art moves up)
+TOPS_DEPTH_BIAS = 2         # steps nearer than the counter shape's depth (FIG_DEPTH_BIAS is the same margin)
+# Custom-texture top (note 115, simonmd_custom_tops.py): one colour, 4 sets x 8 shapes APPENDED to the tops tileset
+# (marble sets above keep indexes 0-95): CUSTOM_FIRST + set * 8 + shape, set 0 = A (vanilla counters, no depth bias),
+# 1 = B, 2 = C3, 3 = C4 (as the marble sets). The placeholder of the buildable is the set-A tile (it needs a sprite of
+# its own: the Lua reads the colour from it).
+CUSTOM_FIRST = 96
+CUSTOM_SETS = [("A", 0, 0), ("B", 0, TOPS_DEPTH_BIAS), ("C3", -3, TOPS_DEPTH_BIAS), ("C4", -4, TOPS_DEPTH_BIAS)]
+VARIANTS_JSON = os.path.join(os.path.dirname(os.path.abspath(__file__)), "simonmd_countertop_variants.json")
+
+
+def tops_name(i):
+    return "%s_%d" % (TOPS_TILESET, i)
+
+
+def modinfo_lines():
+    return ["pack=%s" % TOPS_PACK, "tiledef=%s %d" % (TOPS_TILEDEF_NAME, TOPS_TILEDEF_ID)]
+
+
+def variants():
+    """{set: {sheet: [tile index]}} (empty sets if the scan has not been run)."""
+    if not os.path.isfile(VARIANTS_JSON):
+        return {s: {} for s, _dy in TOPS_SETS}
+    d = json.load(open(VARIANTS_JSON, encoding="utf-8"))
+    return {s: d.get(s, {}) for s, _dy in TOPS_SETS}
+
+
+def write_assets(media_dir, common_media_dir=None):
+    """texturepacks/KBWRavenCreekTops.pack + kbwravencreektops.tiles in media_dir, and (common_media_dir)
+    depthmaps/DEPTH_KBWRavenCreekTops.png. Returns the tile count."""
+    import struct
+    import numpy as np
+    from PIL import Image
+    import kbw_tilepatch as k
+    cache = os.path.join(os.path.dirname(os.path.abspath(__file__)), "_cache_simonmd")
+    srcs = [sdf._s(sdf.CT_SHEET, n) for n in range(56, 88)]
+    k._extract_from_pack(sdf.RC_PACK, srcs, cache)
+    dsheet = "fixtures_counters_01"
+    dimg = Image.open(os.path.join(sdf._VANILLA_DEPTHMAPS, "DEPTH_%s.png" % dsheet)).convert("RGBA")
+    dcols = dimg.size[0] // 128
+    tiles, cells = [], {}
+    for si, (_s, dy) in enumerate(TOPS_SETS):
+        for j in range(32):                                     # colour * 8 + shape, as set A
+            art = Image.open(os.path.join(cache, srcs[j] + ".png")).convert("RGBA")
+            px = art.load()
+            for y in range(sdf._CT_STRAY_ROWS):                 # set A's cleared stray pixel rows
+                for x in range(art.size[0]):
+                    px[x, y] = (0, 0, 0, 0)
+            a = np.array(art)
+            out = np.zeros_like(a)
+            if dy:
+                out[:dy] = a[-dy:]                              # dy < 0: up
+            else:
+                out = a
+            art = Image.fromarray(out, "RGBA")
+            ci = k._vanilla_depth_cell_index(dsheet, sdf.CT_SHAPE_COUNTER[j % 8])
+            cell = dimg.crop(((ci % dcols) * 128, (ci // dcols) * 256, (ci % dcols) * 128 + 128, (ci // dcols) * 256 + 256))
+            cell = sdf._floor_clamp(k._fill_depth_holes(cell, art))
+            d = np.array(cell).astype(int)
+            on = (np.array(art)[:, :, 3] > 0) & (d[:, :, 3] > 0)
+            for ch in range(3):
+                d[:, :, ch][on] = np.clip(d[:, :, ch][on] - TOPS_DEPTH_BIAS, 0, 255)
+            i = si * 32 + j
+            tiles.append((tops_name(i), art))
+            cells[i] = Image.fromarray(d.astype(np.uint8), "RGBA")
+    # custom-texture tops (note 115), APPENDED after the marble sets: index CUSTOM_FIRST + set * 8 + shape
+    import simonmd_custom_tops as cust
+    assert len(tiles) == CUSTOM_FIRST
+    for ti in range(len(cust.TEXTURES)):                      # note 119: 32 tiles per texture, appended in list order
+        assert len(tiles) == CUSTOM_FIRST + ti * 32
+        ctiles = cust.make_tiles(ti)
+        for si, (_s, dy, bias) in enumerate(CUSTOM_SETS):
+            for j in range(8):
+                a = np.array(ctiles[j])
+                out = np.zeros_like(a)
+                if dy:
+                    out[:dy] = a[-dy:]
+                else:
+                    out = a
+                art = Image.fromarray(out, "RGBA")
+                ci = k._vanilla_depth_cell_index(dsheet, sdf.CT_SHAPE_COUNTER[j])
+                cell = dimg.crop(((ci % dcols) * 128, (ci // dcols) * 256, (ci % dcols) * 128 + 128, (ci // dcols) * 256 + 256))
+                cell = sdf._floor_clamp(k._fill_depth_holes(cell, art))
+                d = np.array(cell).astype(int)
+                on = (np.array(art)[:, :, 3] > 0) & (d[:, :, 3] > 0)
+                for ch in range(3):
+                    d[:, :, ch][on] = np.clip(d[:, :, ch][on] - bias, 0, 255)
+                i = CUSTOM_FIRST + ti * 32 + si * 8 + j
+                tiles.append((tops_name(i), art))
+                cells[i] = Image.fromarray(d.astype(np.uint8), "RGBA")
+    assert len(tiles) <= 512, len(tiles)
+    n = k._write_pack(os.path.join(media_dir, "texturepacks", TOPS_PACK + ".pack"), TOPS_PACK + "0", tiles)
+    cols, rows = 8, (len(tiles) + 7) // 8
+    t = [TOPS_TILESET.encode(), (TOPS_TILESET + ".png").encode(), cols, rows, 1, cols * rows,
+         [[] for _ in range(cols * rows)]]
+    blob = b"tdef" + struct.pack("<ii", 1, 1) + k._ser_tileset(t)
+    k._parse(blob)
+    open(os.path.join(media_dir, TOPS_TILEDEF_NAME + ".tiles"), "wb").write(blob)
+    if common_media_dir:
+        depth = Image.new("RGBA", (cols * 128, rows * 256), (0, 0, 0, 0))
+        for i, cell in cells.items():
+            depth.paste(cell, ((i % cols) * 128, (i // cols) * 256))
+        os.makedirs(os.path.join(common_media_dir, "depthmaps"), exist_ok=True)
+        depth.save(os.path.join(common_media_dir, "depthmaps", "DEPTH_%s.png" % TOPS_TILESET))
+        tg = os.path.join(common_media_dir, "tileGeometry.txt")      # the depth loader needs one; never replace one
+        if not os.path.isfile(tg):
+            open(tg, "w", encoding="utf-8").write("tileGeometry\n{\n    VERSION = 2,\n}\n")
+    return n
+
+
 def build():
     out = []
-    for level, (slug, name, src) in enumerate(sdf.CT_COLOURS, 1):
-        faces = {f: {"layers": [{"rows": [[_copy(src, s)]]}]} for f, s in FACE_SHAPE.items()}
+    import simonmd_custom_tops as cust
+    colours = [(slug, name, (lambda s, src=src: _copy(src, s))) for slug, name, src in sdf.CT_COLOURS]
+    for ti, (slug, name, _f) in enumerate(cust.TEXTURES):                                          # notes 115, 119
+        if slug in cust.RETIRED:        # note 122: no buildable; the tile block (index 96 + 32 * ti) stays reserved, art as before
+            continue
+        colours.append((slug, name, lambda s, ti=ti: tops_name(CUSTOM_FIRST + ti * 32 + s)))
+    for level, (slug, name, sprite) in enumerate(colours, 1):
+        faces = {f: {"layers": [{"rows": [[sprite(s)]]}]} for f, s in FACE_SHAPE.items()}
         out.append({
             "id": PREFIX + slug, "allowSpriteReuse": True,
             "translationKey": "IGUI_WESimon_countertop_" + slug, "displayName": "%s Counter Top" % name,
             "category": "Containers", "subcategory": "Counter Tops", "material": "Stone", "materialTags": ["Stone"],
-            "iconSprite": _copy(src, FACE_SHAPE["W"]),
+            "iconSprite": sprite(FACE_SHAPE["W"]),
             "placement": {"kind": "object", "requiresFloor": True},
             "tags": ["simonmd", "ravencreek", "world-essentials", "counter-top"],
             "stages": [{"id": "built", "geometry": {"faces": faces}, "requirements": COST,
@@ -87,14 +221,33 @@ local G = %(G)s
 
 local PREFIX = "%(tileset)s_"
 local FIRST, LAST = %(first)d, %(last)d
+-- counters whose own art / depth differ from vanilla's get one of three other sets from our tileset
+-- %(vtileset)s (index = set * 32 + colour * 8 + shape; set 0 = B, 1 = C3, 2 = C4; see simonmd_countertops.py).
+-- VARIANTS[sheet][tile index] = set, from _countertop_scan.py. Counters not listed use the plain set.
+local VPREFIX = "%(vtileset)s_"
+-- custom-texture colours (note 115): CCOUNT colours in %(vtileset)s from index CFIRST, 32 tiles each (sets A, B, C3, C4)
+local CFIRST, CCOUNT = %(cfirst)d, %(ccount)d
+local VARIANTS = {
+%(variants)s}
 local SHAPES = {%(shapes)s}
 local FACE_FACING = { w = "E", n = "S", e = "W", s = "N" }
 
 -- copy index of one of our counter tops, else nil
 local function topIndex(name)
-    if type(name) ~= "string" or string.sub(name, 1, string.len(PREFIX)) ~= PREFIX then return nil end
-    local n = tonumber(string.sub(name, string.len(PREFIX) + 1))
-    if n and n >= FIRST and n <= LAST then return n end
+    if type(name) ~= "string" then return nil end
+    if string.sub(name, 1, string.len(PREFIX)) == PREFIX then
+        local n = tonumber(string.sub(name, string.len(PREFIX) + 1))
+        if n and n >= FIRST and n <= LAST then return n end
+    elseif string.sub(name, 1, string.len(VPREFIX)) == VPREFIX then
+        local m = tonumber(string.sub(name, string.len(VPREFIX) + 1))
+        if m and m >= 0 and m < CFIRST then return FIRST + (m - math.floor(m / 32) * 32) end
+        -- custom-texture colours (index CFIRST + colour * 32 + set * 8 + shape) count as colours after the marble ones
+        if m and m >= CFIRST and m < CFIRST + 32 * CCOUNT then
+            local r = m - CFIRST
+            local c = math.floor(r / 32)
+            return FIRST + 32 + c * 8 + (r - math.floor(r / 8) * 8)
+        end
+    end
     return nil
 end
 G.topIndex = topIndex
@@ -133,6 +286,17 @@ local function shapeFor(counter, face)
 end
 G.shapeFor = shapeFor
 
+-- marble set a counter needs (0 B, 1 C3, 2 C4), nil = the plain set
+local function variantSet(counter)
+    local sprite = counter:getSprite()
+    local name = sprite and sprite:getName() or nil
+    if type(name) ~= "string" then return nil end
+    local sheet, index = string.match(name, "^(.*)_(%%d+)$")
+    local list = sheet and VARIANTS[sheet] or nil
+    return list and list[tonumber(index)] or nil
+end
+G.variantSet = variantSet
+
 function G.OnIsValid(params)
     return findCounter(params and params.square) ~= nil
 end
@@ -145,7 +309,27 @@ function G.OnCreate(params)
     local counter = findCounter(square)
     -- no counter any more: keep the placeholder (better than losing the materials)
     if not n or not counter then return nil end
-    local name = PREFIX .. tostring(FIRST + math.floor((n - FIRST) / 8) * 8 + shapeFor(counter, params.facing))
+    local colour = math.floor((n - FIRST) / 8) * 8
+    local shape = shapeFor(counter, params.facing)
+    local set = variantSet(counter)
+    local name
+    if colour >= 32 then
+        -- custom-texture colour: set A (vanilla counters) is the plain one, B / C3 / C4 follow
+        local base = CFIRST + math.floor((colour - 32) / 8) * 32
+        name = VPREFIX .. tostring(base + shape)
+        if set then
+            local vname = VPREFIX .. tostring(base + (set + 1) * 8 + shape)
+            local vtop = getSprite(vname)
+            if vtop and vtop:getName() == vname then name = vname end
+        end
+    else
+        name = PREFIX .. tostring(FIRST + colour + shape)
+        if set then
+            local vname = VPREFIX .. tostring(set * 32 + colour + shape)
+            local vtop = getSprite(vname)
+            if vtop and vtop:getName() == vname then name = vname end
+        end
+    end
     local top = getSprite(name)
     if not top then return nil end
     -- our top goes first; any other attached sprite (vanilla stains etc.) stays above it
@@ -179,16 +363,67 @@ end
 
 
 def write_lua(dest_path):
+    import simonmd_custom_tops
     shapes = ", ".join('%s = { straight = %d, corner = %d }' % (f, v["straight"], v["corner"])
                        for f, v in sorted(sdf.CT_SHAPES.items()))
     first = sdf.CT_FIRST_COPY
     last = first + 8 * len(sdf.CT_COLOURS) - 1
     assert sdf.copy_name(sdf.CT_SHEET, sdf.CT_FIRST_SRC) == "%s_%d" % (sdf.COPY_TILESET, first)
-    lua = _LUA % {"G": LUA_GLOBAL, "tileset": sdf.COPY_TILESET, "first": first, "last": last, "shapes": " " + shapes + " "}
+    by_sheet = {}
+    for si, (sname, _dy) in enumerate(TOPS_SETS):
+        for sheet, idxs in variants()[sname].items():
+            for i in idxs:
+                by_sheet.setdefault(sheet, {})[i] = si
+    vlua = ""
+    for sh in sorted(by_sheet):
+        entries = ", ".join("[%d] = %d" % (i, by_sheet[sh][i]) for i in sorted(by_sheet[sh]))
+        vlua += '    ["' + sh + '"] = { ' + entries + ' },\n'
+    lua = _LUA % {"G": LUA_GLOBAL, "tileset": sdf.COPY_TILESET, "first": first, "last": last, "shapes": " " + shapes + " ",
+                  "vtileset": TOPS_TILESET, "variants": vlua, "cfirst": CUSTOM_FIRST, "ccount": len(simonmd_custom_tops.TEXTURES)}
     for bad in ("next(", "goto ", "//", "<<", ">>"):
         assert bad not in lua.replace("-- Kahlua-safe: no next, goto, integer division or bitwise operators.", ""), bad
     os.makedirs(os.path.dirname(dest_path), exist_ok=True)
     open(dest_path, "w", encoding="utf-8", newline="\n").write(lua)
+
+
+WE_EXPANSION = (r"C:\Program Files (x86)\Steam\steamapps\workshop\content\108600\3733324672\mods"
+                r"\World Essentials - Knox Buildworks Expansion")
+WORK_EXP = r"c:\Users\josep\Kiro\zomboid\WE_submods\work\World Essentials - Knox Buildworks Expansion (our files only)"
+# WE's own edit of the generated Lua (2026-11-24 update): RemoveTileObject(part) -> RemoveTileObject(part, false)
+WE_EDITS = [("square:RemoveTileObject(part)", "square:RemoveTileObject(part, false)")]
+
+
+def export_to_expansion(built_mod_root, log):
+    """Hand-off copy into the Expansion work copy: our Lua change on top of WE's own KBWRavenCreek_CounterTops.lua
+    (WE's file is copied in first; our generated file gets WE's edits re-applied and WE's CRLF line ends, so the diff
+    against WE's file is only our change), plus the three new files of the tops tileset. built_mod_root = the Raven
+    Creek build's mod folder (contains 42 and common)."""
+    import shutil
+    rel = os.path.join("42", "media", "lua", "shared", LUA_NAME)
+    we_file = os.path.join(WE_EXPANSION, rel)
+    dst = os.path.join(WORK_EXP, rel)
+    os.makedirs(os.path.dirname(dst), exist_ok=True)
+    if not os.path.isfile(dst):
+        shutil.copy2(we_file, dst)
+    ours = open(os.path.join(built_mod_root, rel), encoding="utf-8", newline="").read()
+    for old, new in WE_EDITS:
+        assert old in ours, old
+        ours = ours.replace(old, new)
+    ours = ours.replace("\r\n", "\n").replace("\n", "\r\n")
+    open(dst, "w", encoding="utf-8", newline="").write(ours)
+    import difflib
+    a = open(we_file, encoding="utf-8", newline="").read().splitlines()
+    b = ours.splitlines()
+    changed = sum(1 for ln in difflib.unified_diff(a, b, lineterm="", n=0) if ln[:1] in "+-" and ln[:3] not in ("+++", "---"))
+    files = [os.path.join("42", "media", TOPS_TILEDEF_NAME + ".tiles"),
+             os.path.join("42", "media", "texturepacks", TOPS_PACK + ".pack"),
+             os.path.join("common", "media", "depthmaps", "DEPTH_%s.png" % TOPS_TILESET)]
+    for f in files:
+        d = os.path.join(WORK_EXP, f)
+        os.makedirs(os.path.dirname(d), exist_ok=True)
+        shutil.copy2(os.path.join(built_mod_root, f), d)
+    log.append("  Expansion work copy: %s (%d changed lines vs WE's file) + %d tops-tileset files; mod.info lines for the dev: %s"
+               % (LUA_NAME, changed, len(files), "; ".join(modinfo_lines())))
 
 
 def main():

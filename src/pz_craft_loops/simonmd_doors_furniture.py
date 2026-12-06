@@ -625,7 +625,9 @@ COPIES.update({c: (NEON_SHEET, layers[0]) for c, layers in NEON_SIGN.items()})
 NEON_SIGN_GRID = {43: "0,0", 42: "0,1", 48: "0,0", 49: "1,0"}
 # (user, in game 2026-11-17: the strips still gave no light) the pack's 193 / 100 / 100 and 30 / 100 / 100 are
 # hue / saturation / brightness, not RGB: as RGB they were a dim teal and a dull red. Real bright cyan / pink now.
-NEON_CYAN, NEON_PINK, NEON_WHITE = ("20", "220", "255"), ("255", "60", "200"), ("255", "255", "255")
+# note 125: emitted light on the lantern rule (brightest channel 255, weak channels down; = store_data.LANTERN_LIGHT). Was cyan 20/220/255, pink 255/60/200.
+# pink follows the Pink Lantern's 2026-12-06 change (255/105/180 read too white): 255/40/140
+NEON_CYAN, NEON_PINK, NEON_WHITE = ("0", "220", "255"), ("255", "40", "140"), ("255", "255", "255")
 # ---- honeywood furniture with Simon's fill overlays (user 2026-11-17, page SimonMDsTiles112): our copies
 # 341-350 of honeywood_Simon_MD 62-71 (wardrobes 62-65, shop shelves 66-69, clothes racks 70 / 71) and
 # 351-370 of their overlays container_overlays 16-35 (all in Raven Creek's pack; Simon_MD_WorldFiller.lua
@@ -706,13 +708,13 @@ FLOWER_SHADOW_LUM = 60
 # Light colour = the vanilla bulb's (lightR kept non-zero). Copy indices: the free ones (the retired re-laid
 # book range 154-205, the removed reversed sloped shelves 409-422, and 478-511).
 NEON_COLORS = [  # (slug, name, art hue in degrees or None for white, light rgb, recipe bulb)
-    ("red", "Red", 0, ("255", "20", "20"), "Base.LightBulbRed"),
-    ("orange", "Orange", 30, ("255", "128", "20"), "Base.LightBulbOrange"),
-    ("yellow", "Yellow", 55, ("255", "255", "20"), "Base.LightBulbYellow"),
-    ("green", "Green", 120, ("20", "255", "20"), "Base.LightBulbGreen"),
-    ("blue", "Blue", 225, ("20", "20", "255"), "Base.LightBulbBlue"),
-    ("purple", "Purple", 270, ("128", "20", "255"), "Base.LightBulbPurple"),
-    ("magenta", "Magenta", 300, ("255", "20", "255"), "Base.LightBulbMagenta"),
+    ("red", "Red", 0, ("255", "0", "0"), "Base.LightBulbRed"),
+    ("orange", "Orange", 30, ("255", "90", "0"), "Base.LightBulbOrange"),
+    ("yellow", "Yellow", 55, ("255", "230", "0"), "Base.LightBulbYellow"),
+    ("green", "Green", 120, ("0", "255", "0"), "Base.LightBulbGreen"),
+    ("blue", "Blue", 225, ("0", "0", "255"), "Base.LightBulbBlue"),
+    ("purple", "Purple", 270, ("110", "0", "255"), "Base.LightBulbPurple"),
+    ("magenta", "Magenta", 300, ("255", "0", "255"), "Base.LightBulbMagenta"),
     ("white", "White", None, ("255", "255", "255"), "Base.LightBulb"),
 ]
 NEON_CYAN_PIECES = (0, 1, 2, 3, 8, 10)     # offsets in a height block of 12 (see NEON_STRIPS)

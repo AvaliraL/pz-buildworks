@@ -41,6 +41,13 @@ _PATCH_GROUPS = [
     # the tile's Facing. Vanilla TV tiles all carry Facing; the pack's TVs had none. Matched by art
     # (pixel-measured): 36/38 have the screen on the left face sloping down-right, like vanilla
     # appliances_television_01_1 (Facing=S); 37/39 screen on the right face like _0 (Facing=E).
+    # Dirkies nightstands (note 111): the empty add-group only makes the sheet emitted into the patch; the Surface 22 value itself is
+    # an override (_PATCH_OVERRIDES, "ADD only inserts a key if absent", Surface exists)
+    ("d_furniture_bedroom_01", {36, 37, 38, 39}, [], set()),
+    ("d_furniture_bedroom_02", {36, 37, 38, 39}, [], set()),
+    ("d_furniture_bedroom_03", {36, 37, 38, 39}, [], set()),
+    ("d_furniture_bedroom_04", {36, 37, 38, 39}, [], set()),
+    ("d_furniture_bedroom_05", {36, 37, 38, 39}, [], set()),
     ("DylansRandomFurniture02", {36, 38}, [(b"Facing", b"S")], set()),
     ("DylansRandomFurniture02", {37, 39}, [(b"Facing", b"E")], set()),
 
@@ -208,6 +215,72 @@ _TT_PATCH_GROUPS = [
     # and door-trim overrides changed map-placed soundproofing too; they now live on our own copies
     # (tikitown_soundproof.copy_props, KBWTikiTownWallOverlays_1200..1206).
 ]
+
+
+# ---- TikiTown glass-wall windows: see-through fade in every state (note 120, 2026-12) -----------
+# SEPARATE TikiTown section (not Dylan). Engine (IsoWorld.LoadTileDefinitions, javap): the key
+# `cutW` / `cutN` (or WindowW / WindowN / WallW / WallN ... ) sets IsoSprite.cutW / cutN; the lower-case
+# `windowW` / `windowN` do NOT. FBORenderCell.calculateObjectTargetAlpha only fades a wall-type
+# sprite (cutW xor cutN) through the _DoorOrWall branch (0.4 near the player), and the cutaway
+# wall list is built from the squares' cutW / cutN flags (RecalcProperties, from the CURRENT sprites).
+# In Drazion's glass-wall sheets (tikitown_walls_commercial_*, walls_commercial_tterika_*) the pane
+# itself is the wall, but only the INTACT tiles carry the cut flag (and in tterika only 3 of 10 N
+# panes do); every SMASHED and GLASS-REMOVED tile has none, so a broken or restored window drops out
+# of the cutaway as soon as its sprite changes. Fix = add the flag the pane has to those tiles.
+_TT_CUT_W = {b"WindowW", b"cutW", b"WallW", b"WallWTrans", b"DoorWallW", b"DoorWallWTrans", b"WallNW",
+             b"WallNWTrans", b"WallSE", b"UnbreakableWindowW", b"UnbreakableWindowNW"}
+_TT_CUT_N = {b"WindowN", b"cutN", b"WallN", b"WallNTrans", b"DoorWallN", b"DoorWallNTrans", b"WallNW",
+             b"WallNWTrans", b"UnbreakableWindowN", b"UnbreakableWindowNW"}
+
+
+def tt_window_cut_plan():
+    """{sheet: {tile index: b"cutW" | b"cutN"}} for the glass-wall sheets (see above). Only sheets whose
+    panes already carry the cut flag are touched (tikitown_windows_*, newburbs windows and the other
+    true windows sit inside a separate wall that carries it). A tile that already has any cut flag
+    is left alone. Also returns the skipped conflicts for the report."""
+    _v, tts, _o = _parse(open(_TIKITOWN_TILES, "rb").read())
+    plan, skipped = {}, []
+    for name, t in tts.items():
+        tiles = t[6]
+        panes = []
+        for i, props in enumerate(tiles):
+            ks = {a for a, _b in props}
+            side = b"W" if b"windowW" in ks else (b"N" if b"windowN" in ks else None)
+            if side:
+                panes.append((i, side, dict(props)))
+        if not any(({a for a, _b in tiles[i]} & (_TT_CUT_W if s == b"W" else _TT_CUT_N)) for i, s, _p in panes):
+            continue
+        want = {}
+        for i, side, p in panes:
+            targets = [i]
+            for key in (b"SmashedTileOffset", b"GlassRemovedOffset"):
+                off = int(p.get(key, b"0") or 0)
+                if off and 0 <= i + off < len(tiles):
+                    targets.append(i + off)
+            for j in targets:
+                if {a for a, _b in tiles[j]} & (_TT_CUT_W | _TT_CUT_N):
+                    continue
+                flag = b"cutW" if side == b"W" else b"cutN"
+                if want.get(j, flag) != flag:
+                    skipped.append((name.decode(), j))
+                    continue
+                want[j] = flag
+        for j in [j for _n, j in skipped if _n == name.decode()]:
+            want.pop(j, None)
+        if want:
+            plan[name.decode()] = want
+    return plan, skipped
+
+
+def _tt_window_cut_groups():
+    plan, _sk = tt_window_cut_plan()
+    groups = []
+    for sheet, want in sorted(plan.items()):
+        for flag in (b"cutW", b"cutN"):
+            idxs = {j for j, f in want.items() if f == flag}
+            if idxs:
+                groups.append((sheet, idxs, [(flag, b"")], set()))
+    return groups
 # tterika_02 freestanding lockers: idx 12-15, 20-47 are MoveType=WallObject in the pack and 24-47
 # carry Facing E,S,W,N against the S,E,N,W art. {sprite: {key: value}} (also used by rotation_fix).
 TT_LOCKER_OVERRIDES = {
@@ -248,6 +321,13 @@ _PATCH_OVERRIDES = [
     # (attachedW -> E, attachedN -> S, attachedE -> W, attachedS -> N).
     ("kitchen_misc_tk_01", {4: [(b"Facing", b"E")], 5: [(b"Facing", b"S")],
                             6: [(b"Facing", b"W")], 7: [(b"Facing", b"N")]}),
+] + [
+    # Dirkies nightstands (d_furniture_bedroom_01-05, 36-39, "Swikea Table"; note 111, user: the Alarm Clock Radios did not sit centred on
+    # the top of d_furniture_bedroom_02_37). The pack says Surface 15 but the art's top face is the Surface-22 plane (measured: the top
+    # diamond's left / right vertices sit at rows 179.5-181.5, plane centre row = 224 - 2 * Surface -> 21.3-22.3), so every table-top piece
+    # (render offset = table Surface - own Surface) sat 7 units = 14 px at 2x too low, sunk into the top. Same Surface as the 58 / 59 tables.
+    (_s, {i: [(b"Surface", b"22")] for i in (36, 37, 38, 39)})
+    for _s in ("d_furniture_bedroom_0%d" % _n for _n in range(1, 6))
 ]
 
 # Functional properties copied from a vanilla tile onto pack tiles, so the object behaves exactly
@@ -324,7 +404,7 @@ def write_community_tilepatch(dest_path, tikitown=False, tikitown_only=False):
         ver = 1
         _v, tilesets, _o = _parse(open(_TIKITOWN_TILES, "rb").read())
         overrides = _tt_override_list()
-        groups_in = list(_TT_PATCH_GROUPS)
+        groups_in = list(_TT_PATCH_GROUPS) + _tt_window_cut_groups()
         tikitown = True
     else:
         ver, tilesets = _load_community_tilesets()
@@ -334,7 +414,7 @@ def write_community_tilepatch(dest_path, tikitown=False, tikitown_only=False):
             _v, tts, _o = _parse(open(_TIKITOWN_TILES, "rb").read())
             for n, t in tts.items():
                 tilesets.setdefault(n, t)
-            groups_in = groups_in + _TT_PATCH_GROUPS
+            groups_in = groups_in + _TT_PATCH_GROUPS + _tt_window_cut_groups()
             overrides += _tt_override_list()
 
     # group patches by tileset so each patched sheet is emitted once
@@ -619,6 +699,7 @@ def write_tv_screen_assets(media_dir, preview_path=None):
     """Generate the wall-TV screen tiles: texture pack + tiledef in <media_dir>.
     Returns (pack basename, tiledef name, tiledef id) for mod.info."""
     from PIL import Image
+    import numpy as np
     _extract_vanilla_screens()
     tiles = []
     for t, (tv, facing, dst) in enumerate(_PACK_TVS):
@@ -628,14 +709,58 @@ def write_tv_screen_assets(media_dir, preview_path=None):
             srcim = Image.open(os.path.join(_SCREEN_CACHE, "appliances_television_01_%d.png" % vi)).convert("RGBA")
             out = srcim.transform((128, 256), Image.AFFINE, coeffs, resample=Image.BILINEAR)
             tiles.append(("%s_%d" % (SCREEN_TILESET, t * 3 + k), out))
+    # Dylan Electronics TVs at fixed indices DYLAN_TV_BASE.. (art + screens at +16 / +32 / +48), see DYLAN_TVS
+    if len(tiles) > DYLAN_TV_BASE:
+        raise RuntimeError("TV screen tiles reach %d; the Dylan TVs start at %d" % (len(tiles), DYLAN_TV_BASE))
+    dcache = os.path.join(os.path.dirname(os.path.abspath(__file__)), "_cache_dylan")
+    _extract_from_pack(_GUN_PACK, {"%s_%d" % (DYLAN_TV_SHEET, s) for s, _f, _q in DYLAN_TVS}, dcache)
+    tile_props = {}
+    _tv_art = {}
+    for j, (src, facing, dst) in enumerate(DYLAN_TVS):
+        art = Image.open(os.path.join(dcache, "%s_%d.png" % (DYLAN_TV_SHEET, src))).convert("RGBA")
+        # note 101 (user: "a border of invisible pixels" on every Appliances piece): clear the faint halo of the pack art (alpha < 64)
+        # and clip the three screen frames to the cleaned art, so nothing of a frame lies outside the TV
+        _a = np.array(art)
+        _a[(_a[:, :, 3] > 0) & (_a[:, :, 3] < HALO_ALPHA_TT)] = 0
+        art = Image.fromarray(_a, "RGBA")
+        art, _nc, _ns = _depth_rim_snap(art)         # note 104: hard edge, nothing semi-transparent writes depth
+        DYLAN_RIM_SNAP[dylan_tv_name(j)] = (_nc, _ns)
+        _tv_on = np.array(art)[:, :, 3] > 0
+        tiles.append((dylan_tv_name(j), art))
+        _tv_art[DYLAN_TV_BASE + j] = (art, src)
+        tile_props[DYLAN_TV_BASE + j] = dylan_tv_props(j)
+        idxs, srcq = _VANILLA_SCREENS[facing]
+        coeffs = _affine_inverse(srcq, dst)
+        for kk, vi in enumerate(idxs):
+            srcim = Image.open(os.path.join(_SCREEN_CACHE, "appliances_television_01_%d.png" % vi)).convert("RGBA")
+            _scr = np.array(srcim.transform((128, 256), Image.AFFINE, coeffs, resample=Image.BILINEAR))
+            _scr[~_tv_on] = 0
+            tiles.append((dylan_tv_screen_names(j)[kk], Image.fromarray(_scr, "RGBA")))
     n = _write_pack(os.path.join(media_dir, "texturepacks", SCREEN_TILESET + ".pack"), SCREEN_TILESET + "0", tiles)
 
-    cols, rows = 8, (len(tiles) + 7) // 8
-    ts = [SCREEN_TILESET.encode(), (SCREEN_TILESET + ".png").encode(), cols, rows, 1, cols * rows,
-          [[] for _ in range(cols * rows)]]
+    last = max(int(nm.rsplit("_", 1)[1]) for nm, _im in tiles)
+    cols, rows = 8, (last + 8) // 8
+    tprops = [tile_props.get(i, []) for i in range(cols * rows)]
+    ts = [SCREEN_TILESET.encode(), (SCREEN_TILESET + ".png").encode(), cols, rows, 1, cols * rows, tprops]
     blob = b"tdef" + struct.pack("<ii", 1, 1) + _ser_tileset(ts)
     _parse(blob)
     open(os.path.join(media_dir, SCREEN_TILEDEF_NAME + ".tiles"), "wb").write(blob)
+    # note 104: the four Dylan TVs had no depth cell (the engine drew them with the whole-tile slab). The pack's cell for each, masked
+    # to the (hard-edged) art. Written to <mod>/common/media/depthmaps, found from media_dir = <mod>/42/media. The screen frames
+    # (+16 / +32 / +48) have none: attached to the TV, they are drawn with its cell.
+    common = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(media_dir))), "common", "media")
+    dpng = _decor_depth_png(DYLAN_TV_SHEET)
+    if _tv_art and os.path.isfile(dpng):
+        dsrc = Image.open(dpng).convert("RGBA")
+        dcols = dsrc.size[0] // 128
+        depth = Image.new("RGBA", (cols * 128, rows * 256), (0, 0, 0, 0))
+        for idx, (art, src) in _tv_art.items():
+            cell = dsrc.crop(((src % dcols) * 128, (src // dcols) * 256, (src % dcols) * 128 + 128, (src // dcols) * 256 + 256))
+            cell = _mask_depth(cell, art) if cell.getbbox() else _default_depth_cell(art)
+            cell = _dylan_table_cap(_fill_depth_holes(cell, art), 15)    # Surface 15: table cap (note 105) + floor cap (note 101, lowered 30 px)
+            depth.paste(cell, ((idx % cols) * 128, (idx // cols) * 256))
+        os.makedirs(os.path.join(common, "depthmaps"), exist_ok=True)
+        depth.save(os.path.join(common, "depthmaps", "DEPTH_%s.png" % SCREEN_TILESET))
 
     if preview_path:
         # TV art with its generated screens composited on top, for eyeballing the fit
@@ -1288,8 +1413,9 @@ def _pump_sink_props(src_props):
     # anything else is TaintedWater. Vanilla placeMoveableInternal (KBW's prop path) sets it true,
     # so waterPiped alone is not enough: write_pump_sink_water_lua clears that marker (2026-11-14).
     out += [(b"waterAmount", b"999999"), (b"waterMaxAmount", b"999999"), (b"waterPiped", b"")]
-    # moveable name = GroupName + CustomName ("White" + "Hand Pump Sink"): picked up it stays clear
-    return [(k, b"Hand Pump Sink" if k == b"CustomName" else v) for k, v in out]
+    # moveable name = GroupName + CustomName ("White" + "Well Water Sink"): picked up it stays clear
+    # (was "Hand Pump Sink"; renamed by the user 2026-11-30. Display text only: sprites and ids unchanged)
+    return [(k, b"Well Water Sink" if k == b"CustomName" else v) for k, v in out]
 
 
 # Dirkies decor-house copies (user, 2026-08-28) at FIXED indices 72..83 of the ice-shell tileset
@@ -1622,6 +1748,55 @@ def _add_future_room_tvs():
     TV_SCREEN_MAP.update({walltv_name(n): walltv_screen_names(n) for n in range(len(WALLTV))})
     # Monitoring Station / Bank TVs: their own screen frames (monitoring_tvs.py)
     TV_SCREEN_MAP.update({mon_tv_name(s): mon_tv_screen_names(s) for s in MON_TV_SRC})
+    # Dylan Electronics TVs (note 91): art + screens in KBWCommunityTVScreens at DYLAN_TV_BASE
+    if len(_PACK_TVS) * 3 > DYLAN_TV_BASE:
+        raise RuntimeError("KBWCommunityTVScreens screens reach %d; the Dylan TVs start at %d"
+                           % (len(_PACK_TVS) * 3, DYLAN_TV_BASE))
+    TV_SCREEN_MAP.update({dylan_tv_name(j): dylan_tv_screen_names(j) for j in range(len(DYLAN_TVS))})
+
+
+# Dylan Electronics TVs (user, 2026-12, note 91): DylansElectronics01 12 / 13 (Grey CRT Television) and 18 / 19
+# (Retro Portable TV) as working TVs. They CANNOT sit in the ice-shell tileset (its 580..583 are the last free
+# slots and a TV's own index +16 / +32 / +48 must hold its screens: IsoTelevision.setupDefaultScreens adds those
+# sprites before WE's TVScreens Lua replaces them, so on a normal copy it would draw some other piece's tile).
+# So the art goes into the generated-screens tileset KBWCommunityTVScreens (tiledef 8186, already in WE's mod.info)
+# at fixed indices DYLAN_TV_BASE.. with the screens at +16 / +32 / +48 (the Wall Screen TV / Monitoring TV layout).
+# The existing screens use indices 0..len(_PACK_TVS)*3-1 (30 today), unchanged.
+# Orientation read from the art against vanilla (appliances_television_01_0 = Facing E has its screen on the
+# lower-right face rising to the right, _1 = Facing S on the lower-left face falling to the right): tile 12 / 18 are
+# Facing E (KBW face W), 13 / 19 Facing S (face N): the opposite of the "first tile = S" pair rule of the sheet.
+# Screen quads (top-left, top-right, bottom-left) measured from the art (tile pixels, 128 x 256).
+DYLAN_TV_BASE = 32
+DYLAN_TV_SHEET = "DylansElectronics01"
+DYLAN_TVS = [    # (source tile, Facing, screen quad)
+    (12, "E", ((58, 164), (87, 149.5), (58, 195))),
+    (13, "S", ((36, 151), (66, 166), (36, 181))),
+    (18, "E", ((55, 177), (78, 165.5), (55, 199.5))),
+    (19, "S", ((28, 163), (52, 176), (28, 186))),
+]
+DYLAN_TV_PIECES = {"grey_crt_tv": {"W": 0, "N": 1}, "retro_tv": {"W": 2, "N": 3}}   # slug -> KBW face -> DYLAN_TVS index
+
+
+def dylan_tv_name(j):
+    return "%s_%d" % (SCREEN_TILESET, DYLAN_TV_BASE + j)
+
+
+def dylan_tv_screen_names(j):
+    return ["%s_%d" % (SCREEN_TILESET, DYLAN_TV_BASE + j + 16 * (k + 1)) for k in range(3)]
+
+
+def dylan_tv_face_sprites(slug):
+    """KBW face -> our TV sprite for a Dylan Electronics TV piece."""
+    return {face: dylan_tv_name(j) for face, j in DYLAN_TV_PIECES[slug].items()}
+
+
+def dylan_tv_props(j):
+    """Vanilla television props of the same facing (note 98: ALL of them: IsTableTop + IsSurfaceOffset + Surface 15 so the
+    TV sits on a table / counter or, lowered, on the floor; solidtrans so it blocks movement like vanilla's; both art
+    sets are table-height art, bottoms at rows 208-214 like vanilla's tv_01 0-5). Only CanScrap is dropped (free scrap)."""
+    _src, facing, _q = DYLAN_TVS[j]
+    return _replace(_vanilla_props("appliances_television_01", 0 if facing == "E" else 1),
+                    GroupName=b"Dylan", CanScrap=None)
 
 
 # Future Wall Screen TV, 2nd copies (user, 2026-11-13). The first copies (IceShell 176 / 177) came
@@ -1686,6 +1861,335 @@ def mon_tv_props(src):
     which keeps our sprite, like the Wall Screen TV)."""
     return _replace(_vanilla_props(MON_TV_SHEET, src), signal=b"tv", IsoType=b"IsoTelevision", TV=b"",
                     CustomItem=b"Base.TvWideScreen", CanScrap=None)
+
+
+# More Dylan sheets (user, 2026-12; dylan_more_data.py, files 77-80): Diorama, Electronics, FutureRoom 4-11 and
+# RandomFurniture 01-04 copies at FIXED indices DYLAN_MORE_BASE.. (after the monitoring TV screens, last 317).
+# Own copies because Fort Waterfront's different `dylanstiles` clobbers raw Dylan names and WE's private
+# WECommunity_* set covers only 139 sprites. Art = the pack tile (DTilesPack), mirrored where the data says
+# (index + 1000); depth = the pack's own cell for the source tile (flipped with the art), where the pack has one.
+import dylan_more_data as _dmd
+DYLAN_MORE_BASE = _dmd.BASE
+assert DYLAN_MORE_BASE > MON_TV_BASE + max(MON_TV_SRC) + 48
+
+
+def _dylan_more_props(e):
+    """Tile properties of one of our Dylan copies (the Diorama / Electronics / FutureRoom tiles have none, and
+    the RandomFurniture ones are rebuilt too so that Facing / edge follow the face the copy serves)."""
+    face, kind = e["face"], e["kind"]
+    if kind == "fridge":                  # vanilla 1-tile fridge: fridge + freezer containers (no TV flags)
+        return _replace(_vanilla_props("appliances_refrigeration_01", 0 if face == "N" else 1),
+                        GroupName=b"Retro", IsMoveAble=None, PickUpLevel=None, PickUpWeight=None)
+    surf = str(e["surface"] or 34).encode()
+    p = {b"CustomName": e["name"].encode(), b"Facing": _dmd.OPP[face].encode()}
+    if kind == "overlay":                 # note 101: fill overlay of a container (registered by write_overlay_lua), no properties
+        return []
+    if kind == "tt":                      # drawn raised: dropped to the floor / seated on a counter by the table-top Lua
+        # note 101: IsMoveAble. Knox's solid-on-solid check sends an IsTableTop piece to vanilla ISMoveableSpriteProps:canPlaceMoveable
+        # when the square already has a table, and canPlaceMoveableInternal only accepts a table-top piece whose tile is
+        # IsMoveAble (s.isMoveable = props:has("IsMoveAble"); otherwise canPlace stays false). The Dylan table-top tiles had none,
+        # so nothing could be put on a table / counter / diorama block; vanilla's table-top tiles (radios, TVs, lamps) all have it.
+        p.update({b"BlocksPlacement": b"", b"IsTableTop": b"", b"IsSurfaceOffset": b"", b"Surface": surf, b"IsMoveAble": b""})
+    elif kind == "ttcont":                # table-top container (Black Desk Shelf Rack): the same, plus the container
+        ctype, cap = e["cont"]
+        p.update({b"BlocksPlacement": b"", b"IsTableTop": b"", b"IsSurfaceOffset": b"", b"Surface": surf, b"IsMoveAble": b"",
+                  b"container": ctype.encode(), b"ContainerCapacity": str(cap).encode()})
+    elif kind == "floor":                 # walk-through floor decoration
+        p.update({b"BlocksPlacement": b"", b"IsLow": b""})
+    elif kind == "solid":
+        p.update({b"BlocksPlacement": b"", b"solidtrans": b""})
+    elif kind == "slab":                  # diorama block: a table the models stand on
+        # note 99 (user): no collision, but still a table surface (IsTable + Surface) the models raise to. BlocksPlacement stays
+        # (a base can't be built on a base, and table-top pieces use the square's table check, not solidtrans)
+        del p[b"Facing"]
+        p.update({b"BlocksPlacement": b"", b"IsTable": b"", b"Surface": surf})
+    elif kind == "cont":
+        ctype, cap = e["cont"]
+        if e["surface"]:                  # note 107: stackable container (Cream Equipment Cabinet), the Dirkies military case rule
+            # note 111: + IsMoveAble. Knox sends an IsStackable piece on an occupied square to vanilla canPlaceMoveable ("stack blocked"), and
+            # canPlaceMoveableInternal only does anything for a tile with IsMoveAble (s.isMoveable; the stack branch is inside it). The Dirkies
+            # military cases (furniture_storage_ddd_01_4 / _9), which stack in game, have it; the cabinet had not, so a 2nd one was always refused.
+            p.update({b"IsStackable": b"", b"IsTable": b"", b"Surface": surf, b"IsMoveAble": b""})
+        p.update({b"BlocksPlacement": b"", b"solidtrans": b"", b"container": ctype.encode(),
+                  b"ContainerCapacity": str(cap).encode()})
+    elif kind == "wall":                  # hung on the wall edge the face names, walk-through
+        p.update({b"MoveType": b"WallObject", ("attached" + face).encode(): b"", b"IsMoveAble": b""})
+        if e["high"]:
+            p[b"IsHigh"] = b""
+    else:
+        raise RuntimeError("unknown Dylan copy kind %r" % kind)
+    func = e.get("func")
+    if func == "radio":                   # vanilla radio tile flags (appliances_radio_01_0): IsoRadio, signal=radio
+        p.update({b"IsoType": b"IsoRadio", b"signal": b"radio", b"CustomItem": b"Base.RadioBlack",
+                  b"IsMoveAble": b"", b"Material": b"Electric", b"PickUpWeight": b"50"})
+    elif func == "ham":                   # note 117: vanilla Premium Technologies Ham (appliances_com_01_0). IsoWaveSignal builds the device
+        # data from the item named by CustomItem (Base.HamRadio1: TwoWay, TransmitRange 7500, MicRange 5, battery or mains power)
+        p.update({b"IsoType": b"IsoRadio", b"signal": b"radio", b"CustomItem": b"Base.HamRadio1", b"CustomName": b"Radio",
+                  b"IsMoveAble": b"", b"Material": b"Electric", b"PickUpWeight": b"150"})
+    elif func in DYLAN_LIGHTS:            # vanilla lamp tile flags (lighting_indoor_01 lamp / floor lamp), no lit art
+        r, g, b_, rad = DYLAN_LIGHTS[func]
+        p.update({b"lightswitch": b"", b"lightR": str(r).encode(), b"lightG": str(g).encode(),
+                  b"lightB": str(b_).encode(), b"LightRadius": str(rad).encode(), b"IsMoveAble": b""})
+    if e["grid"]:
+        p[b"SpriteGridPos"] = ("%d,%d" % e["grid"]).encode()
+        p.setdefault(b"GroupName", e["name"].encode())      # note 99: multi-tile pieces carry the group the engine's grid needs
+    return sorted(p.items())
+
+
+# Light flags of the working Dylan lamps (r, g, b, radius): the table lamp copies vanilla's Lamp (lighting_indoor_01_8:
+# 240 / 240 / 200, radius 6); the studio spotlight is a white floor light at vanilla's Floor Lamp radius (_56: radius 8)
+DYLAN_LIGHTS = {"lamp": (240, 240, 200, 6), "spot": (255, 250, 240, 8)}
+
+DYLAN_MORE_NODEPTH = []   # our Dylan copies that got no depth cell (filled by write_iceshell_assets; for the report)
+DYLAN_SEAM_FIXES = {}     # copy name -> pixels made opaque by _dylan_close_seams (for the report / tests)
+
+
+def _dylan_close_seams(tiles, copies):
+    """Close the see-through line where the tiles of a multi-tile Dylan piece meet (user, in game 2026-12: a faint
+    line across the Black Low Table (2 Wide)). Each tile's art is anti-aliased along the shared edge (alpha ~200 on
+    both sides), so together they never reach full alpha and the floor shows through. Per piece and face, the tiles
+    are composited on the iso grid (dx, dy -> screen (dx - dy) * 64, (dx + dy) * 32); a partly transparent pixel of a
+    tile is made fully opaque when the composite is opaque left and right of it within 3 px and above or below it, i.e.
+    it lies inside the piece's silhouette. Outer edges keep their anti-aliasing. tiles: [(name, RGBA image)] in the
+    same order as copies (mutated in place)."""
+    from PIL import Image
+    groups = {}
+    for (name, im), e in zip(tiles, copies):
+        if e.get("grid"):
+            groups.setdefault((e["sheet"], e["name"], e["face"]), []).append((name, im, e["grid"]))
+    for parts in groups.values():
+        if len(parts) < 2:
+            continue
+        pos = [((gx - gy) * 64, (gx + gy) * 32) for _n, _i, (gx, gy) in parts]
+        ox, oy = -min(p[0] for p in pos), -min(p[1] for p in pos)
+        w = max(p[0] for p in pos) + ox + 128
+        h = max(p[1] for p in pos) + oy + 256
+        comp = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+        for (_n, im, _g), (sx, sy) in zip(parts, pos):
+            comp.alpha_composite(im, (sx + ox, sy + oy))
+        ca = comp.split()[3].load()
+
+        def opaque(x, y):
+            return 0 <= x < w and 0 <= y < h and ca[x, y] > 250
+
+        for (name, im, _g), (sx, sy) in zip(parts, pos):
+            px = im.load()
+            fixed = 0
+            for y in range(im.height):
+                for x in range(im.width):
+                    r, g, b, a = px[x, y]
+                    if a == 0 or a == 255:
+                        continue
+                    X, Y = x + sx + ox, y + sy + oy
+                    if ca[X, Y] > 250:
+                        continue
+                    if (any(opaque(X - d, Y) for d in (1, 2, 3)) and any(opaque(X + d, Y) for d in (1, 2, 3))
+                            and (opaque(X, Y - 1) or opaque(X, Y + 1))):
+                        px[x, y] = (r, g, b, 255)
+                        fixed += 1
+            if fixed:
+                DYLAN_SEAM_FIXES[name] = fixed
+
+
+DYLAN_OVERLAP_FIXES = {}   # copy name -> pixels de-duplicated by _dylan_dedupe_overlap (for the report / tests)
+DYLAN_HALO_CLEARED = {}    # copy name -> faint halo pixels cleared by _dylan_polish
+DYLAN_RIM_SNAP = {}        # copy name -> (rim pixels cleared, rim pixels made opaque) by _depth_rim_snap (note 104)
+DYLAN_DERIVED_DEPTH = {}   # copy name -> how its depth cell was derived (no pack cell): "default slab masked" / "wall plane" (note 104)
+DYLAN_SHIFT = {}           # copy name -> (dx, dy) the art was moved by _dylan_recentre (its depth cell moves with it)
+DYLAN_FINAL = {}           # copy name -> final art (after polish), for the depth cells
+HALO_ALPHA_TT = 64         # note 101: pixels fainter than this are cleared on single-tile table-top copies (Simon MD's FIG_ALPHA_MIN)
+HALO_ALPHA = 41            # ... and fainter than this (<= 40) on every other Dylan copy
+
+
+def _dylan_recentre(im):
+    """Move a small table-top item to the centre of its tile (note 101, user: the Alarm Clock Radios sat below the table top and hung
+    off its edge). The pack art sits well off the tile centre (cx 64 +24 / -20 for the radios) and ~6 px low. Vanilla's Surface-34
+    radios are seated so that the footprint centre lies on the Surface-34 plane (y 224 - 68 = 156): their art bottom is the front
+    corner of the footprint, ~w / 4 below that (appliances_radio_01_0: w 34, bottom 162). So: bbox centre x -> 64, bottom ->
+    156 + w / 4 - 2. Returns (new image, (dx, dy))."""
+    import numpy as np
+    a = np.array(im.convert("RGBA"))[:, :, 3] > 40
+    ys, xs = np.nonzero(a)
+    x0, x1, y1 = int(xs.min()), int(xs.max()) + 1, int(ys.max()) + 1
+    w = x1 - x0
+    dx = int(round(64 - (x0 + x1) / 2.0))
+    dy = int(round(156 + w / 4.0 - 2 - y1))
+    return _shift(im, dx, dy), (dx, dy)
+
+
+def _dylan_dedupe_overlap(tiles, copies):
+    """Draw every pixel of a multi-tile Dylan piece once (note 101, user: a line down the middle of the Whiteboard on Stand). The
+    two halves are 128 px wide tiles that overlap by half a tile on screen, and each half carries the anti-aliased rim of ITS cut
+    edge inside the other half's art: of 882 overlapping pixels of the whiteboard, 838 are one half opaque and the other half partly
+    transparent, so the rim of one half is drawn OVER the opaque picture of the other and shows as a line. Where one tile is opaque
+    the other's partial pixel is cleared; where both are partial they are merged into the stronger tile (alpha-over). tiles:
+    [(name, RGBA image)] in the order of copies (mutated in place)."""
+    import numpy as np
+    from PIL import Image
+    groups = {}
+    for idx, e in enumerate(copies):
+        if e.get("grid"):
+            groups.setdefault((e["sheet"], e["name"], e["face"]), []).append(idx)
+    for idxs in groups.values():
+        if len(idxs) < 2:
+            continue
+        pos = {i: ((copies[i]["grid"][0] - copies[i]["grid"][1]) * 64, (copies[i]["grid"][0] + copies[i]["grid"][1]) * 32)
+               for i in idxs}
+        ox, oy = -min(p[0] for p in pos.values()), -min(p[1] for p in pos.values())
+        w = max(p[0] for p in pos.values()) + ox + 128
+        h = max(p[1] for p in pos.values()) + oy + 256
+        arr = {}
+        for i in idxs:
+            L = np.zeros((h, w, 4), np.int32)
+            sx, sy = pos[i]
+            L[sy + oy:sy + oy + 256, sx + ox:sx + ox + 128] = np.array(tiles[i][1].convert("RGBA"))
+            arr[i] = L
+        changed = {i: 0 for i in idxs}
+        for n, i in enumerate(idxs):
+            for j in idxs[n + 1:]:
+                A, B = arr[i], arr[j]
+                aa, ab = A[:, :, 3], B[:, :, 3]
+                both = (aa > 0) & (ab > 0)
+                clr_b = both & (aa == 255) & (ab < 255)
+                clr_a = both & (ab == 255) & (aa < 255)
+                part = both & (aa < 255) & (ab < 255)
+                keep_a = part & (aa >= ab)
+                keep_b = part & (ab > aa)
+                fa, fb = aa / 255.0, ab / 255.0
+                oa = fa + fb * (1 - fa)
+                safe = np.where(oa > 0, oa, 1)
+                mix = (A[:, :, :3] * (fa * 0 + fa)[:, :, None] + B[:, :, :3] * (fb * (1 - fa))[:, :, None]) / safe[:, :, None]
+                mixb = (B[:, :, :3] * fb[:, :, None] + A[:, :, :3] * (fa * (1 - fb))[:, :, None]) / safe[:, :, None]
+                A[keep_a, :3] = np.rint(mix[keep_a]).astype(np.int32)
+                A[keep_a, 3] = np.rint(oa[keep_a] * 255).astype(np.int32)
+                B[keep_b, :3] = np.rint(mixb[keep_b]).astype(np.int32)
+                B[keep_b, 3] = np.rint(oa[keep_b] * 255).astype(np.int32)
+                for m, L, owner in ((clr_b | keep_a, B, j), (clr_a | keep_b, A, i)):
+                    L[m] = 0
+                    changed[owner] += int(m.sum())
+        for i in idxs:
+            sx, sy = pos[i]
+            out = np.clip(arr[i][sy + oy:sy + oy + 256, sx + ox:sx + ox + 128], 0, 255).astype(np.uint8)
+            if changed[i]:
+                tiles[i] = (tiles[i][0], Image.fromarray(out, "RGBA"))
+                DYLAN_OVERLAP_FIXES[tiles[i][0]] = changed[i]
+
+
+def _rw(im):
+    """A writable copy (Image.fromarray images are read-only, and Image.copy keeps that)."""
+    from PIL import Image
+    im = im.convert("RGBA")
+    return Image.frombytes("RGBA", im.size, im.tobytes())
+
+
+def _dylan_floor_cap(cell, surface):
+    """No pixel of a piece standing on the floor may be farther than the floor it is drawn over (note 101, the Simon MD clamp of
+    note 64 round 4; user: the astronaut's legs vanished behind the floor). A table-top piece on the floor is lowered by `surface`
+    (the table-top Lua), so its pixel at row y is drawn at row y + 2 * surface, where vanilla's floor depth is 637 - 2 * y (exact fit
+    of the rug cell); the piece's depth must be at least 2 steps nearer. Pieces on a table are drawn higher, where the cap is
+    looser, so the cap for the floor holds for every position."""
+    import numpy as np
+    from PIL import Image
+    d = np.array(cell.convert("RGBA")).astype(int)
+    on = d[:, :, 3] > 0
+    yy = np.arange(256)[:, None] + 2 * surface
+    cap = np.clip(637 - 2 * yy - 2, 0, 255)
+    cap = np.broadcast_to(cap, on.shape)
+    for ch in range(3):
+        v = d[:, :, ch]
+        d[:, :, ch] = np.where(on & (v > cap), cap, v)
+    return Image.fromarray(d.astype(np.uint8), "RGBA")
+
+
+TT_TABLE_BIAS = 2     # note 105: same margin as simonmd_doors_furniture.FIG_DEPTH_BIAS (just enough to win against the table under it)
+
+
+def _dylan_table_cap(cell, surface):
+    """Note 105 (user: the potted plants clipped into tables, the table drew over the bottom of the pot): a table-top piece placed on a
+    table must not be farther than the table top it stands on. The pack depth cells of floor pieces (the pots) and Dylan's table-top
+    art are fitted for the FLOOR; the pot's bottom row (161) had depth 162-171 where a vanilla table top has 144-147, so the table won
+    the depth test (vanilla radios: 0 px lose). This is the note 64 round 4 clamp of the Simon MD / Blackwood figures: per row, no
+    farther than the 90th percentile of vanilla's Surface-34 table-top depth (simonmd_doors_furniture._tabletop_row_cap, rows >= 140,
+    non-increasing), less TT_TABLE_BIAS. A piece of Surface s sits on a Surface-33 table raised by 2 * (33 - s) px and a Surface-34 piece
+    sits 2 px lower, so its cell row y is drawn where a Surface-34 piece's row y - 2 * (34 - s) is: the cap is looked up there.
+    Then the floor cap (_dylan_floor_cap: a table-top piece on the floor is lowered 2 * surface; its cap is looser than this one, so
+    the min of both only ever lowers a value). Returns a new image."""
+    import numpy as np
+    from PIL import Image
+    import simonmd_doors_furniture as _sdf
+    cap = _sdf._tabletop_row_cap()
+    last, start = None, _sdf.TT_CAP_FROM_ROW
+    lim = np.full(256, 255, int)
+    for y in range(256):
+        r = y - 2 * (34 - surface)
+        if r < start:
+            # above the sampled rows (the stacked pots stand in the back corner of the table, bottom row 141): the same cap, going
+            # 2 steps farther per row up like the table top itself (466 - 2y)
+            if cap:
+                lim[y] = min(255, cap[min(cap)] + 2 * (start - r) - TT_TABLE_BIAS)
+            continue
+        if r in cap:
+            last = cap[r]
+        if last is not None:
+            lim[y] = last - TT_TABLE_BIAS
+    d = np.array(cell.convert("RGBA")).astype(int)
+    on = d[:, :, 3] > 0
+    for ch in range(3):
+        d[:, :, ch] = np.where(on & (d[:, :, ch] > lim[:, None]), lim[:, None], d[:, :, ch])
+    return _dylan_floor_cap(Image.fromarray(np.clip(d, 0, 255).astype(np.uint8), "RGBA"), surface)
+
+
+def _dylan_clear_halo(im, single_tt):
+    """The halo step of _dylan_polish (note 101), factored out so store_assets can clean the garden copies the same way (note 103):
+    clears pixels fainter than HALO_ALPHA_TT (single-tile table-top copy) or HALO_ALPHA (everything else). Returns (image, pixels cleared)."""
+    import numpy as np
+    from PIL import Image
+    a = np.array(im.convert("RGBA"))
+    amin = HALO_ALPHA_TT if single_tt else HALO_ALPHA
+    faint = (a[:, :, 3] > 0) & (a[:, :, 3] < amin)
+    n = int(faint.sum())
+    if n:
+        a[faint] = 0
+    return Image.fromarray(a, "RGBA"), n
+
+
+def _dylan_polish(tiles, copies):
+    """Art clean-up of every Dylan copy (note 101), in this order: (1) clear the faint halo (user: "everything under Appliances has a
+    border of invisible pixels": the pack art is surrounded by a 1-2 px ring of nearly transparent grey pixels, alpha 1-40, plus a soft
+    drop shadow and stray specks: the Orange Retro Radio has 101 such pixels around 327 opaque ones; they tint whatever is behind the
+    piece and, with the dilated pack depth cell, cut a rim out of what is behind it); (2) re-centre the radios (RECENTRE);
+    (3) de-duplicate the overlap of multi-tile pieces; (4) close the see-through seams (note 99). tiles / copies as above (in place)."""
+    import numpy as np
+    from PIL import Image
+    for n, e in enumerate(copies):
+        name, im = tiles[n]
+        # note 113: the fill overlays are cleaned like a single-tile table-top copy (they were skipped: 535 faint pixels on the rack papers)
+        im, n_faint = _dylan_clear_halo(im, e["kind"] in ("tt", "ttcont", "overlay") and not e.get("grid"))
+        if n_faint:
+            DYLAN_HALO_CLEARED[name] = n_faint
+        if e.get("slug") in _dmd.RECENTRE:
+            im, DYLAN_SHIFT[name] = _dylan_recentre(im)
+        tiles[n] = (name, _rw(im))            # writable (Image.fromarray gives read-only images; the seam closing edits pixels)
+    _dylan_dedupe_overlap(tiles, copies)
+    tiles[:] = [(nm, _rw(im)) for nm, im in tiles]
+    _dylan_close_seams(tiles, copies)
+    # note 104: hard edge (no semi-transparent pixel writes depth). Not on wall-hung pieces (their depth is the wall plane, which is
+    # meant to cover the wall behind them). Note 113: on the fill overlays too: an overlay sprite is drawn with ITS OWN depth cell (the
+    # engine takes the container's only for a WallOverlay or a sprite with SDF_USE_OBJECT_DEPTH_TEXTURE), so it needs the hard edge.
+    for n, e in enumerate(copies):
+        if e["kind"] == "wall":
+            continue
+        name, im = tiles[n]
+        im, nc, ns = _depth_rim_snap(im)
+        DYLAN_RIM_SNAP[name] = (nc, ns)
+        tiles[n] = (name, _rw(im))
+    for name, im in tiles:
+        DYLAN_FINAL[name] = im
+
+
+def dylan_more_copy_name(sheet, src_index):
+    """Our copy of <sheet>_<src_index> (src_index + 1000 = the left-right mirrored copy)."""
+    return _dmd.copy_name(sheet, src_index)
 
 
 def walltv_face_sprites():
@@ -1812,6 +2316,37 @@ def _wall_plane_depth(edge, art, bias=0, upper_bias=None, upper_rows=(0, 0)):
         c[on] = np.clip(c[on] - b[on], 0, 255)
         cell[:, :, ch] = c.astype(np.uint8)
     return Image.fromarray(cell, "RGBA")
+
+
+HOPPABLE_EDGE_CELL = {"N": 0, "W": 4}    # DEPTH_fixtures_railings_01 cells vanilla gives every HoppableN / HoppableW + collide railing
+
+
+def _hoppable_edge_depth(edge, art):
+    """Note 105 (user: the Short Wooden Divider drew over players): the depth cell vanilla gives a low hoppable fence / railing of the
+    <edge> (N / W) edge. tileDepthTextureAssignments maps fixtures_railings_01 N tiles (0, 1, 3, 16, 17, 19 ...) to cell 0 and W tiles
+    (4, 6, 7, 20 ...) to cell 4: a slab on the edge plane, rows 0-229. Cell values under `art`; art pixels the cell does not cover
+    (the N cell starts at x 50) get the least-squares plane of the cell (as _wall_plane_depth). The pack's own cell for the divider was
+    ~100 steps nearer than a vanilla fence at the same row (row 155: median 77 vs 177), so it won against every player standing behind it."""
+    import numpy as np
+    from PIL import Image
+    path = os.path.join(os.path.dirname(_VANILLA_DEPTH_PRESET), "DEPTH_fixtures_railings_01.png")
+    sheet = Image.open(path).convert("RGBA")
+    cols = sheet.size[0] // 128
+    ci = HOPPABLE_EDGE_CELL[edge]
+    cell = np.array(sheet.crop(((ci % cols) * 128, (ci // cols) * 256, (ci % cols) * 128 + 128, (ci // cols) * 256 + 256)))
+    ys, xs = np.nonzero(cell[:, :, 3] > 0)
+    A = np.stack([xs, ys, np.ones_like(xs)], axis=1).astype(float)
+    coef, *_ = np.linalg.lstsq(A, cell[ys, xs, 0].astype(float), rcond=None)
+    a = np.array(art.convert("RGBA"))[:, :, 3] > 0
+    hy, hx = np.nonzero(a & (cell[:, :, 3] == 0))
+    v = np.clip(np.rint(coef[0] * hx + coef[1] * hy + coef[2]), 1, 255).astype(np.uint8)
+    for ch in range(3):
+        cell[hy, hx, ch] = v
+    cell[hy, hx, 3] = 255
+    out = np.zeros_like(cell)
+    out[a] = cell[a]
+    out[a, 3] = 255
+    return Image.fromarray(out, "RGBA")
 
 
 def sync_we_tv_screens(we_base_lua):
@@ -2194,12 +2729,139 @@ def couch_recut_art(cache):
     return _COUCH_RECUT
 
 
+# Note 104 (user: "most items under Furniture still have a small invisible pixel outline"). Facts from the game (media\shaders\
+# tileWithDepth.frag, zombie.tileDepth.*, IsoSprite.setupTileDepth, read with javap):
+#  * the tile shader writes gl_FragDepth wherever the depth cell's r > 0 and discards only where it is 0, whatever the art's alpha. A
+#    pixel with a depth value and (almost) transparent art draws nothing but still hides everything farther away that is drawn later;
+#  * the depth cell is its own 128 x 256 texture per tile, sampled GL_NEAREST (min and mag), so there is NO bleed past the cell's mask;
+#  * a tile without a depth cell is drawn with TileDepthTextureManager.getDefaultDepthTexture() = media\depthmaps\DEPTH_whole_tile.png,
+#    a 28,672 px slab (the whole 128 x 256 diamond prism) that covers every transparent pixel of the art too.
+# So there are two defects: (1) a depth value under a semi-transparent rim pixel; (2) copies with no cell of their own get the slab.
+RIM_ALPHA = 128           # rim pixels fainter than this are cleared (art and depth); from here up they become opaque (art and depth)
+_VANILLA_DEPTH_WHOLE = os.path.join(os.path.dirname(_VANILLA_DEPTH_PRESET), "DEPTH_whole_tile.png")
+
+
+def _depth_rim_snap(im, min_alpha=None):
+    """Hard-edge a copy's art so that every pixel that writes depth is fully drawn: alpha < min_alpha (RIM_ALPHA) -> cleared, alpha >=
+    min_alpha -> 255 (colour unchanged). Without it a 1-3 px anti-aliased rim blends in at 20-90 % but writes full depth (and with no
+    depth is not drawn at all), which cuts an outline out of whatever is farther away. Returns (image, cleared, made opaque)."""
+    import numpy as np
+    from PIL import Image as _Im
+    t = RIM_ALPHA if min_alpha is None else min_alpha
+    a = np.array(im.convert("RGBA"))
+    al = a[:, :, 3]
+    clr = (al > 0) & (al < t)
+    sol = (al >= t) & (al < 255)
+    a[clr] = 0
+    a[:, :, 3][sol] = 255
+    return _Im.fromarray(a, "RGBA"), int(clr.sum()), int(sol.sum())
+
+
+def _art_union(art, others):
+    """`art` with its alpha widened to the union of the alphas of `others` (same size images): the pixels a shared depth cell has to cover
+    when overlays are drawn with the container's cell."""
+    import numpy as np
+    from PIL import Image as _Im
+    a = np.array(art.convert("RGBA"))
+    for o in others:
+        a[:, :, 3] = np.maximum(a[:, :, 3], np.array(o.convert("RGBA"))[:, :, 3])
+    return _Im.fromarray(a, "RGBA")
+
+
+def _wall_clear_depth(cell):
+    """Note 111 (user: the diorama block, placed next to a wall, has its upper part cut off by the wall). The block is a full-tile box whose
+    top face runs along the tile edge, i.e. along the base of a wall on that edge, 42 px up. Measured against vanilla's wall depth cells
+    (walls_exterior_house_01_0 / _1 = preset_depthmaps_01_4 / _5, the cells every plain W / N wall uses): in the block's top 33 rows (149-181)
+    122 px (W wall) / 193 px (N wall) of the block are farther than the wall (by up to 6 / 8 steps), so the wall draws over them.
+    Every block pixel that lies under a wall pixel and is not nearer than it is moved to one step nearer than the wall (the nearer of the
+    W / N wall where both are there). Nothing else changes (pixels the walls do not cover, pixels already nearer than the wall)."""
+    import numpy as np
+    from PIL import Image
+    pre = np.array(Image.open(_VANILLA_DEPTH_PRESET).convert("RGBA")).astype(int)
+    pcols = pre.shape[1] // 128
+    wall = None
+    for pi in (4, 5):
+        w = pre[(pi // pcols) * 256:(pi // pcols + 1) * 256, (pi % pcols) * 128:(pi % pcols + 1) * 128]
+        d = np.where(w[:, :, 3] > 0, w[:, :, 0], 999)
+        wall = d if wall is None else np.minimum(wall, d)
+    c = np.array(cell.convert("RGBA")).astype(int)
+    m = (c[:, :, 3] > 0) & (wall < 999) & (c[:, :, 0] >= wall)
+    v = np.clip(wall - 1, 1, 255)
+    for ch in range(3):
+        c[:, :, ch] = np.where(m, v, c[:, :, ch])
+    return Image.fromarray(np.clip(c, 0, 255).astype(np.uint8), "RGBA"), int(m.sum())
+
+
+DYLAN_WALL_CLEAR = {}      # copy name -> block pixels moved nearer than the wall behind (note 111)
+
+# Note 117 (user: "a strange white dotted texture pattern outlining the top of the lower tile when stacked"). Engine facts (javap):
+# IsoSprite.setupTileDepth is called with z2 = z + IsoObject.renderYOffset / 96 (a stacked object has renderYOffset = the stack height,
+# ISMoveableSpriteProps 2474-2480) and startTileDepthShader then moves the object's depth range NEARER by (z2 - z) * SQUARE_DEPTH
+# (0.0028867084), i.e. by renderYOffset / 96 * 127.5 steps of the 8-bit depth cell (one tile spans 2 * SQUARE_DEPTH = 255 steps, one
+# level 127.5). The art is drawn renderYOffset * 2 px higher. The pack's cell for the cabinet is a plain per-pixel depth, the same for
+# both: where the upper cabinet's lowest front rows (cell row y + 72) lie over the lower cabinet's top rows (cell row y), the two values
+# differ by 48 (sometimes 47) steps while the shift is 47.8, so margin = lower - upper = -0.2 (lower wins) in ~80 % and +0.8 in the rest:
+# the lower cabinet's top face draws over the upper one's front faces in a hatched pattern.
+STACK_MARGIN = 3.0         # steps the upper piece must win by, where it overlaps the one below
+DYLAN_STACK_BIAS = {}      # copy name -> (pixels raised, largest raise)
+
+
+def _stack_seam_bias(cell, surface, min_margin=STACK_MARGIN):
+    """Raise (= move farther) the depth of the cell's top rows that a stacked piece one `surface` higher covers, until that piece wins
+    there by `min_margin` steps. Only pixels that are actually under the upper piece's depth change; the upper piece's own pixels
+    (the cell's bottom rows) are not touched. Returns (cell, pixels changed, largest change)."""
+    import numpy as np
+    from PIL import Image
+    c = np.array(cell.convert("RGBA")).astype(int)
+    r = c[:, :, 0]
+    has = c[:, :, 3] > 0
+    off = int(round(surface * 2))                 # px the stacked art is raised (2x tiles)
+    sh = surface / 96.0 * 127.5                   # steps the stacked depth is moved nearer
+    changed, big = 0, 0
+    h = r.shape[0]
+    for y in range(h - off):
+        lo, up = r[y], r[y + off]
+        m = has[y] & has[y + off] & (up > 0)
+        need = np.where(m, np.ceil(min_margin - (lo - (up - sh))), 0)
+        need = np.where(need > 0, need, 0).astype(int)
+        new = np.minimum(255, lo + need)
+        d = new - lo
+        if d.any():
+            changed += int((d > 0).sum())
+            big = max(big, int(d.max()))
+            for ch in range(3):
+                c[y, :, ch] = np.where(d > 0, new, c[y, :, ch])
+    return Image.fromarray(np.clip(c, 0, 255).astype(np.uint8), "RGBA"), changed, big
+
+
+def _default_depth_cell(art):
+    """Depth cell for a copy the pack gives none: the engine's own default for a tile without a cell (DEPTH_whole_tile.png: the values the
+    copy was drawn with so far) but only where the art is, with every art pixel outside the slab given its nearest value. The slab itself
+    covers the whole tile, transparent pixels included."""
+    from PIL import Image as _Im
+    whole = _Im.open(_VANILLA_DEPTH_WHOLE).convert("RGBA")
+    return _fill_depth_holes(_mask_depth(whole, art), art)
+
+
 def _mask_depth(cell, art):
     """Depth cell with every pixel outside `art`'s drawn pixels (alpha 0) cleared."""
     import numpy as np
     from PIL import Image as _Im
     d = np.array(cell.convert("RGBA"))
     d[np.array(art.convert("RGBA"))[:, :, 3] == 0] = 0
+    return _Im.fromarray(d, "RGBA")
+
+
+def _depth_no_zero(cell, art):
+    """Note 104: the shader discards a fragment whose depth.r is 0, art or not. The pack's cells for tall solid pieces carry the 4 pixels at
+    the middle of vanilla's own whole-tile slab (63-64, 63-64: r = 0, alpha 255), so a 2 x 2 hole in the art. Where the art is drawn and
+    depth.r is 0, r becomes 1 (the nearest non-discarded value)."""
+    import numpy as np
+    from PIL import Image as _Im
+    d = np.array(cell.convert("RGBA"))
+    m = (np.array(art.convert("RGBA"))[:, :, 3] > 0) & (d[:, :, 0] == 0)
+    d[m, 0] = 1
+    d[m, 3] = 255
     return _Im.fromarray(d, "RGBA")
 
 
@@ -2366,14 +3028,42 @@ def write_iceshell_assets(media_dir, common_media_dir=None, include_fridges=Fals
             name, im, p = mon[j]
             tiles.append((name, im))
             props.append(p)
+        # More Dylan sheets (files 77-80) at fixed indices DYLAN_MORE_BASE..: pack art, mirrored where asked
+        if len(props) > DYLAN_MORE_BASE:
+            raise RuntimeError("monitoring TV tiles reach %d; the Dylan copies start at %d" % (len(props), DYLAN_MORE_BASE))
+        props += [[] for _ in range(DYLAN_MORE_BASE - len(props))]
+        dcache = os.path.join(os.path.dirname(os.path.abspath(__file__)), "_cache_dylan")
+        _extract_from_pack(_GUN_PACK, {"%s_%d" % (e["sheet"], e["src"] % MIRROR) for e in _dmd.COPIES}, dcache)
+        from PIL import ImageOps as _IOD
+        for e in _dmd.COPIES:
+            im = Image.open(os.path.join(dcache, "%s_%d.png" % (e["sheet"], e["src"] % MIRROR))).convert("RGBA")
+            if e["src"] >= MIRROR:
+                im = _IOD.mirror(im)
+            tiles.append((dylan_more_copy_name(e["sheet"], e["src"]), im))
+            props.append(_dylan_more_props(e))
+        _dsub = tiles[-len(_dmd.COPIES):]
+        _dylan_polish(_dsub, _dmd.COPIES)          # note 101: halo, re-centre, overlap, seams (then note 99's seam closing)
+        tiles[-len(_dmd.COPIES):] = _dsub
     n = _write_pack(os.path.join(media_dir, "texturepacks", ICESHELL_PACK + ".pack"), ICESHELL_PACK + "0", tiles)
     cols = 8
     # from the highest index used (props), not the tile count: the pump sinks sit at fixed indices
     # after padding, so there are fewer tiles than cells
     rows = (len(props) + cols - 1) // cols
     props += [[] for _ in range(cols * rows - len(props))]
-    ts = [ICESHELL_TILESET.encode(), (ICESHELL_TILESET + ".png").encode(), cols, rows, 1, cols * rows, props]
-    blob = b"tdef" + struct.pack("<ii", 1, 1) + _ser_tileset(ts)
+    # The game rejects a tileset of more than 512 tiles (in game 2026-12-04: "invalid number of tiles 584, must be
+    # from 0 to 512", and then the WHOLE tileset had no tile properties). Slots from _dmd.SPLIT on go to a second
+    # tileset of the same file; the texture pack is shared (sprites are found by name).
+    assert _dmd.SPLIT % cols == 0
+    props_a, props_b = props[:_dmd.SPLIT], props[_dmd.SPLIT:]
+    ts_list = [[ICESHELL_TILESET.encode(), (ICESHELL_TILESET + ".png").encode(), cols, len(props_a) // cols, 1,
+                len(props_a), props_a]]
+    if props_b:
+        ts_list.append([_dmd.ICESHELL2.encode(), (_dmd.ICESHELL2 + ".png").encode(), cols, len(props_b) // cols, 2,
+                        len(props_b), props_b])
+    for t in ts_list:
+        if t[5] > 512:
+            raise RuntimeError("tileset %s has %d tiles (the game allows 512)" % (t[0], t[5]))
+    blob = b"tdef" + struct.pack("<ii", 1, len(ts_list)) + b"".join(_ser_tileset(t) for t in ts_list)
     _parse(blob)
     open(os.path.join(media_dir, ICESHELL_TILEDEF_NAME + ".tiles"), "wb").write(blob)
     if include_fridges and common_media_dir and os.path.isfile(_VANILLA_DEPTH_REFRIG):
@@ -2502,8 +3192,99 @@ def write_iceshell_assets(media_dir, common_media_dir=None, include_fridges=Fals
                 j0 = MON_TV_BASE + MON_TV_SRC.index(s)
                 for j in [j0] + [j0 + 16 * (k + 1) for k in range(3)]:
                     depth.paste(cell, ((j % cols) * cw, (j // cols) * ch))
+        # More Dylan sheets: the pack's own depth cell for the source tile (flipped with the art). Electronics,
+        # Diorama, FutureRoom and RandomFurniture 01 / 02 ship depth maps; RandomFurniture 03 / 04 do not
+        # (no cell: drawn with the engine default, like the Blackwood copies).
+        _dd, _nodepth = {}, []
+        _dylan_ovl = _dmd.overlay_map()
+        _dylan_ovl_parent = {o: p for p, ovs in _dylan_ovl.items() for o in ovs}       # note 113: overlay copy -> container sprite
+        _dylan_surface = {dylan_more_copy_name(c["sheet"], c["src"]): (c["surface"] or 34) for c in _dmd.COPIES}
+        for j, e in enumerate(_dmd.COPIES):
+            sh, si = e["sheet"], e["src"] % MIRROR
+            if sh not in _dd:
+                p = _decor_depth_png(sh)
+                _dd[sh] = Image.open(p).convert("RGBA") if os.path.isfile(p) else None
+            dsrc = _dd[sh]
+            cell = None
+            if dsrc is not None:
+                dcols = dsrc.size[0] // cw
+                sx, sy = (si % dcols) * cw, (si // dcols) * ch
+                cell = dsrc.crop((sx, sy, sx + cw, sy + ch)) if sy + ch <= dsrc.size[1] else None
+            if (cell is None or not cell.getbbox()) and e["kind"] == "slab" and sh == _dmd.DI and dsrc is not None:
+                # note 101: only Moon Sand 1 (DylansDiorama01 0) has a pack depth cell; every block is the same box, so the other
+                # 15 take that cell (fitted to their own art below), and the models standing on them draw over their top
+                cell = dsrc.crop((0, 0, cw, ch))
+            nm = dylan_more_copy_name(sh, e["src"])
+            # the art the cell must cover: the piece plus its fill overlays (drawn with the container's cell, note 104)
+            # note 113: each tile's cell covers its OWN art only. (Note 104 widened a container's cell to its fill overlays' art on the
+            # assumption that they are drawn with it; they are not: IsoSprite.getParentSpriteDepthTextureToUse hands the object's cell to an
+            # overlay sprite only for a WallOverlay / SDF_USE_OBJECT_DEPTH_TEXTURE one. Every Dylan overlay has its own cell below.)
+            _dart = DYLAN_FINAL.get(nm)
+            if cell is None or not cell.getbbox():
+                _nodepth.append(nm)
+                if nm not in DYLAN_FINAL:
+                    continue
+                # note 104: no pack cell: the engine would draw the copy with the whole-tile slab (covers every transparent pixel
+                # too). Own cell instead: the wall plane for a wall-hung piece, else the slab's own values under the art only.
+                if e["kind"] == "wall":
+                    cell = _wall_plane_depth(e["face"], _dart, 2)
+                    DYLAN_DERIVED_DEPTH[nm] = "wall plane"
+                elif e["kind"] == "overlay" and nm in _dylan_ovl_parent and _dylan_ovl_parent[nm] in DYLAN_FINAL:
+                    # note 113: the fill overlay of one of our containers (the Black Desk Shelf Rack papers, which stick out above the
+                    # rack): the cell the rack gets on the union of both arts (same steps and the same table cap as the rack), cut to
+                    # the papers' own art by the generic masking below
+                    _pn = _dylan_ovl_parent[nm]
+                    _un = _art_union(DYLAN_FINAL[_pn], [_dart])
+                    cell = _depth_no_zero(_fill_depth_holes(_mask_depth(_default_depth_cell(_un), _un), _un), _un)
+                    cell = _dylan_table_cap(cell, _dylan_surface[_pn])
+                    DYLAN_DERIVED_DEPTH[nm] = "parent cell (rack + papers), masked to the papers"
+                else:
+                    cell = _default_depth_cell(_dart)
+                    DYLAN_DERIVED_DEPTH[nm] = "default slab masked"
+            else:
+                if e["src"] >= MIRROR:
+                    cell = _IO.mirror(cell)
+                if nm in DYLAN_SHIFT:               # the art was re-centred: its depth moves with it
+                    cell = _shift(cell, *DYLAN_SHIFT[nm])
+            if nm in DYLAN_FINAL:                   # note 113: overlays too (their own cell, masked to their own art)
+                # note 101: the pack's depth cell is 1-2 px wider than the art all round (the Orange Retro Radio: 98 depth pixels
+                # outside its art) and misses some art pixels. Depth only where the (cleaned) art is, every art pixel with depth.
+                cell = _mask_depth(cell, _dart)
+                try:
+                    cell = _fill_depth_holes(cell, _dart)
+                except RuntimeError:
+                    pass
+                cell = _depth_no_zero(cell, _dart)
+                if e["kind"] in ("tt", "ttcont"):
+                    cell = _dylan_table_cap(cell, e["surface"] or 34)        # note 105: on a table AND on the floor
+                elif e["kind"] == "floor":
+                    cell = _dylan_floor_cap(cell, 0)
+                elif e["kind"] == "cont" and e["surface"]:
+                    cell, _nsb, _nsm = _stack_seam_bias(cell, e["surface"])   # note 117: the upper stacked piece wins over the one below
+                    DYLAN_STACK_BIAS[nm] = (_nsb, _nsm)
+                elif e["kind"] == "slab" and sh == _dmd.DI:
+                    cell, _nwc = _wall_clear_depth(cell)                      # note 111: the wall behind must not cut the block's top
+                    DYLAN_WALL_CLEAR[nm] = _nwc
+                if e["kind"] == "tt" and sh == _dmd.DI:
+                    # a model on a diorama block (offset 0, same square): never farther than the block top it stands on
+                    # (note 111: the block top as it is now, after the wall clearance, so the model never falls behind its own block)
+                    import numpy as _np
+                    _b = _np.array(_wall_clear_depth(dsrc.crop((0, 0, cw, ch)))[0]).astype(int)
+                    _c = _np.array(cell).astype(int)
+                    _m = (_c[:, :, 3] > 0) & (_b[:, :, 3] > 0)
+                    for _ch in range(3):
+                        _c[:, :, _ch] = _np.where(_m, _np.minimum(_c[:, :, _ch], _b[:, :, 0] - 2), _c[:, :, _ch])
+                    cell = Image.fromarray(_np.clip(_c, 0, 255).astype(_np.uint8), "RGBA")
+            dj = DYLAN_MORE_BASE + j
+            depth.paste(cell, ((dj % cols) * cw, (dj // cols) * ch))
+        DYLAN_MORE_NODEPTH[:] = _nodepth
         os.makedirs(os.path.join(common_media_dir, "depthmaps"), exist_ok=True)
-        depth.save(os.path.join(common_media_dir, "depthmaps", "DEPTH_%s.png" % ICESHELL_TILESET))
+        _split_h = (_dmd.SPLIT // cols) * ch
+        depth.crop((0, 0, cols * cw, _split_h)).save(
+            os.path.join(common_media_dir, "depthmaps", "DEPTH_%s.png" % ICESHELL_TILESET))
+        if props_b:
+            depth.crop((0, _split_h, cols * cw, rows * ch)).save(
+                os.path.join(common_media_dir, "depthmaps", "DEPTH_%s.png" % _dmd.ICESHELL2))
         # seat positions for the wheelchair copies (Rest / sit animation)
         write_decor_seating(common_media_dir, cols)
     return n
@@ -2642,6 +3423,14 @@ TABLETOP_DECOR = []
 BLACKWOOD_TABLETOP = (["blackwood5_%d" % i for i in (40, 44, 45, 47)] + ["blackwood6_60"]
                       + ["blackwood7_%d" % i for i in (24, 25, 26, 61)])
 TABLETOP_DECOR += BLACKWOOD_TABLETOP
+# Dylan table-top copies (files 77-80, dylan_more_data.py): raised art, same list
+TABLETOP_DECOR += _dmd.tabletop_names()
+# Dylan TVs (note 98): vanilla table-top TV flags (IsTableTop + IsSurfaceOffset, Surface 15); native IsoTelevision, so
+# the height comes from the finalize hook like the radios
+TABLETOP_DECOR += [dylan_tv_name(_j) for _j in range(len(DYLAN_TVS))]
+# Dylan store copies (files 81 / 82, store_data.py, tileset KBWCommunityStore): the stacked storage boxes
+import store_data as _sdata
+TABLETOP_DECOR += _sdata.tabletop_names()
 _add_future_room_tvs()      # Future Room wall-TV copies get generated screens (append-only)
 _TABLETOP_SPRITES += TABLETOP_DECOR
 
@@ -2661,7 +3450,7 @@ def sync_we_tabletop_sprites(we_base_lua):
     have = set(_re.findall(r'\["([^"]+)"\]\s*=\s*true', m.group(1)))
     add = [s for s in want if s not in have]
     # our own copies that are no longer table-top pieces (e.g. the specimen cabinet) come off the list
-    stale = [s for s in have if s.startswith(ICESHELL_TILESET + "_") and s not in want]
+    stale = [s for s in have if (s.startswith(ICESHELL_TILESET + "_") or s.startswith(_dmd.ICESHELL2 + "_")) and s not in want]
     if add or stale:
         lines = [l for l in m.group(1).split("\n")
                  if not any('["%s"]' % s in l for s in stale)]
@@ -2677,7 +3466,6 @@ _TABLETOP_LUA = r'''-- AUTO-GENERATED by pz_craft_loops/kbw_tilepatch.py -- do n
 local SPRITES = {
 %(rows)s
 }
-
 local function tableHeightUnder(obj)
     local sq = obj and obj:getSquare()
     if not sq then return 0 end
@@ -2705,6 +3493,9 @@ local function fixHeight(obj, source)
     if p:has("IsSurfaceOffset") and p:has("Surface") and tonumber(p:get("Surface")) then
         want = want - tonumber(p:get("Surface"))
     end
+    -- Note 124: always renderYOffset = table - Surface (on the floor -Surface), offsetY left alone. Note 118 swapped
+    -- offsetY / renderYOffset for radios / TVs on the floor to lower their broadcast text; that broke their depth and
+    -- did not move the text in game, so it was removed (see HANDOFF_NOTES note 124).
     local have = obj:getRenderYOffset()
     if math.abs(have - want) > 0.5 then
         obj:setRenderYOffset(want)
@@ -2986,6 +3777,16 @@ def write_overlay_guard_lua(dest_path):
 def write_multistorey_lua(dest_path):
     os.makedirs(os.path.dirname(dest_path), exist_ok=True)
     open(dest_path, "w", encoding="utf-8").write(_MULTISTOREY_LUA)
+
+
+def text_lift_sprites():
+    """Every working table-top radio / TV copy of ours (Dylan files 77-80): the radio / ham radio copies of
+    dylan_more_data (func radio / ham) and the Dylan TV sprites. Note 118 used it for the text lift; since note 124
+    (lift removed) it is only a reference list for tests and notes."""
+    names = [_dmd.copy_name(e["sheet"], e["src"]) for e in _dmd.COPIES
+             if e["kind"] in ("tt", "ttcont") and not e["retired"] and e.get("func") in ("radio", "ham")]
+    names += [dylan_tv_name(j) for j in range(len(DYLAN_TVS))]
+    return sorted(set(names))
 
 
 def write_tabletop_lua(dest_path, sprites=None, tag="KBWCommunityTableTop", flag="__kbwCommunityTableTop"):

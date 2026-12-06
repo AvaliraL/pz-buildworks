@@ -164,10 +164,10 @@ TEXT = {
                      "The pole can be walked and driven through."),
     "StorageSink": "Plumbed sink with a storage shelf underneath.",
     "StorageSinkReinforced": "Plumbed sink with a large reinforced storage shelf underneath.",
-    "PumpStorageSink": ("Sink with a storage shelf underneath. Draws water like a hand pump: no plumbing "
+    "PumpStorageSink": ("Sink with a storage shelf underneath. Draws well water: no plumbing "
                         "needed. Follows the server's Knox Buildworks well settings."),
-    "PumpStorageSinkReinforced": ("Sink with a large reinforced storage shelf underneath. Draws water like a "
-                                  "hand pump: no plumbing needed. Follows the server's Knox Buildworks well settings."),
+    "PumpStorageSinkReinforced": ("Sink with a large reinforced storage shelf underneath. Draws well water: "
+                                  "no plumbing needed. Follows the server's Knox Buildworks well settings."),
     "Chair": "Chair you can sit in. Use Rest on it.",
     "MedicalEquipment": "Medical equipment for decoration.",
     "WindowTrim": "Decorative trim that frames a tall window. Fits the Window Frame-Tall window.",

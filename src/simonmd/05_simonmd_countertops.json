@@ -582,6 +582,1891 @@
     "translationKey": "IGUI_WESimon_countertop_group",
     "level": 4
    }
+  },
+  {
+   "id": "worldessentials.simonmd.countertop_green",
+   "allowSpriteReuse": true,
+   "translationKey": "IGUI_WESimon_countertop_green",
+   "displayName": "Green Marble Counter Top",
+   "category": "Containers",
+   "subcategory": "Counter Tops",
+   "material": "Stone",
+   "materialTags": [
+    "Stone"
+   ],
+   "iconSprite": "KBWRavenCreekTops_96",
+   "placement": {
+    "kind": "object",
+    "requiresFloor": true
+   },
+   "tags": [
+    "simonmd",
+    "ravencreek",
+    "world-essentials",
+    "counter-top"
+   ],
+   "stages": [
+    {
+     "id": "built",
+     "geometry": {
+      "faces": {
+       "W": {
+        "layers": [
+         {
+          "rows": [
+           [
+            "KBWRavenCreekTops_96"
+           ]
+          ]
+         }
+        ]
+       },
+       "N": {
+        "layers": [
+         {
+          "rows": [
+           [
+            "KBWRavenCreekTops_97"
+           ]
+          ]
+         }
+        ]
+       },
+       "E": {
+        "layers": [
+         {
+          "rows": [
+           [
+            "KBWRavenCreekTops_98"
+           ]
+          ]
+         }
+        ]
+       },
+       "S": {
+        "layers": [
+         {
+          "rows": [
+           [
+            "KBWRavenCreekTops_99"
+           ]
+          ]
+         }
+        ]
+       }
+      }
+     },
+     "requirements": {
+      "inputs": [
+       {
+        "id": "tool_masons_trowel",
+        "role": "tool",
+        "mode": "keep",
+        "resourceType": "Item",
+        "tags": [
+         "base:masonstrowel"
+        ],
+        "amount": 1,
+        "flags": [
+         "Prop1",
+         "MayDegradeLight"
+        ]
+       },
+       {
+        "id": "mortar",
+        "role": "consumable",
+        "mode": "drain",
+        "resourceType": "Item",
+        "tags": [
+         "base:concrete"
+        ],
+        "amount": 1,
+        "flags": [
+         "DontRecordInput"
+        ]
+       },
+       {
+        "id": "source_material_1",
+        "role": "material",
+        "mode": "consume",
+        "resourceType": "Item",
+        "items": [
+         "Base.StoneBlock"
+        ],
+        "amount": 2
+       }
+      ],
+      "skills": {
+       "Masonry": 3
+      }
+     },
+     "construction": {
+      "time": 150,
+      "timedAction": "BuildWallNoTool",
+      "completionSound": "BuildWoodenStructureMedium",
+      "xp": {
+       "Masonry": 10
+      },
+      "category": "Masonry"
+     },
+     "object": {
+      "isThumpable": false,
+      "dismantable": false,
+      "canPassThrough": true,
+      "blockAllSquare": false
+     },
+     "callbacks": {
+      "onIsValid": "KBWRavenCreekCounterTop.OnIsValid",
+      "onCreate": "KBWRavenCreekCounterTop.OnCreate"
+     }
+    }
+   ],
+   "group": {
+    "id": "worldessentials.simonmd.countertop_marble",
+    "name": "Marble Counter Tops",
+    "translationKey": "IGUI_WESimon_countertop_group",
+    "level": 5
+   }
+  },
+  {
+   "id": "worldessentials.simonmd.countertop_red",
+   "allowSpriteReuse": true,
+   "translationKey": "IGUI_WESimon_countertop_red",
+   "displayName": "Red Marble Counter Top",
+   "category": "Containers",
+   "subcategory": "Counter Tops",
+   "material": "Stone",
+   "materialTags": [
+    "Stone"
+   ],
+   "iconSprite": "KBWRavenCreekTops_128",
+   "placement": {
+    "kind": "object",
+    "requiresFloor": true
+   },
+   "tags": [
+    "simonmd",
+    "ravencreek",
+    "world-essentials",
+    "counter-top"
+   ],
+   "stages": [
+    {
+     "id": "built",
+     "geometry": {
+      "faces": {
+       "W": {
+        "layers": [
+         {
+          "rows": [
+           [
+            "KBWRavenCreekTops_128"
+           ]
+          ]
+         }
+        ]
+       },
+       "N": {
+        "layers": [
+         {
+          "rows": [
+           [
+            "KBWRavenCreekTops_129"
+           ]
+          ]
+         }
+        ]
+       },
+       "E": {
+        "layers": [
+         {
+          "rows": [
+           [
+            "KBWRavenCreekTops_130"
+           ]
+          ]
+         }
+        ]
+       },
+       "S": {
+        "layers": [
+         {
+          "rows": [
+           [
+            "KBWRavenCreekTops_131"
+           ]
+          ]
+         }
+        ]
+       }
+      }
+     },
+     "requirements": {
+      "inputs": [
+       {
+        "id": "tool_masons_trowel",
+        "role": "tool",
+        "mode": "keep",
+        "resourceType": "Item",
+        "tags": [
+         "base:masonstrowel"
+        ],
+        "amount": 1,
+        "flags": [
+         "Prop1",
+         "MayDegradeLight"
+        ]
+       },
+       {
+        "id": "mortar",
+        "role": "consumable",
+        "mode": "drain",
+        "resourceType": "Item",
+        "tags": [
+         "base:concrete"
+        ],
+        "amount": 1,
+        "flags": [
+         "DontRecordInput"
+        ]
+       },
+       {
+        "id": "source_material_1",
+        "role": "material",
+        "mode": "consume",
+        "resourceType": "Item",
+        "items": [
+         "Base.StoneBlock"
+        ],
+        "amount": 2
+       }
+      ],
+      "skills": {
+       "Masonry": 3
+      }
+     },
+     "construction": {
+      "time": 150,
+      "timedAction": "BuildWallNoTool",
+      "completionSound": "BuildWoodenStructureMedium",
+      "xp": {
+       "Masonry": 10
+      },
+      "category": "Masonry"
+     },
+     "object": {
+      "isThumpable": false,
+      "dismantable": false,
+      "canPassThrough": true,
+      "blockAllSquare": false
+     },
+     "callbacks": {
+      "onIsValid": "KBWRavenCreekCounterTop.OnIsValid",
+      "onCreate": "KBWRavenCreekCounterTop.OnCreate"
+     }
+    }
+   ],
+   "group": {
+    "id": "worldessentials.simonmd.countertop_marble",
+    "name": "Marble Counter Tops",
+    "translationKey": "IGUI_WESimon_countertop_group",
+    "level": 6
+   }
+  },
+  {
+   "id": "worldessentials.simonmd.countertop_almond_granite",
+   "allowSpriteReuse": true,
+   "translationKey": "IGUI_WESimon_countertop_almond_granite",
+   "displayName": "Almond Speckled Granite Counter Top",
+   "category": "Containers",
+   "subcategory": "Counter Tops",
+   "material": "Stone",
+   "materialTags": [
+    "Stone"
+   ],
+   "iconSprite": "KBWRavenCreekTops_160",
+   "placement": {
+    "kind": "object",
+    "requiresFloor": true
+   },
+   "tags": [
+    "simonmd",
+    "ravencreek",
+    "world-essentials",
+    "counter-top"
+   ],
+   "stages": [
+    {
+     "id": "built",
+     "geometry": {
+      "faces": {
+       "W": {
+        "layers": [
+         {
+          "rows": [
+           [
+            "KBWRavenCreekTops_160"
+           ]
+          ]
+         }
+        ]
+       },
+       "N": {
+        "layers": [
+         {
+          "rows": [
+           [
+            "KBWRavenCreekTops_161"
+           ]
+          ]
+         }
+        ]
+       },
+       "E": {
+        "layers": [
+         {
+          "rows": [
+           [
+            "KBWRavenCreekTops_162"
+           ]
+          ]
+         }
+        ]
+       },
+       "S": {
+        "layers": [
+         {
+          "rows": [
+           [
+            "KBWRavenCreekTops_163"
+           ]
+          ]
+         }
+        ]
+       }
+      }
+     },
+     "requirements": {
+      "inputs": [
+       {
+        "id": "tool_masons_trowel",
+        "role": "tool",
+        "mode": "keep",
+        "resourceType": "Item",
+        "tags": [
+         "base:masonstrowel"
+        ],
+        "amount": 1,
+        "flags": [
+         "Prop1",
+         "MayDegradeLight"
+        ]
+       },
+       {
+        "id": "mortar",
+        "role": "consumable",
+        "mode": "drain",
+        "resourceType": "Item",
+        "tags": [
+         "base:concrete"
+        ],
+        "amount": 1,
+        "flags": [
+         "DontRecordInput"
+        ]
+       },
+       {
+        "id": "source_material_1",
+        "role": "material",
+        "mode": "consume",
+        "resourceType": "Item",
+        "items": [
+         "Base.StoneBlock"
+        ],
+        "amount": 2
+       }
+      ],
+      "skills": {
+       "Masonry": 3
+      }
+     },
+     "construction": {
+      "time": 150,
+      "timedAction": "BuildWallNoTool",
+      "completionSound": "BuildWoodenStructureMedium",
+      "xp": {
+       "Masonry": 10
+      },
+      "category": "Masonry"
+     },
+     "object": {
+      "isThumpable": false,
+      "dismantable": false,
+      "canPassThrough": true,
+      "blockAllSquare": false
+     },
+     "callbacks": {
+      "onIsValid": "KBWRavenCreekCounterTop.OnIsValid",
+      "onCreate": "KBWRavenCreekCounterTop.OnCreate"
+     }
+    }
+   ],
+   "group": {
+    "id": "worldessentials.simonmd.countertop_marble",
+    "name": "Marble Counter Tops",
+    "translationKey": "IGUI_WESimon_countertop_group",
+    "level": 7
+   }
+  },
+  {
+   "id": "worldessentials.simonmd.countertop_cloudy_quartz",
+   "allowSpriteReuse": true,
+   "translationKey": "IGUI_WESimon_countertop_cloudy_quartz",
+   "displayName": "Panda White Marble Counter Top",
+   "category": "Containers",
+   "subcategory": "Counter Tops",
+   "material": "Stone",
+   "materialTags": [
+    "Stone"
+   ],
+   "iconSprite": "KBWRavenCreekTops_192",
+   "placement": {
+    "kind": "object",
+    "requiresFloor": true
+   },
+   "tags": [
+    "simonmd",
+    "ravencreek",
+    "world-essentials",
+    "counter-top"
+   ],
+   "stages": [
+    {
+     "id": "built",
+     "geometry": {
+      "faces": {
+       "W": {
+        "layers": [
+         {
+          "rows": [
+           [
+            "KBWRavenCreekTops_192"
+           ]
+          ]
+         }
+        ]
+       },
+       "N": {
+        "layers": [
+         {
+          "rows": [
+           [
+            "KBWRavenCreekTops_193"
+           ]
+          ]
+         }
+        ]
+       },
+       "E": {
+        "layers": [
+         {
+          "rows": [
+           [
+            "KBWRavenCreekTops_194"
+           ]
+          ]
+         }
+        ]
+       },
+       "S": {
+        "layers": [
+         {
+          "rows": [
+           [
+            "KBWRavenCreekTops_195"
+           ]
+          ]
+         }
+        ]
+       }
+      }
+     },
+     "requirements": {
+      "inputs": [
+       {
+        "id": "tool_masons_trowel",
+        "role": "tool",
+        "mode": "keep",
+        "resourceType": "Item",
+        "tags": [
+         "base:masonstrowel"
+        ],
+        "amount": 1,
+        "flags": [
+         "Prop1",
+         "MayDegradeLight"
+        ]
+       },
+       {
+        "id": "mortar",
+        "role": "consumable",
+        "mode": "drain",
+        "resourceType": "Item",
+        "tags": [
+         "base:concrete"
+        ],
+        "amount": 1,
+        "flags": [
+         "DontRecordInput"
+        ]
+       },
+       {
+        "id": "source_material_1",
+        "role": "material",
+        "mode": "consume",
+        "resourceType": "Item",
+        "items": [
+         "Base.StoneBlock"
+        ],
+        "amount": 2
+       }
+      ],
+      "skills": {
+       "Masonry": 3
+      }
+     },
+     "construction": {
+      "time": 150,
+      "timedAction": "BuildWallNoTool",
+      "completionSound": "BuildWoodenStructureMedium",
+      "xp": {
+       "Masonry": 10
+      },
+      "category": "Masonry"
+     },
+     "object": {
+      "isThumpable": false,
+      "dismantable": false,
+      "canPassThrough": true,
+      "blockAllSquare": false
+     },
+     "callbacks": {
+      "onIsValid": "KBWRavenCreekCounterTop.OnIsValid",
+      "onCreate": "KBWRavenCreekCounterTop.OnCreate"
+     }
+    }
+   ],
+   "group": {
+    "id": "worldessentials.simonmd.countertop_marble",
+    "name": "Marble Counter Tops",
+    "translationKey": "IGUI_WESimon_countertop_group",
+    "level": 8
+   }
+  },
+  {
+   "id": "worldessentials.simonmd.countertop_gray_granite",
+   "allowSpriteReuse": true,
+   "translationKey": "IGUI_WESimon_countertop_gray_granite",
+   "displayName": "Gray Granite Counter Top",
+   "category": "Containers",
+   "subcategory": "Counter Tops",
+   "material": "Stone",
+   "materialTags": [
+    "Stone"
+   ],
+   "iconSprite": "KBWRavenCreekTops_224",
+   "placement": {
+    "kind": "object",
+    "requiresFloor": true
+   },
+   "tags": [
+    "simonmd",
+    "ravencreek",
+    "world-essentials",
+    "counter-top"
+   ],
+   "stages": [
+    {
+     "id": "built",
+     "geometry": {
+      "faces": {
+       "W": {
+        "layers": [
+         {
+          "rows": [
+           [
+            "KBWRavenCreekTops_224"
+           ]
+          ]
+         }
+        ]
+       },
+       "N": {
+        "layers": [
+         {
+          "rows": [
+           [
+            "KBWRavenCreekTops_225"
+           ]
+          ]
+         }
+        ]
+       },
+       "E": {
+        "layers": [
+         {
+          "rows": [
+           [
+            "KBWRavenCreekTops_226"
+           ]
+          ]
+         }
+        ]
+       },
+       "S": {
+        "layers": [
+         {
+          "rows": [
+           [
+            "KBWRavenCreekTops_227"
+           ]
+          ]
+         }
+        ]
+       }
+      }
+     },
+     "requirements": {
+      "inputs": [
+       {
+        "id": "tool_masons_trowel",
+        "role": "tool",
+        "mode": "keep",
+        "resourceType": "Item",
+        "tags": [
+         "base:masonstrowel"
+        ],
+        "amount": 1,
+        "flags": [
+         "Prop1",
+         "MayDegradeLight"
+        ]
+       },
+       {
+        "id": "mortar",
+        "role": "consumable",
+        "mode": "drain",
+        "resourceType": "Item",
+        "tags": [
+         "base:concrete"
+        ],
+        "amount": 1,
+        "flags": [
+         "DontRecordInput"
+        ]
+       },
+       {
+        "id": "source_material_1",
+        "role": "material",
+        "mode": "consume",
+        "resourceType": "Item",
+        "items": [
+         "Base.StoneBlock"
+        ],
+        "amount": 2
+       }
+      ],
+      "skills": {
+       "Masonry": 3
+      }
+     },
+     "construction": {
+      "time": 150,
+      "timedAction": "BuildWallNoTool",
+      "completionSound": "BuildWoodenStructureMedium",
+      "xp": {
+       "Masonry": 10
+      },
+      "category": "Masonry"
+     },
+     "object": {
+      "isThumpable": false,
+      "dismantable": false,
+      "canPassThrough": true,
+      "blockAllSquare": false
+     },
+     "callbacks": {
+      "onIsValid": "KBWRavenCreekCounterTop.OnIsValid",
+      "onCreate": "KBWRavenCreekCounterTop.OnCreate"
+     }
+    }
+   ],
+   "group": {
+    "id": "worldessentials.simonmd.countertop_marble",
+    "name": "Marble Counter Tops",
+    "translationKey": "IGUI_WESimon_countertop_group",
+    "level": 9
+   }
+  },
+  {
+   "id": "worldessentials.simonmd.countertop_stringy_marble",
+   "allowSpriteReuse": true,
+   "translationKey": "IGUI_WESimon_countertop_stringy_marble",
+   "displayName": "Beige Veined Marble Counter Top",
+   "category": "Containers",
+   "subcategory": "Counter Tops",
+   "material": "Stone",
+   "materialTags": [
+    "Stone"
+   ],
+   "iconSprite": "KBWRavenCreekTops_256",
+   "placement": {
+    "kind": "object",
+    "requiresFloor": true
+   },
+   "tags": [
+    "simonmd",
+    "ravencreek",
+    "world-essentials",
+    "counter-top"
+   ],
+   "stages": [
+    {
+     "id": "built",
+     "geometry": {
+      "faces": {
+       "W": {
+        "layers": [
+         {
+          "rows": [
+           [
+            "KBWRavenCreekTops_256"
+           ]
+          ]
+         }
+        ]
+       },
+       "N": {
+        "layers": [
+         {
+          "rows": [
+           [
+            "KBWRavenCreekTops_257"
+           ]
+          ]
+         }
+        ]
+       },
+       "E": {
+        "layers": [
+         {
+          "rows": [
+           [
+            "KBWRavenCreekTops_258"
+           ]
+          ]
+         }
+        ]
+       },
+       "S": {
+        "layers": [
+         {
+          "rows": [
+           [
+            "KBWRavenCreekTops_259"
+           ]
+          ]
+         }
+        ]
+       }
+      }
+     },
+     "requirements": {
+      "inputs": [
+       {
+        "id": "tool_masons_trowel",
+        "role": "tool",
+        "mode": "keep",
+        "resourceType": "Item",
+        "tags": [
+         "base:masonstrowel"
+        ],
+        "amount": 1,
+        "flags": [
+         "Prop1",
+         "MayDegradeLight"
+        ]
+       },
+       {
+        "id": "mortar",
+        "role": "consumable",
+        "mode": "drain",
+        "resourceType": "Item",
+        "tags": [
+         "base:concrete"
+        ],
+        "amount": 1,
+        "flags": [
+         "DontRecordInput"
+        ]
+       },
+       {
+        "id": "source_material_1",
+        "role": "material",
+        "mode": "consume",
+        "resourceType": "Item",
+        "items": [
+         "Base.StoneBlock"
+        ],
+        "amount": 2
+       }
+      ],
+      "skills": {
+       "Masonry": 3
+      }
+     },
+     "construction": {
+      "time": 150,
+      "timedAction": "BuildWallNoTool",
+      "completionSound": "BuildWoodenStructureMedium",
+      "xp": {
+       "Masonry": 10
+      },
+      "category": "Masonry"
+     },
+     "object": {
+      "isThumpable": false,
+      "dismantable": false,
+      "canPassThrough": true,
+      "blockAllSquare": false
+     },
+     "callbacks": {
+      "onIsValid": "KBWRavenCreekCounterTop.OnIsValid",
+      "onCreate": "KBWRavenCreekCounterTop.OnCreate"
+     }
+    }
+   ],
+   "group": {
+    "id": "worldessentials.simonmd.countertop_marble",
+    "name": "Marble Counter Tops",
+    "translationKey": "IGUI_WESimon_countertop_group",
+    "level": 10
+   }
+  },
+  {
+   "id": "worldessentials.simonmd.countertop_white_marble",
+   "allowSpriteReuse": true,
+   "translationKey": "IGUI_WESimon_countertop_white_marble",
+   "displayName": "Cloud White Marble Counter Top",
+   "category": "Containers",
+   "subcategory": "Counter Tops",
+   "material": "Stone",
+   "materialTags": [
+    "Stone"
+   ],
+   "iconSprite": "KBWRavenCreekTops_288",
+   "placement": {
+    "kind": "object",
+    "requiresFloor": true
+   },
+   "tags": [
+    "simonmd",
+    "ravencreek",
+    "world-essentials",
+    "counter-top"
+   ],
+   "stages": [
+    {
+     "id": "built",
+     "geometry": {
+      "faces": {
+       "W": {
+        "layers": [
+         {
+          "rows": [
+           [
+            "KBWRavenCreekTops_288"
+           ]
+          ]
+         }
+        ]
+       },
+       "N": {
+        "layers": [
+         {
+          "rows": [
+           [
+            "KBWRavenCreekTops_289"
+           ]
+          ]
+         }
+        ]
+       },
+       "E": {
+        "layers": [
+         {
+          "rows": [
+           [
+            "KBWRavenCreekTops_290"
+           ]
+          ]
+         }
+        ]
+       },
+       "S": {
+        "layers": [
+         {
+          "rows": [
+           [
+            "KBWRavenCreekTops_291"
+           ]
+          ]
+         }
+        ]
+       }
+      }
+     },
+     "requirements": {
+      "inputs": [
+       {
+        "id": "tool_masons_trowel",
+        "role": "tool",
+        "mode": "keep",
+        "resourceType": "Item",
+        "tags": [
+         "base:masonstrowel"
+        ],
+        "amount": 1,
+        "flags": [
+         "Prop1",
+         "MayDegradeLight"
+        ]
+       },
+       {
+        "id": "mortar",
+        "role": "consumable",
+        "mode": "drain",
+        "resourceType": "Item",
+        "tags": [
+         "base:concrete"
+        ],
+        "amount": 1,
+        "flags": [
+         "DontRecordInput"
+        ]
+       },
+       {
+        "id": "source_material_1",
+        "role": "material",
+        "mode": "consume",
+        "resourceType": "Item",
+        "items": [
+         "Base.StoneBlock"
+        ],
+        "amount": 2
+       }
+      ],
+      "skills": {
+       "Masonry": 3
+      }
+     },
+     "construction": {
+      "time": 150,
+      "timedAction": "BuildWallNoTool",
+      "completionSound": "BuildWoodenStructureMedium",
+      "xp": {
+       "Masonry": 10
+      },
+      "category": "Masonry"
+     },
+     "object": {
+      "isThumpable": false,
+      "dismantable": false,
+      "canPassThrough": true,
+      "blockAllSquare": false
+     },
+     "callbacks": {
+      "onIsValid": "KBWRavenCreekCounterTop.OnIsValid",
+      "onCreate": "KBWRavenCreekCounterTop.OnCreate"
+     }
+    }
+   ],
+   "group": {
+    "id": "worldessentials.simonmd.countertop_marble",
+    "name": "Marble Counter Tops",
+    "translationKey": "IGUI_WESimon_countertop_group",
+    "level": 11
+   }
+  },
+  {
+   "id": "worldessentials.simonmd.countertop_bardiglio",
+   "allowSpriteReuse": true,
+   "translationKey": "IGUI_WESimon_countertop_bardiglio",
+   "displayName": "Bardiglio Dark Marble Counter Top",
+   "category": "Containers",
+   "subcategory": "Counter Tops",
+   "material": "Stone",
+   "materialTags": [
+    "Stone"
+   ],
+   "iconSprite": "KBWRavenCreekTops_320",
+   "placement": {
+    "kind": "object",
+    "requiresFloor": true
+   },
+   "tags": [
+    "simonmd",
+    "ravencreek",
+    "world-essentials",
+    "counter-top"
+   ],
+   "stages": [
+    {
+     "id": "built",
+     "geometry": {
+      "faces": {
+       "W": {
+        "layers": [
+         {
+          "rows": [
+           [
+            "KBWRavenCreekTops_320"
+           ]
+          ]
+         }
+        ]
+       },
+       "N": {
+        "layers": [
+         {
+          "rows": [
+           [
+            "KBWRavenCreekTops_321"
+           ]
+          ]
+         }
+        ]
+       },
+       "E": {
+        "layers": [
+         {
+          "rows": [
+           [
+            "KBWRavenCreekTops_322"
+           ]
+          ]
+         }
+        ]
+       },
+       "S": {
+        "layers": [
+         {
+          "rows": [
+           [
+            "KBWRavenCreekTops_323"
+           ]
+          ]
+         }
+        ]
+       }
+      }
+     },
+     "requirements": {
+      "inputs": [
+       {
+        "id": "tool_masons_trowel",
+        "role": "tool",
+        "mode": "keep",
+        "resourceType": "Item",
+        "tags": [
+         "base:masonstrowel"
+        ],
+        "amount": 1,
+        "flags": [
+         "Prop1",
+         "MayDegradeLight"
+        ]
+       },
+       {
+        "id": "mortar",
+        "role": "consumable",
+        "mode": "drain",
+        "resourceType": "Item",
+        "tags": [
+         "base:concrete"
+        ],
+        "amount": 1,
+        "flags": [
+         "DontRecordInput"
+        ]
+       },
+       {
+        "id": "source_material_1",
+        "role": "material",
+        "mode": "consume",
+        "resourceType": "Item",
+        "items": [
+         "Base.StoneBlock"
+        ],
+        "amount": 2
+       }
+      ],
+      "skills": {
+       "Masonry": 3
+      }
+     },
+     "construction": {
+      "time": 150,
+      "timedAction": "BuildWallNoTool",
+      "completionSound": "BuildWoodenStructureMedium",
+      "xp": {
+       "Masonry": 10
+      },
+      "category": "Masonry"
+     },
+     "object": {
+      "isThumpable": false,
+      "dismantable": false,
+      "canPassThrough": true,
+      "blockAllSquare": false
+     },
+     "callbacks": {
+      "onIsValid": "KBWRavenCreekCounterTop.OnIsValid",
+      "onCreate": "KBWRavenCreekCounterTop.OnCreate"
+     }
+    }
+   ],
+   "group": {
+    "id": "worldessentials.simonmd.countertop_marble",
+    "name": "Marble Counter Tops",
+    "translationKey": "IGUI_WESimon_countertop_group",
+    "level": 12
+   }
+  },
+  {
+   "id": "worldessentials.simonmd.countertop_azul",
+   "allowSpriteReuse": true,
+   "translationKey": "IGUI_WESimon_countertop_azul",
+   "displayName": "Azul Valverde Limestone Counter Top",
+   "category": "Containers",
+   "subcategory": "Counter Tops",
+   "material": "Stone",
+   "materialTags": [
+    "Stone"
+   ],
+   "iconSprite": "KBWRavenCreekTops_352",
+   "placement": {
+    "kind": "object",
+    "requiresFloor": true
+   },
+   "tags": [
+    "simonmd",
+    "ravencreek",
+    "world-essentials",
+    "counter-top"
+   ],
+   "stages": [
+    {
+     "id": "built",
+     "geometry": {
+      "faces": {
+       "W": {
+        "layers": [
+         {
+          "rows": [
+           [
+            "KBWRavenCreekTops_352"
+           ]
+          ]
+         }
+        ]
+       },
+       "N": {
+        "layers": [
+         {
+          "rows": [
+           [
+            "KBWRavenCreekTops_353"
+           ]
+          ]
+         }
+        ]
+       },
+       "E": {
+        "layers": [
+         {
+          "rows": [
+           [
+            "KBWRavenCreekTops_354"
+           ]
+          ]
+         }
+        ]
+       },
+       "S": {
+        "layers": [
+         {
+          "rows": [
+           [
+            "KBWRavenCreekTops_355"
+           ]
+          ]
+         }
+        ]
+       }
+      }
+     },
+     "requirements": {
+      "inputs": [
+       {
+        "id": "tool_masons_trowel",
+        "role": "tool",
+        "mode": "keep",
+        "resourceType": "Item",
+        "tags": [
+         "base:masonstrowel"
+        ],
+        "amount": 1,
+        "flags": [
+         "Prop1",
+         "MayDegradeLight"
+        ]
+       },
+       {
+        "id": "mortar",
+        "role": "consumable",
+        "mode": "drain",
+        "resourceType": "Item",
+        "tags": [
+         "base:concrete"
+        ],
+        "amount": 1,
+        "flags": [
+         "DontRecordInput"
+        ]
+       },
+       {
+        "id": "source_material_1",
+        "role": "material",
+        "mode": "consume",
+        "resourceType": "Item",
+        "items": [
+         "Base.StoneBlock"
+        ],
+        "amount": 2
+       }
+      ],
+      "skills": {
+       "Masonry": 3
+      }
+     },
+     "construction": {
+      "time": 150,
+      "timedAction": "BuildWallNoTool",
+      "completionSound": "BuildWoodenStructureMedium",
+      "xp": {
+       "Masonry": 10
+      },
+      "category": "Masonry"
+     },
+     "object": {
+      "isThumpable": false,
+      "dismantable": false,
+      "canPassThrough": true,
+      "blockAllSquare": false
+     },
+     "callbacks": {
+      "onIsValid": "KBWRavenCreekCounterTop.OnIsValid",
+      "onCreate": "KBWRavenCreekCounterTop.OnCreate"
+     }
+    }
+   ],
+   "group": {
+    "id": "worldessentials.simonmd.countertop_marble",
+    "name": "Marble Counter Tops",
+    "translationKey": "IGUI_WESimon_countertop_group",
+    "level": 13
+   }
+  },
+  {
+   "id": "worldessentials.simonmd.countertop_basalt",
+   "allowSpriteReuse": true,
+   "translationKey": "IGUI_WESimon_countertop_basalt",
+   "displayName": "Brushed Basalt Counter Top",
+   "category": "Containers",
+   "subcategory": "Counter Tops",
+   "material": "Stone",
+   "materialTags": [
+    "Stone"
+   ],
+   "iconSprite": "KBWRavenCreekTops_384",
+   "placement": {
+    "kind": "object",
+    "requiresFloor": true
+   },
+   "tags": [
+    "simonmd",
+    "ravencreek",
+    "world-essentials",
+    "counter-top"
+   ],
+   "stages": [
+    {
+     "id": "built",
+     "geometry": {
+      "faces": {
+       "W": {
+        "layers": [
+         {
+          "rows": [
+           [
+            "KBWRavenCreekTops_384"
+           ]
+          ]
+         }
+        ]
+       },
+       "N": {
+        "layers": [
+         {
+          "rows": [
+           [
+            "KBWRavenCreekTops_385"
+           ]
+          ]
+         }
+        ]
+       },
+       "E": {
+        "layers": [
+         {
+          "rows": [
+           [
+            "KBWRavenCreekTops_386"
+           ]
+          ]
+         }
+        ]
+       },
+       "S": {
+        "layers": [
+         {
+          "rows": [
+           [
+            "KBWRavenCreekTops_387"
+           ]
+          ]
+         }
+        ]
+       }
+      }
+     },
+     "requirements": {
+      "inputs": [
+       {
+        "id": "tool_masons_trowel",
+        "role": "tool",
+        "mode": "keep",
+        "resourceType": "Item",
+        "tags": [
+         "base:masonstrowel"
+        ],
+        "amount": 1,
+        "flags": [
+         "Prop1",
+         "MayDegradeLight"
+        ]
+       },
+       {
+        "id": "mortar",
+        "role": "consumable",
+        "mode": "drain",
+        "resourceType": "Item",
+        "tags": [
+         "base:concrete"
+        ],
+        "amount": 1,
+        "flags": [
+         "DontRecordInput"
+        ]
+       },
+       {
+        "id": "source_material_1",
+        "role": "material",
+        "mode": "consume",
+        "resourceType": "Item",
+        "items": [
+         "Base.StoneBlock"
+        ],
+        "amount": 2
+       }
+      ],
+      "skills": {
+       "Masonry": 3
+      }
+     },
+     "construction": {
+      "time": 150,
+      "timedAction": "BuildWallNoTool",
+      "completionSound": "BuildWoodenStructureMedium",
+      "xp": {
+       "Masonry": 10
+      },
+      "category": "Masonry"
+     },
+     "object": {
+      "isThumpable": false,
+      "dismantable": false,
+      "canPassThrough": true,
+      "blockAllSquare": false
+     },
+     "callbacks": {
+      "onIsValid": "KBWRavenCreekCounterTop.OnIsValid",
+      "onCreate": "KBWRavenCreekCounterTop.OnCreate"
+     }
+    }
+   ],
+   "group": {
+    "id": "worldessentials.simonmd.countertop_marble",
+    "name": "Marble Counter Tops",
+    "translationKey": "IGUI_WESimon_countertop_group",
+    "level": 14
+   }
+  },
+  {
+   "id": "worldessentials.simonmd.countertop_fantastico",
+   "allowSpriteReuse": true,
+   "translationKey": "IGUI_WESimon_countertop_fantastico",
+   "displayName": "Bianco Fantastico Marble Counter Top",
+   "category": "Containers",
+   "subcategory": "Counter Tops",
+   "material": "Stone",
+   "materialTags": [
+    "Stone"
+   ],
+   "iconSprite": "KBWRavenCreekTops_416",
+   "placement": {
+    "kind": "object",
+    "requiresFloor": true
+   },
+   "tags": [
+    "simonmd",
+    "ravencreek",
+    "world-essentials",
+    "counter-top"
+   ],
+   "stages": [
+    {
+     "id": "built",
+     "geometry": {
+      "faces": {
+       "W": {
+        "layers": [
+         {
+          "rows": [
+           [
+            "KBWRavenCreekTops_416"
+           ]
+          ]
+         }
+        ]
+       },
+       "N": {
+        "layers": [
+         {
+          "rows": [
+           [
+            "KBWRavenCreekTops_417"
+           ]
+          ]
+         }
+        ]
+       },
+       "E": {
+        "layers": [
+         {
+          "rows": [
+           [
+            "KBWRavenCreekTops_418"
+           ]
+          ]
+         }
+        ]
+       },
+       "S": {
+        "layers": [
+         {
+          "rows": [
+           [
+            "KBWRavenCreekTops_419"
+           ]
+          ]
+         }
+        ]
+       }
+      }
+     },
+     "requirements": {
+      "inputs": [
+       {
+        "id": "tool_masons_trowel",
+        "role": "tool",
+        "mode": "keep",
+        "resourceType": "Item",
+        "tags": [
+         "base:masonstrowel"
+        ],
+        "amount": 1,
+        "flags": [
+         "Prop1",
+         "MayDegradeLight"
+        ]
+       },
+       {
+        "id": "mortar",
+        "role": "consumable",
+        "mode": "drain",
+        "resourceType": "Item",
+        "tags": [
+         "base:concrete"
+        ],
+        "amount": 1,
+        "flags": [
+         "DontRecordInput"
+        ]
+       },
+       {
+        "id": "source_material_1",
+        "role": "material",
+        "mode": "consume",
+        "resourceType": "Item",
+        "items": [
+         "Base.StoneBlock"
+        ],
+        "amount": 2
+       }
+      ],
+      "skills": {
+       "Masonry": 3
+      }
+     },
+     "construction": {
+      "time": 150,
+      "timedAction": "BuildWallNoTool",
+      "completionSound": "BuildWoodenStructureMedium",
+      "xp": {
+       "Masonry": 10
+      },
+      "category": "Masonry"
+     },
+     "object": {
+      "isThumpable": false,
+      "dismantable": false,
+      "canPassThrough": true,
+      "blockAllSquare": false
+     },
+     "callbacks": {
+      "onIsValid": "KBWRavenCreekCounterTop.OnIsValid",
+      "onCreate": "KBWRavenCreekCounterTop.OnCreate"
+     }
+    }
+   ],
+   "group": {
+    "id": "worldessentials.simonmd.countertop_marble",
+    "name": "Marble Counter Tops",
+    "translationKey": "IGUI_WESimon_countertop_group",
+    "level": 15
+   }
+  },
+  {
+   "id": "worldessentials.simonmd.countertop_babylon",
+   "allowSpriteReuse": true,
+   "translationKey": "IGUI_WESimon_countertop_babylon",
+   "displayName": "Babylon White Marble Counter Top",
+   "category": "Containers",
+   "subcategory": "Counter Tops",
+   "material": "Stone",
+   "materialTags": [
+    "Stone"
+   ],
+   "iconSprite": "KBWRavenCreekTops_448",
+   "placement": {
+    "kind": "object",
+    "requiresFloor": true
+   },
+   "tags": [
+    "simonmd",
+    "ravencreek",
+    "world-essentials",
+    "counter-top"
+   ],
+   "stages": [
+    {
+     "id": "built",
+     "geometry": {
+      "faces": {
+       "W": {
+        "layers": [
+         {
+          "rows": [
+           [
+            "KBWRavenCreekTops_448"
+           ]
+          ]
+         }
+        ]
+       },
+       "N": {
+        "layers": [
+         {
+          "rows": [
+           [
+            "KBWRavenCreekTops_449"
+           ]
+          ]
+         }
+        ]
+       },
+       "E": {
+        "layers": [
+         {
+          "rows": [
+           [
+            "KBWRavenCreekTops_450"
+           ]
+          ]
+         }
+        ]
+       },
+       "S": {
+        "layers": [
+         {
+          "rows": [
+           [
+            "KBWRavenCreekTops_451"
+           ]
+          ]
+         }
+        ]
+       }
+      }
+     },
+     "requirements": {
+      "inputs": [
+       {
+        "id": "tool_masons_trowel",
+        "role": "tool",
+        "mode": "keep",
+        "resourceType": "Item",
+        "tags": [
+         "base:masonstrowel"
+        ],
+        "amount": 1,
+        "flags": [
+         "Prop1",
+         "MayDegradeLight"
+        ]
+       },
+       {
+        "id": "mortar",
+        "role": "consumable",
+        "mode": "drain",
+        "resourceType": "Item",
+        "tags": [
+         "base:concrete"
+        ],
+        "amount": 1,
+        "flags": [
+         "DontRecordInput"
+        ]
+       },
+       {
+        "id": "source_material_1",
+        "role": "material",
+        "mode": "consume",
+        "resourceType": "Item",
+        "items": [
+         "Base.StoneBlock"
+        ],
+        "amount": 2
+       }
+      ],
+      "skills": {
+       "Masonry": 3
+      }
+     },
+     "construction": {
+      "time": 150,
+      "timedAction": "BuildWallNoTool",
+      "completionSound": "BuildWoodenStructureMedium",
+      "xp": {
+       "Masonry": 10
+      },
+      "category": "Masonry"
+     },
+     "object": {
+      "isThumpable": false,
+      "dismantable": false,
+      "canPassThrough": true,
+      "blockAllSquare": false
+     },
+     "callbacks": {
+      "onIsValid": "KBWRavenCreekCounterTop.OnIsValid",
+      "onCreate": "KBWRavenCreekCounterTop.OnCreate"
+     }
+    }
+   ],
+   "group": {
+    "id": "worldessentials.simonmd.countertop_marble",
+    "name": "Marble Counter Tops",
+    "translationKey": "IGUI_WESimon_countertop_group",
+    "level": 16
+   }
+  },
+  {
+   "id": "worldessentials.simonmd.countertop_bamboo",
+   "allowSpriteReuse": true,
+   "translationKey": "IGUI_WESimon_countertop_bamboo",
+   "displayName": "Bamboo Quartzite Counter Top",
+   "category": "Containers",
+   "subcategory": "Counter Tops",
+   "material": "Stone",
+   "materialTags": [
+    "Stone"
+   ],
+   "iconSprite": "KBWRavenCreekTops_480",
+   "placement": {
+    "kind": "object",
+    "requiresFloor": true
+   },
+   "tags": [
+    "simonmd",
+    "ravencreek",
+    "world-essentials",
+    "counter-top"
+   ],
+   "stages": [
+    {
+     "id": "built",
+     "geometry": {
+      "faces": {
+       "W": {
+        "layers": [
+         {
+          "rows": [
+           [
+            "KBWRavenCreekTops_480"
+           ]
+          ]
+         }
+        ]
+       },
+       "N": {
+        "layers": [
+         {
+          "rows": [
+           [
+            "KBWRavenCreekTops_481"
+           ]
+          ]
+         }
+        ]
+       },
+       "E": {
+        "layers": [
+         {
+          "rows": [
+           [
+            "KBWRavenCreekTops_482"
+           ]
+          ]
+         }
+        ]
+       },
+       "S": {
+        "layers": [
+         {
+          "rows": [
+           [
+            "KBWRavenCreekTops_483"
+           ]
+          ]
+         }
+        ]
+       }
+      }
+     },
+     "requirements": {
+      "inputs": [
+       {
+        "id": "tool_masons_trowel",
+        "role": "tool",
+        "mode": "keep",
+        "resourceType": "Item",
+        "tags": [
+         "base:masonstrowel"
+        ],
+        "amount": 1,
+        "flags": [
+         "Prop1",
+         "MayDegradeLight"
+        ]
+       },
+       {
+        "id": "mortar",
+        "role": "consumable",
+        "mode": "drain",
+        "resourceType": "Item",
+        "tags": [
+         "base:concrete"
+        ],
+        "amount": 1,
+        "flags": [
+         "DontRecordInput"
+        ]
+       },
+       {
+        "id": "source_material_1",
+        "role": "material",
+        "mode": "consume",
+        "resourceType": "Item",
+        "items": [
+         "Base.StoneBlock"
+        ],
+        "amount": 2
+       }
+      ],
+      "skills": {
+       "Masonry": 3
+      }
+     },
+     "construction": {
+      "time": 150,
+      "timedAction": "BuildWallNoTool",
+      "completionSound": "BuildWoodenStructureMedium",
+      "xp": {
+       "Masonry": 10
+      },
+      "category": "Masonry"
+     },
+     "object": {
+      "isThumpable": false,
+      "dismantable": false,
+      "canPassThrough": true,
+      "blockAllSquare": false
+     },
+     "callbacks": {
+      "onIsValid": "KBWRavenCreekCounterTop.OnIsValid",
+      "onCreate": "KBWRavenCreekCounterTop.OnCreate"
+     }
+    }
+   ],
+   "group": {
+    "id": "worldessentials.simonmd.countertop_marble",
+    "name": "Marble Counter Tops",
+    "translationKey": "IGUI_WESimon_countertop_group",
+    "level": 17
+   }
   }
  ]
 }

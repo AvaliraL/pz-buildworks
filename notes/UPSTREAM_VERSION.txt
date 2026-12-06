@@ -1,11 +1,27 @@
-upstream/ = untouched copy of World Essentials (Workshop 3733324672), installed update 2026-11-24
-            (Steam manifest 3524223825142291260). WE merged handoff-2026-11-23b and the older open items.
+upstream/ = untouched copy of World Essentials (Workshop 3733324672), installed update 2026-12-06
+            (Steam manifest 9064544845109447764, timeupdated 1796517999). Refreshed with
+            _refresh_upstream_keep_work.py 2026-12-06 (work/ was NOT reset).
+            Changed in the files we track (everything WE touched since 2026-11-25 elsewhere is untracked:
+            vehicle / pinkslip configs, Sandbox options, HeadAdmin client, safety jar, translations):
+            Woodwork XP removed from every poster: TikiTown 23_tikitown_furniture (walls_decoration_08_60 / _62) and
+            25_tikitown_bedroom (bedroom_01..04_61) and the Expansion's raven_07_simonmd_decor.json (7 posters).
+            raven_07 was also re-formatted by WE (indent 2, trailing CRLF). Now tracked too: Expansion
+            raven_07_simonmd_decor.json and KBWRavenCreek_CounterTops.lua (WE ships both, CounterTops.lua unchanged since 2026-11-24; our work/
+            copies are WE's file plus our change). WE merged none of the hand-off notes 78-131.
+upstream_2026-11-25/ = the previous snapshot (manifest 2635405308503461151): WE merged handoff-2026-11-24-takepinned-mp
+            (notes 76, 77) in its own form; work/ took WE's WorldEssentialsTakePinned.lua and
+            WorldEssentialsBuildworksPickup.lua. Still valid for WE's 2026-11-29 update (manifest 1330388030979122028):
+            we_update_check.py on 2026-11-30 found every tracked file unchanged, so no refresh then.
+            2026-11-30: the elevator (note 85) goes into the Expansion work copy as raven_10 (simonmd_elevators.py
+            export_to_expansion); WE's manifest.json and IG_UI.json there get one inserted line each.
+upstream_2026-11-24/ = the previous snapshot (manifest 3524223825142291260): WE merged handoff-2026-11-23b
+            and the older open items.
             Raven Creek went INTO Knox Buildworks Expansion (raven_02..09, pack, tiles, Lua), not as its own
             submod; our separate submod is held out of the export (export_repo.py HELD). WE rewrote Make Ice,
             Wall Screen placement, StageProperties and Pickup; work/ took WE's copies (we_sync WE_SUBMOD_OWNED).
             Now tracked too: base lua/client/WorldEssentialsTakePinned.lua (WE's adaptation of BC_TakePinned).
             Refreshed with _refresh_upstream_keep_work.py 2026-11-23 (work/ was NOT reset).
-upstream_2026-11-23/ = the previous snapshot (manifest 2380534916916018674).
+upstream_2026-11-23/ = the snapshot before that (manifest 2380534916916018674).
 upstream_2026-11-19/ = the one before (manifest 7628044029899949491).
 work/     = our working copy. Diff against upstream/ for hand-offs.
 upstream_2026-11-17/ = the previous snapshot (manifest 3980620932794181319; tracks the Expansion IG_UI.json and

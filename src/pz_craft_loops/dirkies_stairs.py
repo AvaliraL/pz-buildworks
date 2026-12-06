@@ -134,7 +134,11 @@ def _buildable(slug, display, material, ew, ns, pillar):
         "material": material,
         "materialTags": [material],
         "iconSprite": _sprite(ew[0]),
-        "placement": {"kind": "stairs"},
+        # requiresFloor false (user defect, 2026-11-30): Knox's Placement.validate otherwise demands a floor on
+        # the anchor square, so a flight can't sit straight above the one below (that square is the stairwell
+        # opening, which vanilla's stairs OnIsValid forbids a floor on). Vanilla ISWoodenStairs has no floor rule
+        # either (isFreeOrMidair). Knox still runs BuildRecipeCode.stairs.OnIsValid per tile.
+        "placement": {"kind": "stairs", "requiresFloor": False},
         "tags": ["community-tilepack", "dirkies", "stairs"],
         "stages": [
             {

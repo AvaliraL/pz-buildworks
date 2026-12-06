@@ -28,6 +28,7 @@ SRC_FILES = [
     "07_simonmd_decor.json",       # simonmd_furniture2.py (2026-11-17): speakers, cart, statues, figures, posters
     "08_simonmd_floor_wedges.json",  # simonmd_furniture2.py (2026-11-17): half-square floor overlays
     "09_simonmd_planters.json",      # simonmd_furniture2.py (2026-11-17): planter beds, boxes, plants, flowers
+    "10_simonmd_elevators.json",     # simonmd_elevators.py (2026-11-30): 2-wide elevator doors + the ride logic
 ]
 # 2026-11-15 (user): the submod covers all of Raven Creek's tiles (RCBucho + its Simon MD copy), and it
 # stays gated on Raven Creek: require=RavenCreek_B42 means it can't be enabled without it, so its
@@ -54,6 +55,12 @@ MODINFO = [
 # our own small tileset (gun rack copies without `solid`; simonmd_doors_furniture.py, 2026-11-16)
 import simonmd_doors_furniture as _sdf   # noqa: E402
 MODINFO += _sdf.modinfo_lines()
+# elevator doors: their own small tileset (8 copies of Simon MD's doors 48-51 / 56-59; simonmd_elevators.py)
+import simonmd_elevators as _sel   # noqa: E402
+MODINFO += _sel.modinfo_lines()
+# marble counter-top sets for other packs' counters (KBWRavenCreekTops, tiledef 8172; simonmd_countertops.py)
+import simonmd_countertops as _sct1   # noqa: E402
+MODINFO += _sct1.modinfo_lines()
 
 
 def main():
@@ -73,14 +80,22 @@ def main():
                                                                   os.path.join(mod_root, "common", "media")),
                                            _sdf.COPY_TILESET))
     _sdf.write_overlay_lua(os.path.join(mod42, "media", "lua", "server", "Items", _sdf.OVERLAY_LUA_NAME))
+    # elevator doors: json (SRC_DIR), tile copies, Lua (pair logic, link, ride, menu), menu texts
+    _sel.write_json()
+    out.append("  elevator tile copies: %d (%s)" % (_sel.write_assets(os.path.join(mod42, "media")), _sel.TILESET))
+    _sel.write_lua(os.path.join(mod42, "media", "lua"))
+    _sel.write_translations(tr_dir)
     # counter-top callbacks: shared, KBW resolves onIsValid / onCreate on both sides
     import simonmd_countertops as _sct
+    out.append("  counter-top set tiles: %d (%s)" % (_sct.write_assets(os.path.join(mod42, "media"), os.path.join(mod_root, "common", "media")), _sct.TOPS_TILESET))
     _sct.write_lua(os.path.join(mod42, "media", "lua", "shared", _sct.LUA_NAME))
     # raised table-top figures keep their height on load / pick-up (own copy of the Community fix)
     import simonmd_furniture2 as _sf2
     _sf2.write_tabletop_lua(os.path.join(mod42, "media", "lua", "shared", _sf2.TABLETOP_LUA_NAME))
     _sf2.write_placement_lua(os.path.join(mod42, "media", "lua", "shared", _sf2.PLACEMENT_LUA_NAME))
     _sf2.write_neon_link_lua(os.path.join(mod42, "media", "lua", "shared", _sf2.NEON_LINK_LUA_NAME))
+    import neon_placement as _np    # the shared neon validator Lua (identical copy in every submod with neon)
+    _np.write_lua(os.path.join(mod42, "media"))
     out.append("  depth matches: %s" % ", ".join("%d=%s (%.2f)" % (c, n, s) for c, (n, s) in sorted(_sdf.DEPTH_MATCH.items())))
 
     import name_tooltip_pass
@@ -92,6 +107,10 @@ def main():
         # reinforced containers: military-crate cost, capacity 100 (counter_variants.py; the
         # "reinforce" tag, as in the Community / TikiTown builders)
         import counter_variants
+        import neon_placement     # neon strips / signs: own wall check, not needToBeAgainstWall (2026-12)
+        n_neon = neon_placement.patch_buildables(kept)
+        if n_neon:
+            out.append("  neon placement validator on %d pieces in %s" % (n_neon, fn))
         n_rf = counter_variants.add_variants(kept)
         if n_rf:
             out.append("  reinforced variants added in %s: %d" % (fn, n_rf))
@@ -138,6 +157,19 @@ def main():
         we_sync.sync_to_we_work(mod_root, SUBMOD, out)
     except Exception as e:
         out.append("WARN: WE work sync failed: %r" % (e,))
+    # 2026-11-30 (user): the elevator ships in WE's Knox Buildworks Expansion (raven_10), where WE put Raven Creek
+    try:
+        _sel.export_to_expansion(mod42, out)
+    except Exception as e:
+        out.append("WARN: elevator export to the Expansion work copy failed: %r" % (e,))
+    try:
+        _sct.export_to_expansion(mod_root, out)
+    except Exception as e:
+        out.append("WARN: counter-top export to the Expansion work copy failed: %r" % (e,))
+    try:
+        _np.export_to_expansion(out)
+    except Exception as e:
+        out.append("WARN: neon export to the Expansion work copy failed: %r" % (e,))
     out.append("translations: %d names, %d tooltips" % (len(ig), len(tooltips)))
     open(LOG, "w", encoding="utf-8").write("\n".join(out) + "\n")
     print("done", len(built), "buildables,", len(manifest), "defs")

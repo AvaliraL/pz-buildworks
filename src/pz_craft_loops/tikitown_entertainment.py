@@ -55,9 +55,12 @@ _WALLOBJECT_SRC = (22, 28, 29, 30, 31)
 _WALLOBJECT_DROP = (b"MoveType", b"PickUpTool", b"PlaceTool")
 # Default bulb colour (user: GIRLS + 18+ pink, Ladies Legs orange), vanilla LightBulbPink /
 # LightBulbOrange ColorRed / Green / Blue.
-_PINK = (255, 20, 147)
-_ORANGE = (255, 128, 0)
-_LIGHT_COLOR = {22: _PINK, 30: _PINK, 31: _PINK, 29: _ORANGE}
+# note 125: lantern rule (brightest channel 255, weak channels down), the hue of each sign's lit art kept.
+_PINK = (255, 0, 130)        # was 255 / 20 / 147 (hue 328 kept)
+_ORANGE = (255, 90, 0)       # was 255 / 128 / 0; = the Orange Lantern
+_RED = (255, 0, 0)           # Cheeky (18 / 19); was the pack's 160 / 50 / 50; = the Red Lantern
+_REDLEGS = (255, 0, 30)      # Red Legs (23); was the pack's 160 / 50 / 50 (lit art hue 353)
+_LIGHT_COLOR = {22: _PINK, 30: _PINK, 31: _PINK, 29: _ORANGE, 18: _RED, 19: _RED, 23: _REDLEGS}
 # Ladies Legs: only one of its two tiles is a light (user); 28 becomes plain decoration.
 _NO_LIGHT_SRC = (28,)
 _LIGHT_KEYS = (b"lightswitch", b"LightRadius", b"lightR", b"lightG", b"lightB")
@@ -175,6 +178,13 @@ def build_document():
                    "N": _layers([[c(29 + MIRROR), c(28 + MIRROR)]])}, _neon_cost(2), NEON_CON, DECOR_OBJECT, WALL))
     out.append(_b("neon_girls", '"GIRLS" Neon Sign', neon[0], neon[1],
                   {"W": _layers([[c(31)], [c(30)]])}, _neon_cost(2), NEON_CON, DECOR_OBJECT, WALL))
+    # Emblem neon signs (note 123, withdrawn, none built): one wall square, high on the wall, both facings are their own
+    # sheared art (tikitown_xc3_neon.py), lit twins in KBWTikiTownEntertainment_on
+    import tikitown_xc3_neon as xc3
+    for s in xc3.SIGNS:
+        out.append(_b("neon_" + s, "%s Neon Sign" % xc3.SIGN_NAME[s], neon[0], neon[1],
+                      {"N": _layers([[xc3.sprite(s, "N")]]), "W": _layers([[xc3.sprite(s, "W")]])},
+                      _neon_cost(1), NEON_CON, DECOR_OBJECT, WALL))
     out.append(_b("bead_curtain", "Hanging Bead Curtain", "Decorations and Landscaping", "Curtains",
                   {"N": _layers([[_spr(45)]]), "W": _layers([[_spr(46)]])},
                   {"inputs": [_item(1, "Base.Twine", 3, drain=True), _item(2, "Base.Plank", 1)]},

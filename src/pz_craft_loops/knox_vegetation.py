@@ -322,6 +322,14 @@ def write_keys(bs):
     dst = os.path.join(WORK_EXP, IG_UI_REL)
     os.makedirs(os.path.dirname(dst), exist_ok=True)
     open(dst, "wb").write(out.encode("utf-8"))
+    # (2026-12-06) this rewrite starts from WE's installed file, so it dropped the elevator name key that
+    # build_simonmd_mod had inserted earlier in the same full build: put it back
+    try:
+        import simonmd_elevators as _sel
+        b = _sel.buildable()
+        _sel._insert_json_lines(dst, [(b["translationKey"], b["displayName"])])
+    except Exception as e:
+        print("WARN: elevator IG_UI key not re-inserted:", repr(e))
     json.dump(keys, open(os.path.join(OUT_DIR, "IG_UI_vegetation_EN.json"), "w", encoding="utf-8"), indent=1,
               ensure_ascii=False)
     return len(add), len(keys) - len(add)

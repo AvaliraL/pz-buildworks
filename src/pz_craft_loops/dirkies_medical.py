@@ -150,8 +150,8 @@ def _sink_versions():
         ("industrial_sink", "Large Industrial Sink", plumbed, base_req, base_con, 20, False),
         ("industrial_sink_reinforced", "Large Industrial Sink (Reinforced)", plumbed,
          crate["requirements"], crate["construction"], cv.CAPACITY, False),
-        ("industrial_sink_pump", "Large Industrial Sink (Hand Pump)", pump, pump_req, tank_con, 20, True),
-        ("industrial_sink_pump_reinforced", "Large Industrial Sink (Hand Pump, Reinforced)", pump,
+        ("industrial_sink_pump", "Large Industrial Sink (Well Water)", pump, pump_req, tank_con, 20, True),
+        ("industrial_sink_pump_reinforced", "Large Industrial Sink (Well Water, Reinforced)", pump,
          pump_reinf_req, tank_con, cv.CAPACITY, True),
     ]
     out = []

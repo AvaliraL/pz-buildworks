@@ -61,6 +61,22 @@ SRC_DEFS = [
     # seating + garage doors (community_addon_batch2.py; NOT yet tested in game)
     r"c:\Users\josep\Kiro\zomboid\communitytilepack\deliverables\74_community_dirkies_architecture.json",
     r"c:\Users\josep\Kiro\zomboid\communitytilepack\deliverables\75_community_tk_outdoor.json",
+    # Dirkies radiators: electric heaters (dirkies_radiators.py, electric_heating.py; NOT tested in game)
+    r"c:\Users\josep\Kiro\zomboid\communitytilepack\deliverables\76_community_dirkies_radiators.json",
+    # Dylan Diorama / Electronics / FutureRoom 4-11 / RandomFurniture01-04 on our own copies
+    # (dylan_more_sheets.py + dylan_more_data.py, KBWCommunityIceShell_320..; NOT tested in game)
+    r"c:\Users\josep\Kiro\zomboid\communitytilepack\deliverables\77_community_dylan_diorama.json",
+    r"c:\Users\josep\Kiro\zomboid\communitytilepack\deliverables\78_community_dylan_electronics.json",
+    r"c:\Users\josep\Kiro\zomboid\communitytilepack\deliverables\79_community_dylan_future_room_more.json",
+    r"c:\Users\josep\Kiro\zomboid\communitytilepack\deliverables\80_community_dylan_random_furniture.json",
+    # Dylan store sheets on our own tileset KBWCommunityStore (tiledef 8170; store_sheets.py + store_data.py):
+    # 81 neon beer sign + DarthGunStore shelf, 82 Bookies_Store (NOT tested in game)
+    r"c:\Users\josep\Kiro\zomboid\communitytilepack\deliverables\81_community_dylan_store_bar_gun.json",
+    r"c:\Users\josep\Kiro\zomboid\communitytilepack\deliverables\82_community_dylan_bookies_store.json",
+    # Dylan garden sheets (note 95; garden_sheets.py + the end of store_data.PIECES, same tileset): 83 plants and
+    # planters, 84 garden tools / decor / bicycles / wall pieces / low fences (NOT tested in game)
+    r"c:\Users\josep\Kiro\zomboid\communitytilepack\deliverables\83_community_dylan_garden_plants.json",
+    r"c:\Users\josep\Kiro\zomboid\communitytilepack\deliverables\84_community_dylan_garden_decor.json",
 ]
 OUT_ROOT = r"c:\Users\josep\Kiro\zomboid\communitytilepack\mod"
 
@@ -83,9 +99,12 @@ from kbw_tilepatch import (write_orange_couch_assets, write_sofaking_depth_overr
 from kbw_tilepatch import (write_iceshell_assets, ICESHELL_PACK, ICESHELL_TILEDEF_NAME,
                            ICESHELL_TILEDEF_ID)
 import we_dylan
+import store_data
+import store_assets
 import name_tooltip_pass
 import counter_variants
 CV_REPORT = {}
+NEON_REPORT = {}
 WE_DYLAN_REPORT = []
 FR_REPORT = []
 BT_REPORT = []
@@ -138,6 +157,7 @@ def write_mod(mod_id, mod_name, description):
         "tiledef=%s %d"%(ORANGE_COUCH_TILEDEF_NAME, ORANGE_COUCH_TILEDEF_ID),
         "pack=%s"%ICESHELL_PACK,                           # generated inert ice-machine shell (stage 1)
         "tiledef=%s %d"%(ICESHELL_TILEDEF_NAME, ICESHELL_TILEDEF_ID),
+    ] + store_data.MODINFO_LINES + [                       # Dylan store copies (note 92): pack=KBWCommunityStore, tiledef 8170
     ]
     open(os.path.join(base,"42","mod.info"),"w",encoding="utf-8").write("\n".join(mi)+"\n")
     # emit the TV patch .tiles into media/ (same dir layout as working tiledef mods)
@@ -151,6 +171,9 @@ def write_mod(mod_id, mod_name, description):
     write_sofaking_depth_override(os.path.join(base,"common","media"))
     # inert shell art (stage 1 of the two-stage ice machines and fridge / freezer tiers) + depth map
     write_iceshell_assets(_media, os.path.join(base,"common","media"), include_fridges=True)
+    # Dylan store copies (neon beer sign, DarthGunStore shelf, Bookies_Store; own tileset + lit tileset + depth)
+    # AFTER write_fears_assets (it creates common/media/tileGeometry.txt)
+    store_assets.write_store_assets(_media, os.path.join(base,"common","media"))
     # WE's isolated Dylan sheets (vendored; see we_dylan.py). After write_fears_assets, which
     # creates common/media/tileGeometry.txt that the WECommunity blocks are merged into.
     we_dylan.install_assets(_media, os.path.join(base,"common","media"))
@@ -159,6 +182,11 @@ def write_mod(mod_id, mod_name, description):
     write_removal_lua(os.path.join(_media, "lua", "shared", "KBWCommunity_TileFixes.lua"))
     # vanilla screen overlays for the pack's TVs (pack has no screen art)
     write_tv_screen_lua(os.path.join(_media, "lua", "shared", "KBWCommunity_TVScreens.lua"))
+    # optional-mod hook of the Dylan record player (Lifestyle: Hobbies; the Sapph's Cooking blender hook was removed)
+    import dylan_more_data as _dmd91
+    _dmd91.write_optional_lua(os.path.join(_media, "lua", "shared", _dmd91.OPTIONAL_LUA_NAME))
+    # fill overlays of the Black Desk Shelf Rack and the Lab Shelving (note 101)
+    _dmd91.write_overlay_lua(os.path.join(_media, "lua", "server", "Items", _dmd91.OVERLAY_LUA_NAME))
     # sledgehammer destroy for our builds (vanilla blocks d_/e_/f_ sprites)
     write_destroy_lua(os.path.join(_media, "lua", "client", "KBWCommunity_Destroyable.lua"))
     # viewscreen image cycle (frosted -> Earth -> Mars); shared so the timed action exists server-side
@@ -186,6 +214,8 @@ def write_mod(mod_id, mod_name, description):
     # gun rack fill overlays for our copies (66_community_dylan_gun_racks.json)
     from kbw_tilepatch import write_gunrack_overlay_lua, GUNRACK_LUA_NAME
     write_gunrack_overlay_lua(os.path.join(_media, "lua", "server", "Items", GUNRACK_LUA_NAME))
+    # store shelf fill overlays for our copies (81 / 82: Bookies_Store, DarthGunStore shelf + mirror)
+    store_assets.write_overlay_lua(os.path.join(_media, "lua", "server", "Items", store_data.LUA_NAME))
     # hand-pump sinks give clean water (clears vanilla's moved-sink marker; kbw_tilepatch.py)
     from kbw_tilepatch import write_pump_sink_water_lua, PUMP_WATER_LUA_NAME
     write_pump_sink_water_lua(os.path.join(_media, "lua", "server", PUMP_WATER_LUA_NAME))
@@ -195,6 +225,12 @@ def write_mod(mod_id, mod_name, description):
     import wallscreen_placement
     wallscreen_placement.write_lua(_media)
     write_ice_lua(_media)
+    # electric heating (vents + Dirkies radiators): the SAME KBWElectricHeat.lua as the TikiTown submod
+    import electric_heating
+    electric_heating.write_all(_media)
+    # neon signs next to counters / upper cabinets: the identical KBWNeonPlacement.lua in every submod with neon
+    import neon_placement
+    neon_placement.write_lua(_media)
     # ramp removal: WE's own server-side version since 2026-11-16 (we_sync.WE_RAMP_FILES, WE-owned);
     # our first client-only version (vehicle_ramps.write_ramp_remove_lua) is no longer shipped
     # workbench built-in tools + bench craft menu (bench_tools.py): HELD BACK from World Essentials
@@ -232,6 +268,9 @@ def write_mod(mod_id, mod_name, description):
         
         # reinforced counters: military-crate cost, capacity 100 (counter_variants.py)
         CV_REPORT[fname] = counter_variants.add_variants(d.get("buildables", []))
+        # neon signs: our own wall check instead of needToBeAgainstWall (neon_placement.py; NOT tested in game)
+        import neon_placement
+        NEON_REPORT[fname] = neon_placement.patch_buildables(d.get("buildables", []))
         # workbenches: runtime tool set + one-of-each-core-tool build cost (bench_tools.py)
         if not WE_HOLD_BACK_BENCH_TOOLS:
             _bt = bench_tools.apply_to_buildables(d.get("buildables", []))
@@ -324,6 +363,11 @@ def write_mod(mod_id, mod_name, description):
     # "Build first: <shell name>" instead of the raw previous-stage id (two-stage ice machines)
     from container_caps import previous_stage_names
     ig_ui.update(previous_stage_names(all_buildables))
+    # container types vanilla has no title string for (the Dylan Heavy Safe: "safe"), note 99
+    import container_titles
+    _ct = container_titles.missing_titles(all_buildables)
+    ig_ui.update(_ct)
+    WE_DYLAN_REPORT.append("container titles added: %s" % _ct)
     if not WE_HOLD_BACK_BENCH_TOOLS:
         ig_ui.update(bench_tools.TRANSLATIONS["IG_UI"])   # right-click "open <Category> crafting" labels
     # manifest
@@ -352,6 +396,7 @@ OUT.write("OFFICIAL mod: %s  (%d definition files)\n"%(b1,n1))
 OUT.write("\n".join(WE_DYLAN_REPORT) + "\n")
 OUT.write("name/tooltip pass: %d renames\n   %s\n" % (len(NT_REPORT), "\n   ".join(NT_REPORT)))
 OUT.write("reinforced counters added: %d %s\n" % (sum(CV_REPORT.values()), {k: v for k, v in CV_REPORT.items() if v}))
+OUT.write("neon placement validator: %d %s\n" % (sum(NEON_REPORT.values()), {k: v for k, v in NEON_REPORT.items() if v}))
 OUT.write("fridge / freezer tier units: %d\n   %s\n" % (len(FR_REPORT), "\n   ".join(FR_REPORT)))
 OUT.write("\n".join(ROT_REPORT) + "\n")
 OUT.write("bench tools on: %s\n" % BT_REPORT)

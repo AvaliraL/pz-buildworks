@@ -58,6 +58,10 @@ SRC_FILES = [
     "50_tikitown_tile_floors.json",       # tikitown_tile_floors.py
     "51_tikitown_commercial_glass_walls.json",   # tikitown_commercial_glass_walls.py
     "52_tikitown_lighting.json",          # tikitown_lighting.py
+    "53_tikitown_industry.json",          # tikitown_industry.py
+    "54_tikitown_railings.json",          # tterika_railings.py
+    "55_tikitown_railings_02.json",       # tikitown_railings_more.py
+    "56_tikitown_bar_counters.json",      # tikitown_bar_counters.py (furniture_02 bar counters + cladding)
 ]
 
 # WE merge 2026-11-10: the WE dev declined these pending a multiplayer review. Not built for WE
@@ -101,6 +105,11 @@ def main():
     # seating fixes for Drazion's broken bed data (tterika double bed) -- see kbw_tilepatch
     import sys as _sys
     _sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    # note 121: 52_tikitown_lighting.json must match the tile copies written below. It was left stale
+    # (old shared poles 16 / 17 + poleSprite) after the per-head pole copies 48+ were added, so the
+    # built lights never matched their sprite grids. Always regenerate it (fast, deterministic).
+    import tikitown_lighting as _tl_fresh
+    out.append("lighting definitions regenerated: " + _tl_fresh.regenerate())
     from kbw_tilepatch import write_seating_lua
     from kbw_tilepatch import TT_TILEPATCH_NAME as _TT_PATCH_NAME, TT_TILEPATCH_ID as _TT_PATCH_ID
     import tikitown_wall_overlays as _two
@@ -137,6 +146,11 @@ def main():
         import counter_variants
         _cv=counter_variants.add_variants(builds)
         if _cv: out.append("reinforced counters added in %s: %d" % (fn, _cv))
+        # neon signs: no needToBeAgainstWall (Knox refuses them next to counters / upper cabinets), our own
+        # wall check instead (neon_placement.py, 2026-12; NOT tested in game)
+        import neon_placement
+        _np=neon_placement.patch_buildables(builds)
+        if _np: out.append("neon placement validator on %d pieces in %s" % (_np, fn))
         per_file[fn]=len(builds)
         # dedup ids defensively (should be none across distinct sheets)
         kept=[]
@@ -182,6 +196,13 @@ def main():
     # ladders must hang on a wall (onIsValid used by 45_tikitown_ladders.json; ladders.py)
     from ladders import write_ladder_guard_lua, GUARD_LUA_TIKITOWN
     write_ladder_guard_lua(os.path.join(_lua, "shared", GUARD_LUA_TIKITOWN))
+    # electric wall vents (file 53): heat like a fireplace, power only (electric_heating.py, 2026-12)
+    # (identical file in the Community submod, which holds the radiators: write_all = union of both lists)
+    import electric_heating
+    electric_heating.write_all(os.path.join(mod42, "media"))
+    # neon signs next to counters / upper cabinets: the validator the neon definitions call (identical file in
+    # every submod with a neon piece; neon_placement.py)
+    neon_placement.write_lua(os.path.join(mod42, "media"))
     # wall overlays: our own copies of tiles 72-91 (overlay-only props) -- map tiles untouched
     from tikitown_wall_overlays import write_overlay_assets
     # corner / end-cap depth maps go to <mod>/common/media (the only place the game reads them)
@@ -196,8 +217,17 @@ def main():
     write_community_tilepatch(os.path.join(mod42, "media", TT_TILEPATCH_NAME + ".tiles"), tikitown_only=True)
     write_removal_lua(os.path.join(_lua, "shared", "KBWTikiTown_TileFixes.lua"), tikitown_only=True)
     import rotation_fix
-    _rot, _rot_rep = rotation_fix.build_offsets(all_built, rotation_fix.load_sheets())
+    _sheets = rotation_fix.load_sheets()
+    _rot, _rot_rep = rotation_fix.build_offsets(all_built, _sheets)
     rotation_fix.write_rotation_lua(os.path.join(_lua, "shared", "KBWTikiTown_Rotation.lua"), _rot)
+    # "Restore Window" (1 glass pane, Glassmaking 5) for our broken glass windows: window_restore.py
+    import window_restore
+    _wr_rep = window_restore.write_window_restore_lua(_lua, all_built, _sheets)
+    out.append("window restore: %(window_sprites)d window sprites, %(removed_states)d glass-removed states, "
+               "%(smashed_only_states)d broken-only states" % _wr_rep)
+    # light bulbs of the two-storey street / traffic lights, changeable from the ground: tikitown_lighting.py
+    import tikitown_lighting as _tl_bulbs
+    out.append("street light bulbs: %s" % _tl_bulbs.write_street_light_bulb_lua(_lua))
     out.append("rotation: fixed %d pieces (%d sprites), engine already rotates %d; skipped %s" % (
         _rot_rep["fixed"], len(_rot), _rot_rep["already"],
         {k: len(v) for k, v in _rot_rep["skipped"].items()}))

@@ -1535,9 +1535,6 @@
             "time": 100,
             "timedAction": "BuildWoodenStructureSmall",
             "completionSound": "BuildWoodenStructureSmall",
-            "xp": {
-              "Woodwork": 10
-            },
             "category": "Carpentry"
           },
           "object": {
@@ -3085,9 +3082,6 @@
             "time": 100,
             "timedAction": "BuildWoodenStructureSmall",
             "completionSound": "BuildWoodenStructureSmall",
-            "xp": {
-              "Woodwork": 10
-            },
             "category": "Carpentry"
           },
           "object": {
@@ -4635,9 +4629,6 @@
             "time": 100,
             "timedAction": "BuildWoodenStructureSmall",
             "completionSound": "BuildWoodenStructureSmall",
-            "xp": {
-              "Woodwork": 10
-            },
             "category": "Carpentry"
           },
           "object": {
@@ -6185,9 +6176,6 @@
             "time": 100,
             "timedAction": "BuildWoodenStructureSmall",
             "completionSound": "BuildWoodenStructureSmall",
-            "xp": {
-              "Woodwork": 10
-            },
             "category": "Carpentry"
           },
           "object": {

@@ -788,11 +788,14 @@ Everything since `handoff-2026-12-06c-poster-xp`: notes 134-166. Compare (this r
 Against your shipped files (also holds the 2026-12-06 hand-off, notes 78-133, which your 2026-12-16 update did not take):
 `https://github.com/AvaliraL/pz-buildworks/compare/we-baseline-2026-12-06b...handoff-2026-12-16-decor-dirkies-lights`.
 Your 2026-12-16 update (Steam manifest 8115914374083483276) changed none of the files we track, so the 2026-12-06 baseline still holds.
+**Addendum (tag `handoff-2026-12-16b-crossing-signals`, note 167):** Community file 89 renames Knox VE's two "Security Spotlight" pieces to
+Pedestrian Crossing Signal. Compare: `https://github.com/AvaliraL/pz-buildworks/compare/handoff-2026-12-16-decor-dirkies-lights...handoff-2026-12-16b-crossing-signals`.
 
 ### Summary by submod
 **Community**
 - NEW files 85 (Dirkies furniture_more + outdoor seating, notes 140, 145, 148), 86 (Dirkies interior walls and windows, 141, 148), 87 (rest of
-  Dylan's Block_Trasher, 142, 146, 149), 88 (Pole Position and Show Girls / Live Show neon signs, 164; LED Bar Floor Lights, 166).
+  Dylan's Block_Trasher, 142, 146, 149), 88 (Pole Position and Show Girls / Live Show neon signs, 164; LED Bar Floor Lights, 166), 89 (patches
+  only: Knox VE's "Security Spotlight" pieces named Pedestrian Crossing Signal, 167).
 - Reinforced TK trash cans and dumpsters (134: files 42 / 49, bases unchanged). Bug scan data fixes (136) across existing files.
 - NEW Lua `KBWCommunity_LightGroup.lua` (165: multi-tile lights switch as one), `KBWCommunity_ContainerEnforce.lua` (134, 139: bin capacity).
   (Note 136's `KBWCommunity_VariantDefaultLabel.lua` was withdrawn and is not shipped.) `KBWCommunityStore` grew (Block_Trasher copies, 142) and holds the 2 LED floor tilesets (166). NEW `DEPTH_furniture_more_ddd_01.png` (145),
@@ -828,7 +831,8 @@ Your 2026-12-16 update (Steam manifest 8115914374083483276) changed none of the 
 - Notes 158 / 162 (fish tank glass depth) are replaced by 166.
 
 ### Test status
-All pieces of notes 134-166 confirmed in game by the user in single player (test bundle, 2026-12-16). Not testable there: note 135's Lua
+All pieces of notes 134-166 confirmed in game by the user in single player (test bundle, 2026-12-16). Note 167 (names only): built and
+checked, not yet seen in game. Not testable there: note 135's Lua
 fixes (the bundle uses its own loader; they need your real World Essentials). Not tested on a server: electric heaters, elevator ride, street
 light bulbs, and the light group (165) for a second client.
 
@@ -1205,6 +1209,21 @@ JSON); builders NOT run yet. Not tested in game. Needs a full restart.
   + `windowGlass` onCreate, like the White Storefront Glass Wall), in the "Dirkies Glass Walls" card. Names per the user: End 1 (29 / 24),
   End 2 (27 / 26, was "Corner 1"), Middle (28 / 25), Single (31 / 30, was "Corner 2"). Same ids.
 - **Checks:** `_fix148_verify.py` (work copy + test bundle), 0 failures; `_lua_check.py` passes. Built and checked; NOT tested in game.
+
+### 167. Knox VE "Security Spotlight" pieces renamed: they are pedestrian crossing signals (Community, NEW file 89) (2026-12-16)
+- **Report (user):** "security spotlight and security spotlight 2 ... they arent security spotlights, they are walk / dont walk signs for sidewalk
+  crossings".
+- **Whose:** Knox Vanilla Expanded's (`kbw.vanillaexpanded.tiles.appliances_com_01_154` / `_158`, `lighting/outdoor.json`, Outdoor Lights),
+  named by its own keys `IGUI_KBWVE_Tiles_appliances_com_01_154 / _158`. Not ours, not yours. The art is vanilla's pedestrian signal head on its
+  bracket (`_walk_sign_view.png`).
+- **Fix (no Knox VE file touched, no Knox VE key shipped):** NEW `definitions/89_community_kbwve_names.json` in the Community submod (listed in
+  its `manifest.json`), a `patches`-only file (`kbwve_name_fixes.py`): each piece gets a translation key of ours, with
+  `IGUI_community_kbwve_appliances_com_01_154` = **Pedestrian Crossing Signal** and `..._158` = **Pedestrian Crossing Signal (2)** in the Community
+  `IG_UI.json`. Knox collects patches from every bundle before it loads definitions, so load order does not matter, and a patch for an id that
+  is not loaded does nothing (no Knox VE: no effect). Ids, recipes, sprites and category unchanged.
+- **For the KBW dev (FYI):** the real fix is the two values in Knox VE's `IG_UI.json`; once that is done, file 89 can go.
+- Checks: `_fix167_verify.py` (ids in the installed Knox VE, manifest entries, Knox's merge gives our key and name, stages unchanged, no Knox VE
+  key in our IG_UI; Community work copy and test bundle), `_we_collision_check.py`. Built and checked; NOT tested in game.
 
 ### 166. Fish Tank, crown moulding end, LED Bar Floor Lights; the theatre neon strips are back to yours (2026-12-16)
 - **Fish Tank (TikiTown file 57, `KBWTikiTownPolish` 36 / 37), confirmed in game.** The green triangle at the top of the glass (notes 158 / 162) is

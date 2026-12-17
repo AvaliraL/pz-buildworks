@@ -318,6 +318,13 @@ def write_mod(mod_id, mod_name, description):
             if g.get("translationKey") and g.get("name") and g["translationKey"] not in ig_ui:
                 ig_ui[g["translationKey"]]=g["name"]   # group card title
         all_buildables.extend(d["buildables"])
+    # Knox VE pieces with a wrong name (kbwve_name_fixes.py: the two "Security Spotlight" pieces are pedestrian crossing signals): a
+    # patches-only definition file + our translation keys
+    import kbwve_name_fixes
+    json.dump(kbwve_name_fixes.document(), open(os.path.join(defs_dir, kbwve_name_fixes.PATCH_FILE), "w", encoding="utf-8"),
+              indent=1, ensure_ascii=False)
+    manifest_defs.append("media/KnoxBuildworks/definitions/%s" % kbwve_name_fixes.PATCH_FILE)
+    ig_ui.update(kbwve_name_fixes.translations())
     # tiered 1-tile fridges / freezers built from the KBW VE refrigerators (align_appliance_costs)
     from align_appliance_costs import build_fridge_defs
     _fr, _fr_groups, _fr_tips, _fr_rep = build_fridge_defs()

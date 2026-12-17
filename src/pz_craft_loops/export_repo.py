@@ -94,6 +94,8 @@ SRC_SCRIPTS = [
     "led_floor_lights.py", "_led_floor_tex.py", "_round166_scan.py", "_floor_scrap_scan.py", "_neon_on_scan.py",
     "_crown_end_view.py", "_fishtank_px_view.py", "_fishtank_nw_view.py", "_fix166_verify.py", "_fix166b_check.py",
     "_fix166c_verify.py", "theatre_neon_copies.py", "_theatre_strip_gap.py", "_fix166d_verify.py",            # note 166
+    "_fix166e_check.py", "_fix166f_verify.py", "_strip_def_diff.py", "_handoff166_scope.py", "_inprogress_list.py",
+    "kbwve_name_fixes.py", "_walk_sign_view.py", "_fix167_verify.py",                                          # note 167
     "dirkies_fm_copies.py", "_fm_join_view.py", "_fm_alpha_view.py", "_deck_solve.py", "_dh_check.py", "_fix148_verify.py",  # note 148
 
 ]

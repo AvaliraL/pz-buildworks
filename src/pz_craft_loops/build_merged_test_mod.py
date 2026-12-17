@@ -1056,6 +1056,8 @@ def main():
              "source":"MERGED TEST - all TikiTown + Community deliverables; category=<pack> - <status>, subcategory=<generic type>.",
              "materialGroups":merged_groups,
              "buildables":merged}
+    import kbwve_name_fixes                         # Knox VE pieces renamed through patches (the Community submod ships the same)
+    out_doc["patches"] = kbwve_name_fixes.patches()
     out_fn="90_merged_test_all.json"
     json.dump(out_doc, open(os.path.join(defs_dir,out_fn),"w",encoding="utf-8"), indent=1, ensure_ascii=False)
     json.dump({"schemaVersion":1,"definitions":["media/KnoxBuildworks/definitions/%s"%out_fn]},
@@ -1092,6 +1094,7 @@ def main():
     from container_caps import previous_stage_names
     _prev_names = previous_stage_names(merged)
     _ig.update(_prev_names)
+    _ig.update(kbwve_name_fixes.translations())      # Knox VE pieces renamed through out_doc["patches"]
     print("build-first names: %d" % len(_prev_names))
     # container types vanilla has no title for (the Dylan Heavy Safe: "safe"), note 99
     import container_titles

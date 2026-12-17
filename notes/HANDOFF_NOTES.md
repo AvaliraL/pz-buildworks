@@ -782,6 +782,771 @@ Follow-up alone: https://github.com/AvaliraL/pz-buildworks/compare/we-baseline-2
   finishes (only a cancel stops it). **Confirmed in game** (user, 2026-11-18). The ice machines as a whole
   are now confirmed in game with Sapph's Cooking (single player).
 
+## Hand-off 2026-12-16 (tag `handoff-2026-12-16-decor-dirkies-lights`)
+Everything since `handoff-2026-12-06c-poster-xp`: notes 134-166. Compare (this round only):
+`https://github.com/AvaliraL/pz-buildworks/compare/handoff-2026-12-06c-poster-xp...handoff-2026-12-16-decor-dirkies-lights`.
+Against your shipped files (also holds the 2026-12-06 hand-off, notes 78-133, which your 2026-12-16 update did not take):
+`https://github.com/AvaliraL/pz-buildworks/compare/we-baseline-2026-12-06b...handoff-2026-12-16-decor-dirkies-lights`.
+Your 2026-12-16 update (Steam manifest 8115914374083483276) changed none of the files we track, so the 2026-12-06 baseline still holds.
+
+### Summary by submod
+**Community**
+- NEW files 85 (Dirkies furniture_more + outdoor seating, notes 140, 145, 148), 86 (Dirkies interior walls and windows, 141, 148), 87 (rest of
+  Dylan's Block_Trasher, 142, 146, 149), 88 (Pole Position and Show Girls / Live Show neon signs, 164; LED Bar Floor Lights, 166).
+- Reinforced TK trash cans and dumpsters (134: files 42 / 49, bases unchanged). Bug scan data fixes (136) across existing files.
+- NEW Lua `KBWCommunity_LightGroup.lua` (165: multi-tile lights switch as one), `KBWCommunity_ContainerEnforce.lua` (134, 139: bin capacity).
+  (Note 136's `KBWCommunity_VariantDefaultLabel.lua` was withdrawn and is not shipped.) `KBWCommunityStore` grew (Block_Trasher copies, 142) and holds the 2 LED floor tilesets (166). NEW `DEPTH_furniture_more_ddd_01.png` (145),
+  `DEPTH_KBWCommunityLEDFloor(_on).png` (166).
+
+**TikiTown**
+- NEW files 57 (decor batch: posters, wall art, trims, LED wall lights, black half walls, windows, fish tank, planters, trellises, OneLife
+  graffiti; 138, 143, 147, 151-163, 166), 58 (bins and dumpsters, raised floors, well spigot; 139), 59 (tterika mirrors, low tables, outdoor
+  seating, office blinds, window frame trim, windows; 144).
+- Newburbs trim (file 35): window / garage trim no longer replace the wall (156), End pieces on both walls (160), Orange Door Trim walk-through
+  (157, tile patch). NEW tilesets inside `kbwtikitown_walloverlays.tiles` (no mod.info change): `KBWTikiTownGlowWalls`, `KBWTikiTownExtras`,
+  `KBWTikiTownPolish` and `KBWTikiTownTrim` (the last two with their own `DEPTH_*.png`).
+- NEW Lua (139): `KBWCommunity_ContainerEnforce.lua` (bin capacity, same file as in Community) and `server/KBWCommunity_PumpSinkWater.lua`
+  (well spigot water).
+
+**Knox Buildworks Expansion (your files, work copy)**
+- NEW `11_escalator_railings.json` (137, 146, 147) + `DEPTH_WEKBWEscalatorRails.png`, IG_UI keys added.
+- NEW `99b_neon_strip_names.json` (patch, manifest line after `99_catalogue_finish.json`): your 7 LED bar floors renamed, one card, coloured
+  icons (164, 166). Your theatre neon strips are NOT touched (166).
+- NEW `KBWCommunityCornerTrim.lua` (135, corner-trim validator).
+
+**World Essentials base (WE-owned)**
+- `WorldEssentialsCommunityGrid.lua` (135: grid allowlist, so TableTop / TVScreens subscribe to `LoadGridsquare` again).
+
+### mod.info lines you need to add
+- Still from 2026-12-06 (not in your current mod.info): Community `pack=KBWCommunityStore` + `tiledef=kbwcommunity_store 8170`; Expansion
+  `pack=KBWRavenCreekElevator` + `tiledef=kbwravencreekelevator 8173`, `pack=KBWRavenCreekTops` + `tiledef=kbwravencreektops 8172`.
+- New in this hand-off: none (every new tileset lives in a tiles file that already has, or is listed above with, a tiledef line).
+
+### Superseded or withdrawn
+- Note 164's strip names / cards and the 12 Community theatre end caps: withdrawn (166).
+- Note 151's wall-art `MoveType WallObject` patch: withdrawn (155); wall art is an overlay with Remove.
+- Notes 158 / 162 (fish tank glass depth) are replaced by 166.
+
+### Test status
+All pieces of notes 134-166 confirmed in game by the user in single player (test bundle, 2026-12-16). Not testable there: note 135's Lua
+fixes (the bundle uses its own loader; they need your real World Essentials). Not tested on a server: electric heaters, elevator ride, street
+light bulbs, and the light group (165) for a second client.
+
+### 135. Bug scan fixes (Lua): WE grid allowlist, corner-trim validator in the Expansion, Raven Creek rotation (2026-12-12)
+Source: `BUG_SCAN_2026-12-12_C_lua.md` (C-1, C-2, C-3). Built and checked with lupa mocks (`next = nil`); NOT tested in game. Needs a full restart.
+
+**WE-owned file changed (flag to the WE dev): `World Essentials/42/media/lua/shared/WorldEssentialsCommunityGrid.lua`** (work copy only).
+
+- **C-1 (blocker): our extra sprites kept `KBWCommunity_TableTop.lua` and `KBWCommunity_TVScreens.lua` from subscribing to `LoadGridsquare`.**
+  - **Cause:** `G.register(key, names, fn)` returns false if ONE name is not in the fixed `allowed.tv` / `allowed.tabletop` lists
+    (lines 8-13) and then never subscribes. Our TableTop `SPRITES` has 157 names that are not on the list (IceShell, IceShellB,
+    Store, TVScreens 32-35), our TVScreens `SCREENS` has 4 (`KBWCommunityTVScreens_32..35`). In WE the load-time table-top height repair
+    and the TV screen restore therefore never ran, for the old pieces too. The test bundle has its own dispatcher, so it never showed.
+    The 12-06 text "only our SPRITES list grows" missed this coupling.
+  - **Fix (list approach, WE logic untouched):** one generated block is added in the Grid file, directly before `function G.register`,
+    between `-- BEGIN KBW additions` and `-- END KBW additions`: two more `for _,name in ipairs({...}) do allowed.<key>[name] = true end`
+    loops, one name per line (4 for `tv`, 157 for `tabletop`). WE's own two list lines and every other line are byte-identical to
+    upstream (checked: stripping the block gives WE's file exactly, CRLF kept).
+  - **Repeatable step:** `we_grid_allowlist.sync_grid_allowlist()`, called from `build_community_mod.py` right after
+    `sync_we_tabletop_sprites` and `sync_we_tv_screens` (it must run after them). It runs the two work-copy Lua files under lupa with a
+    recording stand-in for the Grid, so it takes the exact names `register()` receives (including the `WECommunity_*` aliases the TV file
+    adds at load), adds those WE's lists lack, rewrites the block on every run (idempotent), and then loads WE's real Grid with both files
+    and fails the build step if either `register` returns false. Future additions to `_TABLETOP_SPRITES` / `TT_TABLETOP_SPRITES` /
+    `TV_SCREEN_MAP` land in the allowlist on the next build.
+  - **Tracking:** the Grid file was already tracked (`upstream/World Essentials (base, our files only)/...WorldEssentialsCommunityGrid.lua`
+    is WE's file, same SHA1 as the installed one). Nothing new to track.
+  - **Mock result:** upstream Grid + our work files: no registration (the bug reproduced). Work Grid + our TableTop + TVScreens: both
+    register (tabletop 202 names, tv 26), exactly one `LoadGridsquare` subscription.
+  - **Open limit in WE's Grid logic (propose, not done):** `G.bySprite[name]` holds ONE key per sprite, and `KBWCommunityTVScreens_32..35`
+    are in BOTH lists (Dylan TVs: table-top height and screens). The last `register` wins (TableTop then TVScreens loads gives `tv`), so at
+    load only one of the two repairs runs for those 4 sprites. Build and pick-up hooks still handle both. Suggested change for the WE dev:
+    make `bySprite[name]` a list of keys (or run both slots), and optionally ignore unknown names in `register` instead of rejecting the
+    whole call, which would have made this bug impossible.
+- **C-2: 20 `raven_07` stages call `KBWCommunityCornerTrim.OnIsValid`, defined only in `WorldEssentialsBuildworksOverlayGuard.lua`, which
+  returns on line 1 unless `TikiTownKBW` or `KnoxCommunityTilepack` is active.** With the Expansion + `RavenCreek_B42` and neither submod
+  the callback did not exist (mock control: global is nil).
+  - **Fix:** new Expansion file `42/media/lua/shared/KBWCommunityCornerTrim.lua` (ours, new, not in upstream). Same code as the OverlayGuard
+    section (sliced out of `kbw_tilepatch._OVERLAY_GUARD_LUA`, the single source), plus a first line that returns when the global already
+    exists, so it is defined once. Same approach as `KBWNeonPlacement.lua` (note 96). WE's OverlayGuard is unchanged (it redefines the
+    same function when its submods are active; mocked in both load orders).
+  - **Repeatable step:** `corner_trim.export_to_expansion(out)` in `build_simonmd_mod.py`, next to the neon export.
+- **C-3: the 120 `KBWRavenCreek_*` rotation entries exist only in the bundle's `KBWCommunity_Rotation.lua`. They ARE needed in the Expansion.**
+  - **Evidence:** `rotation_fix.build_offsets` run over the Expansion work-copy definitions (319 buildables) with the Expansion's own
+    `kbwravencreek*.tiles` gives 100 sprites that need face offsets (50 pieces fixed; 17 more already rotate through the engine's own grouping;
+    17 are not moveable). WE's installed `kbwravencreek.tiles` has a native `N/E/S/Woffset` on 0 of those 100 sprites. All 100 equal the
+    bundle's entries (the other 20 of the 120 belong to pieces only the held Raven Creek submod builds). So without them those pieces cannot be
+    rotated when placed from the inventory. Not changing Facing / definitions.
+  - **Fix:** new Expansion file `42/media/lua/shared/KBWRavenCreek_Rotation.lua` (ours, new), 100 entries, same apply logic as the Community
+    Rotation file but without the `ISMoveableSpriteProps.new` wrap (only used for MoveType overrides, none here). Different file name on
+    purpose: the same path in two mods loads only once.
+  - **Repeatable step:** `rotation_fix.export_to_expansion(out)` in `build_simonmd_mod.py`, after the neon exports (it reads the Expansion
+    work copy's definitions and tiles, so it follows any change to them).
+- **Files the build / export must carry (work/ to `we/`):**
+  - `work/World Essentials (base, our files only)/42/media/lua/shared/WorldEssentialsCommunityGrid.lua` (WE-OWNED, modified, via `build_community_mod.py`)
+  - `work/World Essentials - Knox Buildworks Expansion (our files only)/42/media/lua/shared/KBWCommunityCornerTrim.lua` (new)
+  - `work/World Essentials - Knox Buildworks Expansion (our files only)/42/media/lua/shared/KBWRavenCreek_Rotation.lua` (new)
+  - Nothing newly tracked in `upstream/`.
+- **Generators / tests:** `we_grid_allowlist.py`, `corner_trim.py` (new); `rotation_fix.py` (`export_to_expansion`, `placement_wrap` option, default output
+  unchanged); `build_community_mod.py`, `build_simonmd_mod.py` (call sites); test `_scanC_fix135_test.py` (generates into a temp dir).
+
+### 136. Bug scan fixes (data): poster XP, crate capacity, trowel tag, variant labels, locker facing, lamp lights, IsMoveAble (2026-12-12)
+Source: `BUG_SCAN_2026-12-12.md` items 4-10. Standalone generators re-run and the results read back (tile props via `kbw_tilepatch._parse`,
+JSON); builders NOT run yet. Not tested in game. Needs a full restart.
+- **4. Squid poster XP.** `strip_poster_xp` only looked at `stage.construction`; `blackwood_props.py` writes `construction` at the top level of the
+  buildable. The pass now strips both places (`name_tooltip_pass.py`). Subcategory stays "Posters". Dry run over every deliverable / work
+  definition: this poster is the only new catch.
+- **5. Wooden Crate** (`community.dirkies.containers.industry_ddd_01_9`, file 74): `community_addon_batch2.py` now sets `crate` / 60 (the tile's own)
+  instead of the transpiler's `smallcrate` / 25. Its Reinforced sibling is made by `counter_variants` at build time (capacity 100, unchanged).
+- **6. Hedges** (file 51): the tool was the non-existent tag `base:trowel` (or a hammer). Now the same tool as Knox VE's Tall Hedge
+  (`kbw.vanillaexpanded.vegetation.hedges.vegetation_ornamental_01_1`, user 2026-12-12): tag `base:digplow` (shovel / trowel-type
+  digging tools), flags `Prop1`, `MayDegradeLight`; the hammer is no longer accepted. Materials unchanged (`emit_obs04_hedges.py`).
+- **7. Variant labels** (file 53): `IGUI_KBW_Variant_PunchingBag_Red / Black`, `..._ExerciseBall_Pink / Blue / Yellow` = "Red", "Black", "Pink",
+  "Blue", "Yellow". `name_tooltip_pass.variant_label_texts()` (table `VARIANT_LABELS`, any other variant `labelKey` falls back to its last word) is
+  merged into IG_UI by `build_community_mod.py` and `build_merged_test_mod.py`.
+  **Duplicate "Default" fix (user, test bundle):** Knox's picker (`Catalog.lua`, `PlanningCatalog.lua`) always adds the base as `IGUI_KBW_DefaultVariant`
+  ("Default") and cannot label it per piece, so the first-colour variant (`red` / `pink`, same sprite as the base) listed the colour twice. `emit_drf02_misc.py`
+  (generator of file 53, deliverable is generated) no longer emits those two variants: Punching Bag = Default (red) + Black; Exercise Ball = Default (pink) +
+  Blue + Yellow. Ids and costs of the rest unchanged. Scan of all deliverables for a variant whose stage geometry equals the base: only these two.
+  **Default label fix (user, 2026-12-14): the base should read "Red" / "Pink", not "Default".** New client Lua
+  `KBWCommunity_VariantDefaultLabel.lua` (Community submod, ours; NOT WE-owned, so `we_sync` carries it; generator `variant_default_label.py`,
+  mapping `name_tooltip_pass.DEFAULT_VARIANT_KEYS` = punching bag -> `IGUI_KBW_Variant_PunchingBag_Red`, exercise ball -> `..._ExerciseBall_Pink`,
+  kept in the Lua only, no new JSON field). It wraps, once each (flag on the class), at load and again at `OnGameStart`:
+  `KBWCatalog:refreshVariantMaterialControls` (calls the original, then rewrites ISComboBox option 1: B42 `addOption` stores a plain string in
+  `combo.options[1]`, `addOptionWithData` a table with `.text`; both are handled) and `KBWPlanningCatalog:refreshOptionChoices` (sets
+  `variantOptions[1].__kbwDefaultLabel`). The piece is found by `Groups.resolveDefinition(selected, rawStage)` then by `selected.id`. Everything is in
+  pcall / type checks; if Knox changes, the stock "Default" stays. The `_Red` / `_Pink` texts are used again (`variant_label_texts` writes them
+  into IG_UI when the piece is built). Picker now: Punching Bag = Red + Black; Exercise Ball = Pink + Blue + Yellow.
+  Test: `_variant_default_label_test.py` (lupa, Knox method bodies copied verbatim). Builders: `build_community_mod.py` (+ `build_merged_test_mod.py`).
+  **WITHDRAWN (user, 2026-12-14): no extra Lua for labels; keep Knox's "Default".** `variant_default_label.ENABLED = False`: the Lua is not written
+  and stale copies are deleted (bundle, WE work copy). Final picker: Punching Bag = Default (red) + Black; Exercise Ball = Default (pink) + Blue +
+  Yellow (confirmed in game: no colour twice). The `_Red` / `_Pink` IG_UI texts may remain; unused, harmless.
+- **8. Green Military Locker 148** (Facing S): `attachedW` -> `attachedN` in `simonmd_doors_furniture._copy_props` (149 stays attachedW). In WE's
+  `kbwravencreek.tiles`, `neon_placement.export_tiles_to_expansion` (new pure core `port_tiles`, `PROP_FIXES`) now also ports this one tile's
+  Facing / attached props and logs it.
+- **9. Lamps.** Tsargate Replica Lamp (110 / 206) light 90/200/255 -> 0/170/255 (weakest channel subtracted and rescaled: same hue, lantern rule).
+  Disco Ball (302): explicit `lightR 0`, so 0/198/255 (the lit art is cyan-blue: hue 150-240, mean 85/182/230; warm white would not match it).
+  Lamp lit art NOT changed: the 37 "fringe" px are identical in the lit and unlit tile (2 differ); they are the pack's stone / ring texture,
+  not grey panel blends like the lanterns, so recolouring would damage the art. The light port now takes any light tile (and adds a channel WE
+  lacks), not only the neon strips.
+  **Unlit art, second round (user, in game, 2026-12-14: "our fix is far worse for the unlit form. The original was almost right, the angle was
+  just slightly off, and it needed to be a bit darker. Now you've angled it the wrong direction and expanded it significantly").**
+  REJECTED: the first fix (2026-12-13) of `_gate_platform_fix`: glow pixels recentred on the stone's median plus 164 px of stone filled inside the
+  cut horizon along two 2:1 back edges rising to an apex near row 114. That fill and its geometry are REMOVED from the generator (a copy lives only in
+  `tsargate_options_preview.py` as panel 4). Cause of the original complaint, in `gate_off_art`: the platform top's blue glow (brightest right under
+  the ring) became plain luminance grey, patch mean 126 vs 103 for the pedestal's own stone (front / side faces), and the cut horizon (rows 93-123)
+  leaves a flat top edge at row 124 across the patch (517 px).
+  Now `GATE_UNLIT_STYLE` in `simonmd_doors_furniture.py` picks the unlit art (lit sprite untouched, pair still aligned, bottom row 170 both):
+  0 = original (glow -> grey, flat edge); **1 = darker only (DEFAULT)**: the patch's mean luminance set to the stone's mean (102.6), its own variation
+  kept at half (`GATE_TEXTURE_K` 0.5; std 31.6 -> 15.7), tint of the stone, 517 px recoloured, none added or removed; 2 = 1 + tilt A: the flat edge
+  descends to the right, +-2 rows over its width (6 px removed, 6 added from the patch's own texture); 3 = tilt B: same, rising to the right.
+  The direction of the correct tilt was guessed wrong once, so it is not known: the first fix raised the middle (left half rose to the right, right
+  half fell), A is the opposite on the left half, B on the right half.
+  **Chosen (user, 2026-12-14): option 2** (`GATE_UNLIT_STYLE = 2`), with the edge smoothed: it is now the exact line `124 + slope * (x - xc)`
+  (slope 1/8), rows below it solid and the row it crosses at partial alpha (its covered share), so the integer steps are gone.
+  Composite of all options (6x and 1x on wood): `zomboid/simonmd/_tsargate_options.png` (script `pz_craft_loops/tsargate_options_preview.py`).
+  Art reaches the game through `KBWRavenCreek.pack` (tiles 110 / 206 only; the build is deterministic, the
+  rest of the pack is byte-identical). The Expansion work copy has NO `KBWRavenCreek.pack` (it uses WE's own file, identical to ours before this
+  fix) and no port step exists for it: the dev must take the rebuilt pack (or a small `copy2` step like the Tops / Elevator packs is added).
+  Builder: `build_simonmd_mod.py` (then `build_merged_test_mod.py`, `we_sync.py`).
+- **10. IsMoveAble.** Dirkies nightstands 37 / 38 (`d_furniture_bedroom_01..05`): the pack omits it on the E / W facings only; added by
+  `_PATCH_GROUPS` (add-only). Side effect: map-placed E / W nightstands can be picked up like the S / N ones. Stacked Storage Boxes
+  (`KBWCommunityStore_38 / 39`): `store_assets.tile_props` kind `tt` now has `IsMoveAble` (note 103 reason).
+- **Files:** `variant_default_label.py` (new), `_variant_default_label_test.py` (new), `name_tooltip_pass.py`, `community_addon_batch2.py` (re-run: file 74), `emit_obs04_hedges.py` (re-run: file 51), `blackwood_props.py`
+  (re-run: file 68, unchanged), `build_community_mod.py`, `build_merged_test_mod.py`, `simonmd_doors_furniture.py`, `neon_placement.py`,
+  `kbw_tilepatch.py`, `store_assets.py`.
+- **Builders to run:** `build_community_mod.py`, `build_simonmd_mod.py` (Expansion tiles port), `build_tikitown_mod.py` (patch tiles), `build_merged_test_mod.py`, then `we_sync.py`.
+- **Test status (user, in game, 2026-12-14):** all of 136 CONFIRMED in the test bundle (crate, hedges, locker, Tsargate / Disco Ball
+  lights, smoothed Tsargate edge, nightstands, storage boxes).
+
+### 137. Escalator glass railings (Knox Buildworks Expansion, NEW file 11) (2026-12-14)
+- **What:** vanilla's glass escalator rails (`fixtures_escalators_01_16`-`45`, `WallNTrans` / `WallWTrans` map tiles) were not buildable;
+  Knox VE builds only the escalator stairs ("Elevator Stairs"). New `definitions/11_escalator_railings.json` in the Expansion (generator
+  `escalator_railings.py`): **Escalator Glass Railing (Back)** (`worldessentials.kbw.escalator_rail_back`) and **(Front)**
+  (`..._front`), category Stairs / Metal Stairs, beside the Elevator Stairs. Each is one buildable with both facings (N = stairs along x,
+  W = stairs along y), 6 / 5 rail tiles including the 2 upper-floor pieces.
+- **Layout** taken from vanilla's Muldraugh mall escalators (lotpack scan, `_escalator_map_scan.py`): the back rail runs on the row /
+  column north / west of the stairs, the front rail on the one south / east; the bottom end cap sits one square past the bottom stair;
+  the two top pieces are on z+1, one over the stair top and one on the landing. Anchor = the bottom end cap; z+1 via the second geometry
+  layer (`"z": 1`). Preview against the VE stairs: `pz_craft_loops/_escalator_preview.png`.
+- **Placement:** `kind: wall`, `requiresFloor: false`. Knox's per-cell `hasWallSupport` still applies to wall-type sprites, so the two
+  upper pieces need a floor on their square or the square north / west of it on the upper level.
+- **Recipe** (on the level of the VE Elevator Stairs, same magazine `TheFamilyHandyman_StairsFences`, MetalWelding 5): welding mask,
+  screwdriver, 2 small sheet metal, 3 metal bars / pipes, 2 glass panels, 4 screws, blowtorch 5, welding rods 3; time 300, XP 40.
+- **Keys:** `IGUI_WEKBW_escalator_rail_back / _front` added to the Expansion's `IG_UI.json` (WE-owned file, lines added only).
+- **Test status:** built and checked; NOT tested in game. `In Progress` in the test bundle.
+
+### 138. TikiTown decor batch: posters, trim, LED lights, black half wall, windows, fish tank, planters (TikiTown, NEW file 57) (2026-12-14)
+- **What:** `definitions/57_tikitown_decor_batch.json` (62 pieces, generator `tikitown_decor_batch.py`), all on Drazion's pack tiles
+  except the glowing half wall. Coverage checked first against every definition we ship, your installed Expansion and Knox core / VE.
+  - **Already yours:** `tikitown_wall_decoration_06` is built by your Expansion (`20_tikitown.json`, 0-47 and 52-63). Only 48-51
+    (Framed Tree Landscape, 2 wide) are left and the 2-wide pieces of that sheet are held back, so nothing new from 06.
+    Your Ren & Stimpy (05: 29 / 30) is not duplicated.
+  - **Posters (25, subcategory Posters, no construction XP):** your wall-art model (overlay on the host wall, isProp, plank + nails +
+    cotton fabric). `tikitown_wall_decoration_05` 11/12, 13/14, 15/26, 24/25, 32-47, 56-63 and Fancy Cat 48-51 (2 wide);
+    `tikitown_walls_decoration_09` 6/7, 8/9, 12-19, Chinese Landscape 20-23 (2 wide), PA License Plate 28/29. Facing S = north wall,
+    Facing E / W = west wall; 2-wide order from a composite (`_tiki_batch/compose.png`).
+  - **Trim (12):** `tikitown_trim_01` (all but tile 24): Tan Stone, Gray Stone and Black Base Trim (run, corner, end) and White Crown
+    Moulding (run 4 / 5, corner 7, end bracket 6), the Newburbs trim model (file 35) incl. the corner validator.
+  - **LED wall lights (4):** `tikitown_whatthefun_01` 44-47 (north) / 49-52 (west), green, blue, purple, red, the pack's own light
+    colours (radius 12, no lit art), the TikiTown wall-lamp model (native light switch, file 52 recipe and magazine).
+  - **Black Half Wall (2):** whatthefun 0-3 as a normal half wall (corner 2, pillar 3), plus **Black Half Wall (Green Glow)** on OUR
+    copies of 0 / 1 (new tileset `KBWTikiTownGlowWalls` in `kbwtikitown_walloverlays.tiles`, tiledef 8179, already in your mod.info)
+    with a soft green light 90/255/60, radius 3, and IsMoveAble (a light outside a map room needs it), built as a native light switch.
+    Map-placed half walls are untouched. No corner / pillar for the glow version. Cost adds 2 electric wire, a green bulb, a
+    screwdriver, Electricity 2.
+  - **Windows (15):** panes into a window frame (Knox VE window model, `needWindowFrame`, Fine Woodworking magazine).
+    `tikitown_windows_01`: Brown Round, Small Slit (locked, unbreakable per the pack), 3 tall arched / paned panes (north only) and
+    their 3 cream frames 19-21 (window-frame walls, north only), Brown Double, White Double-Hung. `tikitown_windows_02`: three 2-wide
+    windows (0-3, 16-19, 32-35) and two full-height Old Style windows (48 / 49, 56 / 57). Open / broken / glass-removed states use the
+    tiles' own offsets.
+  - **props-05:** Toilet Roll Holder (10 W / 11 N, on a wall, walk-through; added 2026-12-14), Fish Tank (8 S / 9 W) and 3 window planters (49-54) on the same "Window Planters" card as the Dirkies ones
+    (levels 5-7; the card id is the Community one, so both submods share it).
+- **Tile coverage note:** `tikitown_windows_01` / `_02` panes are true windows in a separate frame, so the note-120 cut-flag patch
+  does not apply to them.
+- **Test status:** built and checked (pack props asserted by the generator); NOT tested in game. `In Progress` in the test bundle.
+- **Copy tileset renamed before shipping:** the glow wall copies live in `KBWTikiTownExtras` (indexes 0 / 1), shared with note 139.
+
+### 139. TikiTown bins and dumpsters, raised floor pieces, well-water spigot (TikiTown, NEW file 58, 2 shared Lua) (2026-12-14)
+- **What:** `definitions/58_tikitown_bins_raised_floors.json` (30 pieces + 16 Reinforced added at build = 46; generator
+  `tikitown_decor_batch.py`, `build_document2`).
+  - **Already built:** `tt_newburbs_details_01` 16-47 (the angled pole flags) are file 32 "Newburbs Flag 1-8", in your submod.
+  - **Bins (`trashcontainers_tterika_01`, pack tiles):** Blue / Black / Brown Wheelie Bin (4 facings each, 0-11), 8 dumpsters
+    (24-55, 2 tiles, flat and ribbed lids, the TK dumpsters' face layout), 4 garbage bins (56-59) and the Grey Restaurant Garbage Bin
+    (60 / 61). Not built: 12-15 (no art), 16-23 (wrecked bins). Containers rule: each has a Reinforced version (100). Capacity as
+    the TK bases: cans 30, dumpsters 40 per tile, set by the same onCreate callback (note 134). New opt-in tag `bin-capacity` in
+    `counter_variants.py` (base + Reinforced get the callback, the Reinforced keeps the base's build time). Cost: the TK cans' (metal,
+    halved for the base by the metal rule).
+  - **Raised floor pieces (`tt_flooring_raised_02_ddd_add`, pack tiles, attachedFloor, nothing solid):** 13 pieces, walk-through
+    props: black / metal / wooden platform steps, dark and concrete edges (run, corner, small corner, end, stepped), and two 2-wide
+    concrete steps (8 + 10 / 9 + 11, 32 + 34 / 33 + 35, order from a composite). Concrete = mason's trowel + 1 use of a concrete
+    bucket per tile; metal = sheet metal + screws; wood = planks + nails.
+  - **Outdoor Water Spigot (Well Water):** our copies of details 52 / 53 (`KBWTikiTownExtras` 2 / 3) with the hand-pump sinks' water
+    (999999 + waterPiped), Knox well (`"well": true`), the Large Water Tank cost, against a wall, walk-through.
+- **Shared Lua, now in the TikiTown submod too (byte-identical to the Community copies, so either submod alone works):**
+  `lua/shared/KBWCommunity_ContainerEnforce.lua` (bin capacity callback) and `lua/server/KBWCommunity_PumpSinkWater.lua` (clean
+  water; its sprite list now also names the spigot copies, so the Community copy changes too). The collision check reports the
+  second as "also in Community": intended, keep both copies identical.
+- **Test status:** built and checked (`_container_enforce_test.py`, `_lua_check.py` pass); NOT tested in game. `In Progress`.
+
+### 140. Dirkies furniture_more + outdoor seating (Community, NEW file 85, tile patch additions) (2026-12-14)
+- **What:** `definitions/85_community_dirkies_furniture_more.json` (28 pieces, generator `dirkies_furniture_more.py`), pack tiles,
+  everything on `furniture_more_ddd_01` and `furniture_seating_outdoor_ddd_01` (nothing built them before):
+  7 beds (Black Slat Single / Double, Wooden Single x2, Dark Wood Double, Wooden Double, Green Bunk Bed), 5 Dining Tables and 5 Large
+  Dining Tables (2 wide), 5 Dining Chairs (4 facings), Large Deluxe Bathtub and two Fancy Toilets (Knox VE's Deluxe Bathtub / Fancy
+  Toilet recipes, plumbed), Red Striped Deck Chair (upright and reclined) and Garden Armchair.
+- **Pack data fixes in our Community patch (`kbwcommunity_tvpatch.patch.tiles`; they also apply to map-placed copies):**
+  every bed model was "Swikea Bed" and every 2-tile table "Large Dark Table", so one facing's sprite grid held up to four beds at the
+  same positions, and most bed SpriteGridPos were transposed or scrambled. Each bed model and table colour gets its own GroupName,
+  and every bed tile gets the SpriteGridPos / Facing of the layout read from composites (`_bed_solve.py`, renders in
+  `pz_craft_loops/_tiki_batch/`). Bath tiles 4-7 (N / W) get the water of 0-3 (100, waterPiped).
+- **Not checked:** the outdoor chairs have no Facing in the pack; their facing is read from the art.
+- **Test status:** built; every face rendered from the JSON and checked by eye. NOT tested in game. `In Progress`.
+- **Not linked (user, 2026-12-14):** `fixtures_windows_ddd_01` / `flooring_raised_02_ddd` are the same art as the TikiTown sheets of
+  notes 138 / 139; only the TikiTown versions are built for now.
+
+### 141. Dirkies interior walls + fixtures_windows_ddd_02 (Community, NEW file 86) (2026-12-14)
+- **What:** `definitions/86_community_dirkies_walls_windows.json` (59 pieces, generator `dirkies_walls_windows.py`), pack tiles.
+  - `walls_interior_house_ddd_01`, all 10 wall types (standard 2x4 blocks: wall W / N, corner, pillar; window W / N, door frame
+    W / N): wall, wall with window, door frame, corner and pillar each, one card per type (TikiTown file 21 model and cost).
+  - `fixtures_windows_ddd_02`: White Storefront Glass Wall (+ pillar) and Tall Grid Window Wall (glass walls as file 51, with the
+    windowGlass onCreate); White and Chrome Double-Hung Windows and four Paneled Storefront Window panes (into a window frame).
+- **Not checked:** the paneled panes (24-31) have no wall flag and their pairing (end, middle, two corners) is read from the art;
+  they use `ignoreWindowShape`.
+- **Test status:** built and checked; NOT tested in game. `In Progress`.
+
+### 142. Rest of Dylan's Block_Trasher (Community, NEW file 87, 32 more KBWCommunityStore copies) and two TikiTown trellises (file 57) (2026-12-14)
+- **Block_Trasher (a Blockbuster spoof):** already built and NOT rebuilt: 0-7 large shelf (file 54), 48-55 counters and 60-63 shelf
+  (file 41), on your WECommunity_* copies; their fill overlays (8-15, 56-59) are the pack's own `WorldFiller_dylan.lua`.
+  The new tiles are not in your WECommunity map, so they go on OUR copies in `KBWCommunityStore` (tiledef 8170, already in your
+  mod.info; indexes 192-223 appended, nothing earlier moves), built by `store_data.py` / `store_sheets.py` like files 81 / 82:
+  BLOCKTRASHER Wall Sign (3 wide, 16-21) and Wall Letters (3 wide, 32-37), small BLOCKTRASHER sign (22 / 23), "All You Can Watch"
+  (2 wide, 26-29), "Newest Releases" (30 / 31), all walk-through wall pieces; "Buy Ten" Standing Sign (38 / 39), walk-through;
+  Block Trasher Display Rack (24 / 25) and Blue Store Rack (4 wide, 40-47), shelves 20 per tile with Reinforced versions. The racks'
+  fill overlays (vanilla `food_01` / `food_02`, as the pack registers them) are added to our `KBWCommunity_StoreOverlays.lua`.
+  Joins from composites (`_tiki_batch/bt_comp.png`). The large shelf's N / W tiles (4-7) have no fill art in the pack.
+- **Trellises (TikiTown props-05 62 / 63; user: two separate pieces):** our copies in `KBWTikiTownExtras` 4-7 (62 and 63, each with a
+  whole-tile mirror for the other wall; WallOverlay dropped so each is its own object). **Vine Trellis Ladder** (62): ladder flag +
+  `BlocksPlacement` + `forceFade` like our ladders, `KBWLadderGuard.OnIsValid` (needs a wall), walk-through. **Small Trellis** (63):
+  against a wall, walk-through. One "Garden Trellises" card.
+- **Test status:** built and checked; NOT tested in game. `In Progress`.
+
+### 143. OneLife graffiti (TikiTown file 57, generated art) (2026-12-14)
+- **What:** your two server-branding images (`media/ui/ServerBranding/OneLife_LoadingEmblem.png`, `OneLife_ServerIcon_source.png`)
+  as spray-painted wall overlays: **OneLife Emblem Graffiti** and **OneLife Heart and Knife Graffiti**, both wall directions, centred
+  about 2/3 up the wall (128 of 192 px), 58 px square on the wall plane, sheared to the wall. Art generated by
+  `tikitown_decor_batch.graffiti_art` into `KBWTikiTownExtras` 8-11 (vanilla graffiti props: WallOverlay + attachedW / N).
+  Knox VE's graffiti model: overlay on a wall, 2 uses of `Base.SprayPaint`, no skill, no XP. Preview `_tiki_batch/graffiti_preview.png`.
+- **Centring (user, 2026-12-14: the north-wall versions sat too far east):** each image is now placed by its visual weight
+  (alpha centroid) on the centre of the wall square (x 32.5 on a W wall, 92.5 on a N wall, measured on a vanilla wall tile).
+- **Placement note:** they sit in the TikiTown submod (its copy tileset already has a tiledef); move them if you'd rather have them
+  in the base or the Expansion.
+- **Test status:** built; NOT tested in game. `In Progress`.
+
+### 144. TikiTown tterika batch: mirrors, low tables, outdoor seating, office blinds, window frame trim, windows (TikiTown, NEW file 59) (2026-12-14)
+- **What:** `definitions/59_tikitown_tterika_batch.json` (62 pieces + 4 Reinforced = 66, generator `tterika_batch.py`), pack tiles.
+  The BuildingCraft Erika addon has no Erika version of any of these sheets (checked), so pieces come from the tile data.
+  - **Already yours, not rebuilt:** every curtain of `fixtures_windows_curtains_tterika_02` (its other 44 tiles are the closed state)
+    and the Wooden / Fancy coffee and side tables of `furniture_tables_low_tterika_01`.
+  - **Low tables (rest of the sheet):** Light / Black / White / Brown Coffee and Side Tables, Fancy Dark / Dark Oak / Black Coffee
+    Tables, a TV Bench in every colour (15), 4 TV Units (shelves 20, Reinforced versions). Your coffee / side table recipes, and
+    they join your "TikiTown Coffee Table" / "TikiTown Side Table" cards.
+  - **Outdoor seating (`furniture_seating_outdoor_tterika_01`, all):** Fancy Dark / Blue / Dark Oak Outdoor Benches, Red / Yellow /
+    Green Beach Chairs, Picnic Table (2x2), Green Plastic Garden Chair.
+  - **Mirrors (`walls_decoration_mirrors_tterika_01`, all 10):** wall overlays on W / N walls (the pack's E / S facing tiles), plank +
+    glass pane.
+  - **Office Blinds (`fixtures_windows_curtains_tterika_03`, 4 colours):** your curtain model and recipe.
+  - **Window Frame Trim (`fixtures_windows_frames_tterika_01`, 6 colours):** wall overlays.
+  - **Windows (`fixtures_windows_tterika_01`, 4):** White Half-Tiled, Brown Tiled, Brown / Black Sliding, into a window frame.
+- Every multi-tile face rendered from the JSON (`_tiki_batch/tterika_final.png`).
+- **Test status:** built and checked; NOT tested in game. `In Progress`.
+- **Tooltip fix (user, 2026-12-14):** the Office Blinds showed the Hanging Bead Curtain's doorway text, because the tooltip pass gave
+  every piece in subcategory "Curtains" that text. Now the bead curtain keeps it, blinds get `Tooltip_KBWCB_WindowBlinds` ("Blinds that
+  hang over a window. Open or close them for privacy."), other curtains `Tooltip_KBWCB_WindowCurtain`. New keys in `Tooltip.json`.
+
+### 145. Dirkies beds and bathtub: depth seams fixed (Community, NEW depth override, file 85 unchanged) (2026-12-14)
+- **Report (user, in game):** the double beds show seams when zoomed out, the Dark Wood Double Bed also when zoomed in; the single
+  beds have a seam too; the 2-wide pieces a bit less.
+- **Cause:** the pack's `DEPTH_furniture_more_ddd_01.png` cells have the right outlines but their depth doesn't continue across the
+  tile joins (measured with `_depth_seam85.py`: p95 depth step at the join 50-79 on the Dark Wood Double Bed, 98 on the bathtub N,
+  63 on the Wooden Double S; tile 91 had 1914 art pixels with no depth at all). A per-tile offset couldn't fix it (still p95 30-55),
+  because the cell shapes themselves disagree.
+- **Fix:** `dirkies_furniture_depth.py` rebuilds the depth of every bed and bathtub tile (tiles 0-7, 64-119) from one box per
+  piece face over its whole footprint, with the box height picked to best match the art outline. The other tiles of the sheet keep
+  the pack's depth. The dining tables are not touched (the pack assigns them vanilla depth cells).
+  - Written to `common/media/depthmaps/DEPTH_furniture_more_ddd_01.png` in the Community submod (same mechanism as the
+    `DEPTH_d_location_sofaking.png` override we already ship). It replaces the pack's file of the same name when our submod loads after CommunityTilePack.
+  - Result: join step p95 2 (one depth unit) on every bed and bath face, 0 art pixels without depth.
+- **Not fixed (art):** some join pixels in the pack art are see-through (up to 164 px on the Black Slat Double Bed, 74 on the single).
+  If a thin seam remains in game, it's the art; the fix would be tile copies in `KBWCommunityIceShell` with the joins closed.
+- **New file for WE:** `work/World Essentials - Community Buildworks/common/media/depthmaps/DEPTH_furniture_more_ddd_01.png`.
+- **Test status:** built and checked; NOT tested in game.
+
+### 146. Fixes after the in-game check (2026-12-14): Block_Trasher movie overlays, escalator rail placement, Wall Bin is a trash can, two-storey trellis
+- **Block_Trasher movie overlays (Community, `KBWCommunity_StoreOverlays.lua`, `KBWCommunityStore` 224-235 appended).** Report: "the movie
+  overlays dont seem to be applying to any of the containers". Cause: the movie fill overlays belong to the shelves you already build on
+  your copies (large shelf `Block_Trasher_0-3`, file 54; shelf `60-63`, file 41). The pack registers them on `Block_Trasher_*`
+  (`WorldFiller_dylan.lua`), which never matches a `WECommunity_Block_Trasher_*` object, and nothing registered them on your names.
+  Now registered on `WECommunity_Block_Trasher_0-3` (overlays 8-15) and `_60-63` (56-59), as the pack pairs them, with the overlay art
+  copied to `KBWCommunityStore_224`-`235` (append-only; no copy index moved, file 87 still ends at 223). The two file-87 racks keep the
+  pack's vanilla food overlays (`food_01_*` / `food_02_*`); not changed. Overlays are drawn with the shelf's own depth cell (yours).
+- **Escalator glass railings (Expansion file 11).** Placement is now `{"kind": "object", "requiresFloor": false}`, the same as our TikiTown
+  stair railings (files 54 / 55, cloned from VE's stair railings). With `kind: wall` the two upper pieces needed wall support / a floor on
+  the upper level. Geometry, cost and object flags unchanged (not hoppable: glass).
+- **Wall Bin (Reinforced) is a trash can (Community file 42, `KBWCommunityIceShell` 68 / 69).** Report: "works as a container, but not a
+  trash bin". Vanilla's Remove All button (`LootWindow/Handlers/RemoveAll.lua`) and the `emptyTrash` command check only the sprite
+  property `IsTrashCan`, and `trashcontainers_01_32` / `_33` don't have it. The piece now uses our copies of those two tiles (vanilla
+  art, vanilla props + `IsTrashCan` + `container=bin`, vanilla depth cells), at the free slots 68 / 69 between the pump sinks and the
+  decor copies. Vanilla's tiles and Knox VE's decorative Wall Bin are untouched. On a server Remove All also needs `TrashDeleteAll`.
+- **Vine Trellis Ladder is one two-storey piece (TikiTown file 57).** User: the small trellis lines up with the top of the tall one and
+  should be placed on top of it as one item. `worldessentials.tikitown.props05_trellis_ladder` ("Vine Trellis Ladder (2 Storey)") now has
+  two layers per face: the ladder tile on z, the small trellis on z+1 (N: `KBWTikiTownExtras_4` + `_7`, W: `_5` + `_6`). The separate
+  `props05_trellis_small` piece and the "Garden Trellises" group are removed (never shipped). Cost = both former pieces (6 planks, 8 nails,
+  dirt bag 4 uses), time 250, XP 25. The upper tile has no ladder flag, so the climb still ends one floor up. Pick-up / dismantle of both
+  parts go through your `WorldEssentialsBuildworksMultiPart.lua` (kind object, `worldessentials.tikitown.` ids).
+  - **Correction after the in-game check (user, 2026-12-14: upper part swapped and on the wrong side of the tile):** the small
+    trellis continues the ladder from the square BEHIND the wall one level up. N face: `KBWTikiTownExtras_6` (63 as drawn) on the north
+    neighbour (layer `"y": -1`); W face: `_7` (63 mirrored) on the west neighbour (`"x": -1`). Checked by render (`_trellis_stack2.py`).
+    Climbing still ends one floor up, stepping off onto that square (the trellis top is walk-through).
+  - **Ladder guard (`KBWCommunity_LadderGuard.lua` / `KBWTikiTown_LadderGuard.lua`, ours, generated by `ladders.py`, identical code):**
+    `OnIsValid` now returns true for a tile with `dz > 0`, so only the ground tile needs its wall. Single-tile ladders are unaffected.
+- **Checks:** `_fix145b_verify.py` (work copy + test bundle: overlay rows, tile props of 68 / 69, definitions, guard in every copy), 0
+  failures; `_we_collision_check.py`, `_lua_check.py`, `_container_enforce_test.py` pass. Built and checked; NOT tested in game.
+
+### 147. LED wall lights centred; escalator rails no longer drawn under the floor (TikiTown file 57, Expansion file 11) (2026-12-14)
+- **LED wall lights (TikiTown, `KBWTikiTownExtras` 12-19 appended).** Report: the four LED lights sit off-centre. The pack art's
+  alpha centroid was x 88-96 on the north wall (centre 92) and 17-34 on the west wall (centre 32.5). Our copies move each light
+  along its own wall plane (west wall dy = -dx/2, north wall dy = +dx/2), so it keeps its height and is centred (now 92.0-92.1 /
+  32.9). Props are the pack tiles' unchanged; the north ones get the wall preset depth from their `attachedN` flag (the west
+  ones have no attach flag, as the pack). The four Green / Blue / Purple / Red LED Wall Light pieces now use the copies; ids and
+  costs unchanged. Map-placed pack lights untouched.
+- **Escalator glass railings (Expansion file 11, NEW second tileset `WEKBWEscalatorRails` inside `kbwravencreekelevator.tiles`,
+  tiledef 8173, so no new mod.info line).** Report: floors draw over the rails. Vanilla draws the rails with the cells of
+  16 / 24 / 32 / 40. Measured (`_esc_floor_check.py`): the upper-floor pieces 17 and 36 have 16-22 % of their art FARTHER than
+  their own level's floor plane (up to 79-92 depth steps), 37 / 44 / 45 4-5 %, so any floor on that level wins (the vanilla mall
+  has no floor there). The 22 rail tiles are now our copies: vanilla art and props, depth = vanilla's cell with each art pixel
+  clamped to at most the floor plane, 2 steps nearer (`DEPTH_WEKBWEscalatorRails.png`, in the Expansion's `common/media/depthmaps`);
+  26 art pixels of tile 25 that had no depth now have it. Pixels already in front of the floor keep vanilla's value. Map-placed
+  vanilla escalators are untouched. Written by `escalator_railings.py` (through `simonmd_elevators.write_assets`, which now writes
+  both tilesets into the elevator's tiles file and pack).
+  - **Placement over a stairwell (user, in game 2026-12-14: the upper part needed a floor):** Knox's `Placement.validate` runs
+    `hasWallSupport` (a floor on the square, or a wall below) on every tile whose sprite type is a wall, whatever the placement
+    kind, and `WallNTrans` / `WallWTrans` make a wall type. Vanilla's stair railings block their edge with `collideN` / `collideW`
+    and are no wall type. Our rail copies now do the same (`WallNTrans` -> `collideN`, `WallWTrans` -> `collideW`, `wall` dropped;
+    not hoppable), so no floor or wall is needed above. Built and checked; NOT tested in game.
+  - **New / changed files for WE:** `kbwravencreekelevator.tiles` and `texturepacks/KBWRavenCreekElevator.pack` (now also the rail
+    copies), NEW `common/media/depthmaps/DEPTH_WEKBWEscalatorRails.png`, `11_escalator_railings.json` (sprites now the copies).
+- **Checks:** `_fix147_verify.py` (both work copies + test bundle: tile props, no rail pixel behind its floor plane, no art without
+  depth, definitions use the copies, LED centroids), 0 failures; `_lua_check.py` passes. Built and checked; NOT tested in game.
+
+### 148. Dirkies in-game round (files 85 / 86): re-cut beds / bath / 2-wide tables, 2-tile deck chair, double-hung depth, wall-type paneled storefront windows (2026-12-14)
+- **Confirmed in game (user, test bundle):** all dining chairs, the garden armchair, the 1-tile tables, both fancy toilets, the tall grid
+  window wall, and every standard wall piece of the 10 wall types (wall, window, door frame, corner, pillar).
+- **Beds, Large Deluxe Bathtub, 2-wide dining tables: NEW copies `KBWCommunityIceShellB_88`-`171` (generator `dirkies_fm_copies.py`).**
+  Report: the beds still had seams after note 145, the N / S bathtub had a seam, the 2-wide tables a "texture issue in the middle".
+  Cause (`_fm_join_view.py`): the pack's tiles overlap. Each double bed's tiles both draw 2,400-7,000 px of the same screen area, the
+  tables ~950 px (their semi-transparent floor shadow), and each tile is sorted on its own square, so in game the shared pixels fight
+  (one tile's shadow or anti-aliased rim drawn over the other's art). There were also 1-40 px holes on the joins (the bath's green line).
+  A depth map can't fix that, so the art is re-cut per piece face: the tiles are composited as the placement ghost draws them, the holes
+  on the joins are closed (only within 3 px of a cut line or tile frame edge, so gaps that belong to the art, e.g. between the slats,
+  stay), and every pixel is given to ONE tile, the square under the surface it shows (the box geometry of note 145). Result: 0 px drawn
+  twice, 0 join holes, every art pixel has depth (box geometry under the new art, capped 2 steps in front of the floor so floor shadows
+  show). Props: the pack's, with the Community patch for these tiles (bed groups / grid, table groups, bath water). File 85 now uses the
+  copies; ids, names and costs unchanged. Map-placed pack furniture untouched (note 145's depth override still applies to it).
+  Note: the game lights each square separately, so a big piece can still show a soft brightness change where two squares meet under
+  uneven light; the cut now follows the square line instead of the tile frame.
+- **Red Striped Deck Chair: one 2-tile piece.** Report: the chair and the "reclined" one are the two ends of one object. Now
+  `community.dirkies.furniture_more.deck_chair` "Red Striped Deck Chair (2 Tile)", 4 facings (layout from renders, `_deck_solve.py`);
+  `deck_lounger` removed (never shipped). Cost: planks and nails doubled.
+- **Double-hung windows (White / Chrome): NEW copies `KBWCommunityIceShellB_176`-`191`.** Report: wrong on a north wall. The pack's
+  `tileDepthTextureAssignments.txt` gives every tile of 8-23 vanilla's WEST window depth (`fixtures_windows_01_0`), the north ones
+  included, and flags the N open tiles `attachedW`. The copies keep the whole block in order (closed / open / smashed / glass removed,
+  so the state offsets still work), with vanilla's window depth of their own edge and `attachedN` on the north tiles.
+- **Paneled Storefront Windows: standalone wall-type windows** (the storefront glass wall model: a wall that provides its window frame
+  + `windowGlass` onCreate, like the White Storefront Glass Wall), in the "Dirkies Glass Walls" card. Names per the user: End 1 (29 / 24),
+  End 2 (27 / 26, was "Corner 1"), Middle (28 / 25), Single (31 / 30, was "Corner 2"). Same ids.
+- **Checks:** `_fix148_verify.py` (work copy + test bundle), 0 failures; `_lua_check.py` passes. Built and checked; NOT tested in game.
+
+### 166. Fish Tank, crown moulding end, LED Bar Floor Lights; the theatre neon strips are back to yours (2026-12-16)
+- **Fish Tank (TikiTown file 57, `KBWTikiTownPolish` 36 / 37), confirmed in game.** The green triangle at the top of the glass (notes 158 / 162) is
+  gone. The glass that reaches over the squares behind the tank is drawn before those squares' table or floor, and that table's far edge is stored
+  at the farthest depth (255), so it lost the depth test against the glass and the floor showed through. No depth value can fix that. The glass
+  pixels over the squares behind (NW, N, NE of the tank on a Surface-34 table) are removed; the frame, gravel and plants stay, the glass over
+  its own table still tints (`tt_polish_copies._behind_glass_mask`). `LightRadius` 1 -> 3 on the two copies (the pack's 1 lit only its own
+  square). A table under a light is lit as one flat square: that is how the engine lights objects, accepted as is.
+- **White Crown Moulding, End (TikiTown file 57, `KBWTikiTownTrim` 18 / 19), confirmed in game.** The end cap is built over the open end of the
+  last run and both sat on the same wall-plane depth, so they z-fought (a hatched strip at the join). The crown end now sits 4 steps nearer
+  (`tt_trim_depth.END_CAP_EXTRA_BIAS`). The base trim ends are unchanged.
+- **NEW: 7 LED Bar Floor Lights (Community file 88), confirmed in game.** Vanilla's bar floor tiles (`recreational_01` 88-94) are not lights:
+  their art is one grey tile, the colour is on `recreational_01_on_88..94`, and the tiles have no `HasLightOnSprite` and a dim colour (several
+  without `lightR`, so the engine makes them room switches). **Cyan / Green / Yellow / Red / Magenta / Blue / White LED Bar Floor Light** (Floors >
+  Illuminated Floors, card "LED Bar Floor Lights") are working lights on our copies:
+  - NEW tilesets `KBWCommunityLEDFloor` (grey, off) and `KBWCommunityLEDFloor_on` (vanilla's coloured art, at the same index), added as tilesets
+    3 / 4 to `kbwcommunity_store.tiles` and their art to `KBWCommunityStore.pack` (so no new mod.info line beyond the 12-06 `kbwcommunity_store`
+    one). NEW depth maps `DEPTH_KBWCommunityLEDFloor.png` / `_on.png` (the floor plane). Generator `led_floor_lights.py`.
+  - Props: `lightswitch`, `HasLightOnSprite`, light colour = the matching vanilla bulb (`LightBulbCyan` 0/255/255 ...; the first build used the art's
+    mean colour and looked white), `LightRadius` 4, `IsMoveAble` (so it switches outdoors), `MoveType FloorRug`, `CanScrap` + `Material Electric`.
+  - Built as a light lying on the floor (`kind object` + `nativeObject lightSwitch`; a Knox `kind floor` is a plain floor object and can't be a
+    light). Recipe: screwdriver, 1 wire, 2 electronics scrap, the bulb of its colour; Electricity 3. Icon = the lit tile.
+- **Your 7 LED Bar Floors (Expansion `05_floors.json`), confirmed in game:** `99b_neon_strip_names.json` also gives them `iconSprite`
+  `recreational_01_on_<i>`, so the build menu shows the coloured tile instead of the grey one.
+- **Theatre neon strips: all our changes reverted (user: "lets revert our changes to the theatre neon strips and leave them untouched").** This
+  supersedes the strip part of note 164: `99b_neon_strip_names.json` no longer touches your 24 strips (no names, no cards), your `IG_UI.json` has
+  your strip names again and none of the 6 strip card keys, and the 12 Community **... Neon Strip End Cap** pieces are withdrawn (file 88 now
+  holds the 5 signs and the 7 floor lights). The outdoor switch lift and strip link that were added to `KBWCommunity_LightGroup.lua` during this
+  round are taken out again: it is note 165's file.
+- **Floors (user decision):** floors are not made disassemblable. Building a floor already replaces the floor under it, so a player who wants
+  to scrap one lays a Wood Floor over it and disassembles that.
+- Checks on the final build: `_fix166e_check.py` (floor light colours, recipes), `_fix166f_verify.py` (strips back to yours, no end caps, no copy
+  tileset, Lua = note 165), `_light_group_test.py` (lupa, `next` removed), `_lua_check.py`, `_we_collision_check.py`: 0 failures. (The round's
+  intermediate checks `_fix166_verify` / `_fix166b_check` / `_fix166c_verify` / `_fix166d_verify` test states that were replaced later.)
+  Confirmed in game in single player (test bundle).
+
+### 165. Multi-tile lights switch as one (Community, NEW `KBWCommunity_LightGroup.lua`) (2026-12-14)
+- **Report (user, in game):** "unlike our neon strips, the pole position light doesnt turn on all at once, each part must be turned on individually".
+- **Cause:** a light built from several tiles is several `IsoLightSwitch` objects (Pole Position: 16 over 8 squares and 2 storeys; the Show Girls /
+  Live Show signs: 2). Vanilla links the tiles of one light only through the sprite grid (`SpriteGridPos`), which 12 of Pole Position's 16 tiles
+  do not have, and Knox builds each tile as its own object. Our Simon MD strips link by colour and square (`KBWRavenCreek_NeonLink.lua`), which
+  does not reach the second storey.
+- **Fix (NEW shared file `media/lua/shared/KBWCommunity_LightGroup.lua`, generated by `light_group.py`, Community submod + test bundle):** Knox
+  stamps every tile of one build with the same `modData.KBW.groupId` and `partCount`. `ISToggleLightAction:complete` is wrapped once (vanilla's
+  action runs first): when the light switched belongs to a build with one of our ids (`community.`, `tikitown.`, `worldessentials.`) and more than
+  one part, every other light switch with the same `groupId` (searched 9 squares around and one storey up / down, stopping at `partCount`) is set
+  to the same state with the engine's `toggle()`, which reaches every client as vanilla's does. Single lights, other builds and other mods' pieces
+  are untouched. Covers the 5 signs of note 164 and any later multi-tile light of ours. Pieces already built keep working (the ids are in their
+  modData since the build).
+- **For WE:** one new file in the Community submod, no change to your files. Kahlua-safe (no `next`, `goto`, `//`, bitwise, `load`, `debug`).
+- Checks: `_light_group_test.py` (lupa, `next` removed; 16-tile sign over 2 storeys on and off, 2-tile sign, other builds / single parts / non-ours
+  untouched, original action still runs, wrapped once), `_lua_check.py` pass. Tested against mocks; NOT tested in game, not on a server.
+
+### 164. Vanilla neon: proper names + colour cards for WE's neon strips; Community end caps and neon signs (2026-12-14)
+- **Request (user):** the vanilla "Neon Light" tile `location_entertainment_theatre_01_140` and its sheet were not fully implemented; "fix the WE version
+  as well ... giving them proper names", build the end caps and the signs in Community, check the strips for the counter issue.
+- **What vanilla has / who builds it** (`_vanilla_neon_scan.py`, `_kve_neon_scan.py`, `_vanilla_neon_shapes.py`):
+  - `location_entertainment_theatre_01` 136-279: neon STRIPS along the edge of a square, 6 colours (red 136, orange 160, blue 184, green 208,
+    pink 232, white 256), each 3 blocks of 8: LOW (floor level: 4 straight edges + 4 corners), END CAPS (dots at the 4 corners, low + high),
+    HIGH (top of the wall, `FasciaEdge`). **Your Expansion** builds the strips as 24 pieces "Neon Light - Style 18..41" (`06_furniture.json`,
+    light switches). **Knox VE** builds them too ("Neon Light 1..24", wall overlays) and the W / E corner caps; nobody builds the N / S corner caps.
+  - Neon Open (`lighting_outdoor_01` 42-47) and Diner Neon (`location_restaurant_diner_01` 48-55): Knox VE builds both; not duplicated.
+  - `signs_one-off_lights_01` 0-31 (Pole Position, Show Girls / Live Show pink and blue): built by nobody.
+- **For you (Knox Expansion work copy, your files):**
+  - NEW `definitions/99b_neon_strip_names.json`, a `patches` file (`displayName` + `group`) listed in `manifest.json` right after
+    `99_catalogue_finish.json` (one line). The 24 strips get proper names and one card per colour (as note 69, which had been withdrawn, now
+    with names): "Red Neon Strip (Low)", "Red Neon Strip Corner (Low)", "Red Neon Strip (High)", "Red Neon Strip Corner (High)" (levels 1-4),
+    the same for Orange / Blue / Green / Pink / White; cards "Red Neon Strips" ... (`worldessentials.family.decorations_and_landscaping_neon_signs_
+    <colour>_neon_strips`). The 18 BuildingCraft lights stay in your "Neon Light" card.
+  - `Translate/EN/IG_UI.json`: the 24 `IGUI_WEKBW_location_entertainment_theatre_01_*` values replaced with those names, 6 card keys
+    `IGUI_WEKBW_neon_strips_<colour>_group` added; your layout kept. Ids, recipes, sprites unchanged.
+  - **Counter check:** your strips are `kind: object` with no `needToBeAgainstWall`, and their tiles have neither `solidtrans` nor
+    `BlocksPlacement`, so Knox's against-wall branch and "solid placement blocked" never run: a counter or upper cabinet on the square does not
+    refuse them. No change. From the code only, NOT tested in game (the test bundle runs without your Expansion).
+- **Also in `99b_neon_strip_names.json` (user: "rename and recard like we did with the others"): your 7 light-up bar floor tiles** (`05_floors.json`,
+  vanilla `recreational_01` 88-94, Floors / Illuminated Floors). They were "Bar - Style 1 - Glow Floor 1" ... "Bar - Style 5 - Glow Floor 1" (no card)
+  and "Bar - Style 6 / 7" (card "Bar"). Now **Cyan / Green / Yellow / Red / Magenta / Blue / White LED Bar Floor** (colour = each tile's own
+  `lightR/G/B`), all in one card **LED Bar Floors** (`worldessentials.family.floors_illuminated_floors_led_bar_floors`, levels 1-7), names in your
+  `IG_UI.json` (7 values replaced, 1 card key added). Category, recipe, sprites unchanged.
+- **Community (NEW file `88_community_vanilla_neon.json`, `vanilla_neon.py`):**
+  - 12 **... Neon Strip End Cap (Low / High)** (6 colours): all 4 corner dots as the piece's W / N / E / S faces, on your strips' model (kind object,
+    requiresFloor, light switch; the tiles carry the vanilla light), cost screwdriver + 1 wire + 1 electronics scrap + 1 bulb of the colour. Same
+    card id and name as your colour cards (levels 5 / 6), so with the Expansion loaded they share the card.
+  - 5 signs on the neon validator (`KBWNeonPlacement.OnIsValid`, counters / upper cabinets ignored; its sprite list now includes the 32 sign tiles):
+    **Pole Position Neon Sign (8 Wide, 2 Storeys)** (north wall only, tiles 8-15 on the lower storey, 0-7 above, layout checked by render
+    `_pole_position_A.png`), **Pink / Blue Show Girls Neon Sign (2 Wide)**, **Pink / Blue Live Show Neon Sign (2 Wide)** (both walls).
+  - In the test bundle: In Progress.
+- Checks: `_fix164_verify.py` (Community work copy + bundle + Expansion work copy), 0 failures; `_lua_check.py`, `_we_collision_check.py` pass.
+  Built and checked; NOT tested in game.
+- **Test bundle only (ours, not for WE):** the bundle runs without your Expansion, so for the in-game check it carries copies of your 24 strips and 7
+  floors exactly as you define them, with the patch above applied (`vanilla_neon.test_bundle_document`, built in memory by `build_merged_test_mod.py`,
+  pack "Knox Expansion - In Progress"; no file of it in the hand-off). Their cards and the Community cards are kept in the bundle. Checked by
+  `_bundle_we_neon_check.py`.
+
+### 163. TikiTown trim01 trims: no seam at the joins (own depth); Office Blinds confirmed (file 57, new tileset `KBWTikiTownTrim`) (2026-12-14)
+- **Confirmed in game (user):** the 4 Office Blinds (`tterika.blinds_*`). Test bundle: Completed.
+- **Report (user, in game, 2 screenshots):** Black / Gray Stone / Tan Stone Base Trim show a thin see-through line where a corner meets a run and where a
+  run meets an end; the White Crown Moulding End join "still has issues" (a notch where the cap meets the run).
+- **Cause (measured, `_trim_footprint_check.py`):** these are attached sprites whose depth is vanilla's wall preset of their edge (W footprint x 0-65, N
+  60-126); a pixel outside the footprint has no depth and is discarded. The stone / black W run is drawn on x 3-66, and its column 66 is exactly the one
+  that meets the next square's piece (the next tile starts at 3 = 67 - 64), so every W join lost a 1 px column (the black N run also starts at x 59, the
+  corner join). The crown moulding overhangs far more (run W 2-75, run N 50-123, end 50-75): 10 px of each crown join and most of the 26 px end cap.
+- **Fix (`tt_trim_depth.py`):** 20 copies (run W / N, corner, end W / N of the 4 sets) in a new tileset `KBWTikiTownTrim` (in
+  `kbwtikitown_walloverlays.tiles`, no mod.info change, 24 tiles) with its own `DEPTH_KBWTikiTownTrim.png` (listed in
+  `tikitown_wall_overlays.CUSTOM_DEPTH_TILESETS`, no preset assignment): the wall plane of the tile's edge (`kbw_tilepatch._wall_plane_depth`, the
+  preset extended along its plane under every art pixel) 4 steps nearer, masked to the art; the inside corner takes the W plane left of x 64 and the N
+  plane right of it. Props = the pack tiles' (the ends: note 160's attach flags). The 12 trim01 pieces' faces and icons use the copies; ids, names,
+  costs unchanged. Note 160's end copies in `KBWTikiTownExtras` 54-58 are no longer used by file 57 (left in place: indexes are never moved); the
+  Newburbs end copies 59-78 are still used by file 35. Newburbs trims (runs 2-65 / 60-123) are inside their footprint and unchanged.
+- Checks: `_fix163_verify.py` (work copy + bundle: tileset, depth map = the generated cells, every art pixel has depth, run -> run and run -> end joins
+  leave no empty column on either wall), `_fix160_verify.py`, `_fix159_verify.py`, `_fix154_verify.py`, `_lua_check.py`, `_we_collision_check.py`
+  pass. Built and checked; NOT tested in game.
+
+### 162. Fish Tank glass: maximum depth (TikiTown file 57, `KBWTikiTownPolish` 36 / 37) (2026-12-14)
+- **Report (user, in game, after note 158):** "close". The tank sits on the table and the table shows through the glass, except a small green triangle
+  at the back-top of the glass (two screenshots, red arrows) where the floor still shows.
+- **Cause (best reading, not proven in game):** note 158 put the glass at the floor cap, at most 250. In the top rows of the tank the surfaces behind it
+  (the table's far part, the neighbouring table) are stored at 250-255 in a depth map, so a glass at <= 250 still beat them and hid them.
+- **Change (`tt_polish_copies._glass_behind_table`):** every glass pixel is now at the maximum, 255 (`GLASS_MAX_DEPTH`), behind anything that can stand
+  behind it. Frame, gravel and fish unchanged (in front of the table top). Consequence: a tank standing on the FLOOR loses the glass tint over the floor
+  (the floor wins at 255); frame, gravel and fish stay. If the glass tint matters on the floor, that needs a second copy for floor placement.
+- Checks: `_fix154_verify.py`, `_fix152_verify.py`, `_lua_check.py`, `_we_collision_check.py` pass. Built and checked; NOT tested in game.
+
+### 161. Wall art, decals, posters and mirrors confirmed (TikiTown files 57 / 59) (2026-12-14)
+- **Confirmed in game (user: "all mirrors, decals, posters, and art can be marked complete"):** all 25 file-57 Posters (wall art and decals,
+  the note 159 centred copies included: Abstract Clocks, Sail Boats, Smashing Pumpkins, Alice in Chains, Steppenwolf, Traditional Jesus
+  Painting, "What?" Cat Decal) and the 10 tterika Tall / Wide Framed Mirrors. Test bundle: Completed (35 pieces).
+- Still In Progress under Decorations: Fish Tank, the 12 trim01 trim pieces (runs, corners, ends), the 4 Office Blinds. The Window Planters
+  are Completed since note 152 (their centred copies of note 159 are untested).
+- Status change only: no definition or art changed.
+
+### 160. Trim End pieces can be placed on both wall edges (TikiTown files 35 / 57, `KBWTikiTownExtras` 54-78); window frame trims confirmed (2026-12-14)
+- **Confirmed in game (user):** all TikiTown window frame trims (the 6 `tterika.window_frame_*`, subcategory Wall Trim). Test bundle: Completed.
+- **Report (user, in game):** the White Crown Moulding End and the Base Trim Ends cannot be placed; "it should be the same system".
+- **It is the same system** (`kind: overlay` + `needToBeAgainstWall`, an attached sprite on the wall). The difference is the number of faces. Knox pins
+  a piece's facing to the faces it has (`KBWBuildingObject` `explicitDirections` / `normalizedDirection`): a run has a W tile and an N tile, so the
+  cursor switches between the W and the N wall edge as you aim; an End has ONE tile (the pack gives one end per sheet), so `cursor.north` is always
+  false and it can only go on a W-edge wall, never an N wall. Two more pack problems: `tikitown_trim_01_6` (Crown Moulding End) has NO tile
+  properties, so Knox does not treat it as a wall decoration at all (it would be built as a loose object); and the Newburbs Base Trim End is a
+  single E-face tile flagged `attachedE` (a wall on the NEIGHBOUR square), while Knox's wall check only looks at the piece's own square.
+- **Fix (`tt_trim_ends.py`):** every End gets a W face and an N face. 25 copies in `KBWTikiTownExtras` 54-78 (appended; indexes 0-53 do not move;
+  tileset 80 tiles): the N end is the mirrored end tile (in every sheet the N run tile is exactly the mirror of the W run tile, IoU 1.0, with a
+  2 px shift on the Newburbs sheets and the crown), props = the pack tile's with `WallOverlay` + the attach flag of the edge the copy hangs on,
+  depth = the wall preset of that flag (the other copies' rule). Tan / Gray / Black Base Trim End: W = the pack tile (already `attachedW`), N =
+  copy. White Crown Moulding End: W = copy of tile 6 flagged `attachedW`, N = copy. Newburbs Base Trim End (10 colours, file 35): W = tile 67
+  re-flagged `attachedW`, N = copy. Ids, names and costs unchanged; map-placed pack tiles untouched.
+- **Crown Moulding End orientation (user, in game, same day: "the two orientations are reversed"):** the pack tile has no properties, so nothing says
+  which wall it is drawn for; the first build used the pack art for W and its mirror for N. Swapped: W = the mirrored copy, N = the pack art
+  (`tt_trim_ends.COPY_KEYS`, same copy indexes 57 / 58, box x 50-75 either way). The Tan / Gray / Black and Newburbs ends are unchanged (their
+  W tiles are flagged by the pack). If any of them also looks reversed, it is the same one-line swap of the mirror flag.
+- **Not changed:** the inside-corner pieces (a free-standing object with its own validator) and the runs.
+- Checks: `_fix160_verify.py` (work copy + bundle), 0 failures; `_fix159_verify.py` updated for the bigger tileset; `_lua_check.py`,
+  `_we_collision_check.py` pass. Built and checked; NOT tested in game.
+
+### 159. TikiTown Trash Cans and Toilet Roll Holder confirmed; wall art centred on its wall (file 57, `KBWTikiTownExtras` 34-53) (2026-12-14)
+- **Confirmed in game (user):** the whole TikiTown Trash Cans category (the 16 file-58 bins and their Reinforced versions) and the Toilet
+  Roll Holder (note 154's neon-validator placement). Test bundle: Completed.
+- **Report (user, in game):** "a large number of the tikitown decorations dont sit in the middle of the tile, and thus overlap partly into the
+  next wall, which then causes it to clip behind" (screenshot: Abstract Clocks Wall Art lost its right frame, Graytoned Sail Boats beside it).
+- **Cause (measured, `_wallart_overlap_scan.py`):** the vanilla wall footprint a wall-hung sprite is depth-tested against (preset 4 / 5) is 67 px
+  wide, but wall squares step 64 px, so neighbouring wall footprints overlap by 3 px: N walls on x 60-62 and 124-126, W walls on x 0-1 and
+  64-65. Art that reaches those columns loses to the neighbouring wall's end and is cut off. Abstract Clocks' black frame is x 124-126 on the N
+  face (the whole frame column); Drazion's art for these pieces runs right up to the footprint edge.
+- **Which pieces:** of the single-tile wall-hung decorations only these touch the overlap columns: Traditional Jesus Painting, Abstract Clocks,
+  Graytoned Sail Boats, Smashing Pumpkins, Alice in Chains, Steppenwolf, the "What?" Cat Wall Decal, and the 3 Window Planters (Blue, Purple, Black).
+  The other 18 posters, the graffiti and the LEDs (already centred) are inside. Multi-tile pieces (Fancy Cat, Chinese Landscape: the join is
+  the art), the edge-to-edge trim strips (they must join the next square), flags and roofs are not touched. The Window Air Conditioner reaches
+  the edge too (confirmed complete, not a decoration): not changed.
+- **Fix (`tt_centre_copies.py`):** 20 copies (both faces of those 10 pieces) in `KBWTikiTownExtras` 34-53 (appended; 34-39 were empty padding of the
+  last row, so indexes 0-33 do not move; tileset 56 tiles). The art is slid ALONG its wall plane to the middle of the safe interval (N 63-123,
+  W 2-63): dy = +dx / 2 on a N wall, -dx / 2 on a W wall, so it keeps its height on the wall (as the LED copies). Props = the pack tiles'. Depth =
+  vanilla's wall preset of the attach flag (the other copies' rule); 2 tiles (the Cat Decal, flagged `attachedE` by the pack) have none, as the
+  pack's. Pieces keep ids, names, costs; their faces and icons use the copies. Abstract Clocks' N art is 62 px wide, 1 px more than the interval:
+  centred, one frame column is still in the overlap. Map-placed pack tiles untouched.
+- Checks: `_fix159_verify.py` (work copy + bundle), `_fix154_verify.py` (statuses), 0 failures; `_lua_check.py`, `_we_collision_check.py` pass.
+  Built and checked; NOT tested in game.
+
+### 158. Fish Tank glass: farther back, so the table shows through (TikiTown file 57, `KBWTikiTownPolish` 36 / 37) (2026-12-14)
+- **Report (user, in game, after note 154's seating fix):** the tank now sits on the table, but the glass still shows the floor, not the table.
+- **Cause:** note 154 put the glass 4 steps behind the table-top cap, i.e. only 2 behind a VANILLA table top (the cap is 2 in front of it). A
+  table of another sheet sits farther back than that estimate, so the glass (written first, translucent) kept beating the table at those
+  pixels and hid it.
+- **Change (`tt_polish_copies._glass_behind_table`):** the glass depth is now the floor cap (the farthest value that still beats the floor),
+  at most 250, and never nearer than the old value. Rows 130-200: 195-250 (was 126-223), the table-top cap is 122-219. Frame, gravel and
+  fish unchanged (in front of the table top). Art and position unchanged.
+- **Expected look:** over the table the table shows (the glass tint does not blend over it: a translucent pixel behind the table is
+  covered); over the floor / air the glass stays tinted. If the tint over the table is wanted, that needs the table drawn first and
+  the glass nearer, which the engine's draw order here does not give us (the report says it does the opposite).
+- Checks: `_fix154_verify.py` (depth map in the work copy and bundle equals the cells), `_fix152_verify.py`, `_lua_check.py`,
+  `_we_collision_check.py` pass. Built and checked; NOT tested in game.
+
+### 157. Orange Door Trim walk-through like the other colours (TikiTown tile patch) (2026-12-14)
+- **Report (user, in game):** Orange Door Trim deletes nothing but is solid, so it blocks the doorway it goes around. Black Door Trim works.
+- **Cause (Drazion's pack data):** the Door Trim of every trim sheet is tiles 6 (W) / 7 (N) with `attachedW` + `doorFrW` / `attachedN` + `doorFrN`.
+  Knox's `applyPartFlags` reads the `doorFr` type as a door frame (`isDoorFrame`), so the piece is a walk-through frame. On
+  `tt_newburbs_trim_add_01_orange` tiles 6 / 7 have no properties at all (the art is the same door frame, render `_door_trim_view.png`),
+  so Knox built a plain solid wall-edge piece.
+- **Fix:** `kbwtikitown_tterika.patch.tiles` (tiledef 8180, additive) gives orange 6 / 7 exactly the black sheet's props. No other tile
+  on that sheet changes. Definitions unchanged. Map-placed copies of those two tiles become door trim too (none expected: the pack never
+  typed them). Orange Door Trims already built keep their solid object; remove and rebuild them.
+- Checks: `_fix157_verify.py` (work copy + bundle), 0 failures; `_lua_check.py`, `_we_collision_check.py` pass. Built and checked; NOT
+  tested in game.
+
+### 156. Window trim and garage door trim no longer destroy the wall (TikiTown file 35) (2026-12-14)
+- **Report (user, in game):** Yellow Window Trim, Corner 2 and Yellow Garage Door Trim 3 destroyed the wall they were placed on.
+- **Cause:** the earlier fix (overlay model) covered only the Wall Trim and Base Trim pieces. The 10 window trim pieces (2 corners, 8 runs)
+  and 3 garage door trim pieces of each colour were still `placement.kind: wall`, although their tiles are pure overlay art (`WallOverlay` /
+  `attached*`, no Wall / Window / Door flags). For a `kind: wall` piece Knox's `findReplaceableWall` replaces the wall on that edge, so the
+  wall became the bare trim.
+- **Fix (`newburbs_trim.py`):** those 130 pieces (10 colours) are now `{"kind": "overlay", "needToBeAgainstWall": true}` like the wall trim:
+  drawn on the wall, which stays. Object block = the wall trim's (pass-through, not barricadable, dismantable), no wall `health`,
+  `pieceClass` decoration. The window trim loses `dontNeedFrame` / `providesWindowFrame` (an overlay hangs on a wall, window or door frame
+  that is already there; it no longer stands in for a window frame). Door Trim (`doorFrW` / `doorFrN`, a real door frame) stays a wall
+  piece. Same ids, names, costs.
+- Pieces already built stay as they are (the replaced wall does not come back).
+- **Not changed, flagged:** `_wall_kind_overlay_scan.py` also lists `kind: wall` pieces on overlay-only tiles in files 27 / 28 (garage
+  frames), 40 (lower walls, 315), 42 (garage trim, 189), 55 (6 newel posts) and the Soundproof window panel copies the old window trim model.
+  None reported; to check in game whether they replace the wall.
+- Checks: `_fix156_verify.py` (work copy + bundle), 0 failures; `_lua_check.py`, `_we_collision_check.py` pass. Built and checked; NOT
+  tested in game.
+
+### 155. LED wall lights confirmed; wall art pick-up patch withdrawn (TikiTown file 57) (2026-12-14)
+- **Confirmed in game (user):** all 10 LED Wall Lights (note 151 validator, note 152 blue, note 148b colours).
+- **Wall art: note 151's tile patch is withdrawn.** Pick Up still did not work on Sunset Wall Art (Tall). Cause (vanilla, not ours):
+  `ISMoveablesAction:new` builds the pick-up props from the WALL (`ISMoveableSpriteProps.fromObject`); for a player-built wall (a
+  dismantable `IsoThumpable`) that returns `ISThumpableSpriteProps`, which has no `spriteProps`, so the search for the attached art is
+  skipped and the action tries to pick up the wall. Art on map walls would pick up; art on built walls cannot (WE's posters too). Fixing it
+  needs a new Lua wrapper; the user chose to keep the wall art as plain overlays with Knox's Remove instead. So
+  `kbwtikitown_tterika.patch.tiles` no longer adds `MoveType WallObject` to the 36 `tikitown_wall_decoration_05` tiles (they are the
+  pack's again, map-placed copies too). Definitions unchanged.
+- Checks: `_fix151_verify.py` (now checks the patch adds no MoveType) and `_fix154_verify.py`, 0 failures; `_lua_check.py` passes. Built and
+  checked.
+
+### 154. Dylan / TikiTown confirmations; BLOCKTRASHER sign raised; toilet roll on the neon validator; fish tank seated on the table (2026-12-14)
+- **Confirmed in game (user):** every Dylan piece that was still In Progress (test bundle: all 329 Dylan pieces Completed), all TikiTown
+  floors (raised edges and steps, file 58), all TikiTown furniture (the 26 tterika low tables / TV benches), all couches (Red / Yellow /
+  Green Beach Chair, Fancy Dark Outdoor Bench, on the note 152 copies) and the 4 remaining tterika windows (Brown Tiled, White Half
+  Tiled, Brown / Black Sliding).
+- **TikiTown bins, Reinforced versions:** they already exist (all 16 file-58 bins have the `reinforce` tag, so `<Name> (Reinforced)`,
+  capacity 100, is built). In the test bundle the `.reinforced` rule had filed them under Completed while their bases were In Progress,
+  so they looked missing. Test bundle only: the 32 pieces are now In Progress together. Nothing changed in the definitions.
+- **BLOCKTRASHER Wall Sign (3 Wide) raised** (Community file 87, `KBWCommunityStore` art / depth only): the gap to the wall top was 64 rows
+  (W) / 52 (N), now 5 on both faces (`store_data.SHIFTED`, Block_Trasher 16-18 up 59, 19-21 up 47; the tiles' top rows allow 60 / 57, so no
+  art is lost). Depth = the wall plane of its edge, as the raised letters (note 149).
+- **Toilet Roll Holder still wanted the opposite wall** (after note 152's copies). It now uses the neon placement validator
+  (`KBWNeonPlacement.OnIsValid`, as the LED lights): `needToBeAgainstWall` removed, the wall test reads the tile's attach flag, which is the
+  edge the copy's art sits on (`KBWTikiTownExtras` 32 attachedW / 33 attachedN), and refuses a second one on the same edge.
+  `KBWNeonPlacement.lua`'s sprite list now includes the two copies.
+- **Fish Tank: "placement spot is off the table", and the glass showed the floor instead of the table.**
+  - Position: the table-top Lua lifts a piece by (table Surface - own Surface) units (2 px each). The tank's Surface 18 / 20 lifted it 32 /
+    28 px on a Surface-34 table, and its art (bottom row 193 / 192) landed 12 / 8 px above the table top, behind the table. The copies
+    (`KBWTikiTownPolish` 36 / 37) now seat it as vanilla table-top items (`k._dylan_recentre`, plus that lift): moved (-4, +11) / (0, +8).
+    On the floor the same rule puts it on the floor plane. The depth cell moves with the art.
+  - Glass: the 1,629 translucent px per tile (alpha 41-199) wrote depth in front of the table, so the table under the tank lost the depth
+    test there. They now sit 4 steps behind the table-top cap of their row (no farther than the floor cap); frame, gravel and fish stay in
+    front of the table.
+- Checks: `_fix154_verify.py` (work copy + bundle), 0 failures; `_fix149` / `_fix151` / `_fix152_verify.py` 0 failures; `_lua_check.py` and
+  `_we_collision_check.py` pass. Built and checked; NOT tested in game.
+
+### 153. TikiTown: windows trimmed, trellis top on its own square (file 57) (2026-12-14)
+- **Confirmed in game (user):** the TikiTown shelves (White / Black / Light / Dark Brown TV Unit), both Black Half Walls, and the 9
+  remaining TikiTown windows (Brown Round, Small Slit, Brown Double, White Double-Hung, the three 2-wide ones, both Old Style).
+- **Removed (never shipped):** Tall Arched Window (Left / Right), Tall Paned Window and their three Tall ... Window Frames
+  (`tikitown_windows_01` 16-21): too big for any window wall piece, wrong angle, misaligned. File 57 is now 66 pieces.
+- **Vine Trellis Ladder (2 Storey):** the upper part now sits on the ladder's OWN square one level up (like the Iron Ladder Top),
+  not on the neighbour square behind the wall, where it clipped. The art is moved by that square's screen offset (N +64 / -32, W
+  -64 / -32), so the picture is the same; copies `KBWTikiTownExtras_6` (N, attachedN) / `_7` (W, attachedW). Render
+  `_trellis_stack3.png`. CONFIRMED in game (user, 2026-12-14).
+
+### 152. TikiTown in-game round: cleaned-up copies for beach chairs / Fancy Dark bench / 2-wide concrete steps / fish tank; toilet roll on its own wall; blue LED (files 57 / 58 / 59) (2026-12-14)
+- **Confirmed in game (user):** OneLife graffiti (both), window planters, Outdoor Water Spigot, Picnic Table, Green Plastic Garden Chair,
+  Blue / Dark Oak Outdoor Benches.
+- **NEW tileset `KBWTikiTownPolish` (38 copies, in `kbwtikitown_walloverlays.tiles`, no mod.info change) with its own
+  `DEPTH_KBWTikiTownPolish.png` (generator `tt_polish_copies.py`):**
+  - Red / Yellow / Green Beach Chair (clipping) and Fancy Dark Outdoor Bench (see-through pixels, worst on the rear-facing ones):
+    Drazion's pack gives most of these tiles no depth (the engine then uses the whole-tile slab) and 2,500-3,200 partly transparent px
+    per bench tile. Re-cut like the Dirkies beds (note 148): one tile per pixel, joins closed, 1 px bleed, box depth over the footprint,
+    halo cleared and hard rim. The gaps between the bench slats are art and stay.
+  - Concrete Platform Steps (2 Wide) (clipping, N orientation): the same re-cut (no pack depth either).
+  - Fish Tank (see-through pixels, clipping on a table): halo cleared (the glass stays translucent); depth = the pack cell capped at
+    the table top it stands on (Surface 18 / 20) and at the floor. The copies are on the TikiTown table-top list.
+  - Props = the pack tiles'. Same ids, names, costs. Map-placed pack tiles untouched.
+- **Toilet Roll Holder** wanted the opposite wall: the pack draws 10 / 11 on the square's E / S edge but flags them attachedW / N. Copies
+  `KBWTikiTownExtras` 32 (W) / 33 (N) move the art onto the flagged edge (one square back; Facing E / S as vanilla's wall objects).
+- **Blue LED Wall Light:** the pack's north blue tile is a dark teal; its copy is now the green north LED recoloured to the west one's blue.
+- **Vine Trellis Ladder top, clipping:** not changed. The art continues through the upper level's floor line; a floor on the square
+  above the ladder draws over it (and blocks climbing, as for any vanilla ladder). Leave that square open.
+- Checks: `_fix152_verify.py` (work copy + bundle), 0 failures; `_lua_check.py` passes. Built and checked; NOT tested in game.
+
+### 151. Wall art picks up, LED lights no longer stack; escalator railings confirmed (TikiTown file 57) (2026-12-14)
+- **Escalator Glass Railings (Expansion file 11): confirmed in game (user).**
+- **Wall art pick-up.** Report: many of the new framed pieces (e.g. Sunset Wall Art (Tall)) only offer Remove. Vanilla picks wall art up as
+  a moveable only when the tile has `MoveType WallObject`. Drazion's `tikitown_wall_decoration_06` (your posters) and `_09` tiles have it;
+  the 36 `tikitown_wall_decoration_05` tiles file 57 builds have only `IsMoveAble` + `PickUpWeight`. The TikiTown tile patch
+  (`kbwtikitown_tterika.patch.tiles`, tiledef 8180, additive) now adds `MoveType WallObject` to them (`kbw_tilepatch._tt_poster_groups`).
+  Map-placed copies of those tiles become pick-up-able too, like vanilla wall art.
+- **LED wall lights could stack.** They now use the neon placement validator (`KBWNeonPlacement.OnIsValid`, same as the neon signs):
+  a wall behind, and no other neon / LED light on the same edge of the square. The pack's west LEDs had no attach flag, so our copies
+  (`KBWTikiTownExtras` 13, 15, ... 31) now carry `attachedW` (their depth = the wall preset of that edge). `needToBeAgainstWall` removed
+  from the 10 LED pieces (the validator does the wall test). `KBWNeonPlacement.lua`'s sprite list now includes the 20 LED copies.
+- Checks: `_fix151_verify.py` (work copy + bundle), 0 failures; `_lua_check.py` passes. Built and checked; NOT tested in game.
+
+### 150. TK confirmed (2026-12-14)
+- **Confirmed in game (user):** every TK piece that was still In Progress: the 8 Reinforced trash cans / dumpsters (note 134) and the Wall
+  Bin (Reinforced) on its trash-can tile copies (note 146). Test bundle: all 64 TK pieces Completed. Note 134 is still HELD (not in a tag)
+  until the user releases it.
+
+### 149. Block Trasher fixes after the in-game check (Community file 87, `KBWCommunityStore` art / depth only) (2026-12-14)
+- **Display Rack / Blue Store Rack: food overlays only showed where they overlapped the rack's own art** ("an overlay on the rear side,
+  nothing on the front"). An overlay sprite is drawn with its shelf's depth cell; the cell was masked to the shelf art plus our COPIED
+  overlays only, and these racks use vanilla `food_01_*` / `food_02_*` overlays (by name), so every overlay pixel outside the rack had
+  no depth and was discarded. The cells now also cover the vanilla overlay art (`store_assets.write_store_assets`).
+- **Wall signs: "invisible pixels" at the ends.** The faint anti-aliased rim (alpha 1-250, 300-900 px per tile) wrote full depth and cut
+  a see-through line into the wall. Every Block Trasher wall sign now gets the hard edge the other store copies have (note 104).
+- **BLOCKTRASHER Wall Letters: raised to the top of the wall**, as far as the tile allows (120 rows W, 117 N; the top of tiles 34 / 35
+  is now row 0; ~26 rows under the wall top). Depth = the wall plane of their edge (the pack cell no longer lines up after the move).
+- Same sprites and ids. Checks: `_fix149_verify.py` (work copy + bundle), 0 failures. Built and checked; NOT tested in game.
+
+### 148c. All Dirkies confirmed; Block Trasher shelf names (2026-12-14)
+- **Confirmed in game (user):** every Dirkies piece that was still In Progress (beds, bathtub, deck chair, double-hung windows, paneled
+  storefront windows, storefront pillar). Test bundle: all 552 Dirkies pieces Completed.
+- **Names (Community, `name_tooltip_pass.NAME_BY_ID`, translation values only; ids and keys unchanged):** the two movie shelves you build on
+  your `WECommunity_Block_Trasher_*` copies (their movie fill overlays are note 146): `blocktrasher_bookshelf` "Store Bookshelf" ->
+  **"Movie Store Shelf"** (and its Reinforced), `Block_Trasher_60` "Angled Shop Display Shelf" -> **"Angled Movie Display Shelf"**.
+
+### 148b. Second Dirkies pass + more LED colours (2026-12-14)
+- **Confirmed in game (user):** all Dirkies tables (1-tile and the re-cut 2-wide), the White Storefront Glass Wall.
+- **Beds / bath (re-cut copies):** report: seams at some zoom levels and in the faded see-through view, and a texture problem on a
+  headboard in one orientation. (1) Every copy now also draws the opaque pixels 1 px past its own region (same colour and depth as
+  the neighbour's), so the hard cut no longer blends with transparency when the game filters the texture at zoom or fades the
+  piece. (2) Art above the box was always given the back plane; a headboard on the FRONT edge (Dark Wood Double S / W, the
+  Wooden Double's tall footboard posts, the bath's front shower pole) then sorted behind things. Those pixels now take the front
+  plane where the pack's own depth clearly says so (12+ steps); everything else keeps the continuous box. Same slots and names.
+- **Double-hung windows: Restore Window.** Report: no option with Glassmaking 5, a pane and the glass cleared. The restore check
+  only accepted TikiTown buildable ids, and the sprite fallback only lists pack sheets, not our copies. `KBWTikiTown_WindowRestore.lua`
+  now also accepts `community.*` ids (any glass-removed IsoWindow built from our Community pieces). For WE: this Lua ships in the
+  TikiTown submod, so Community windows get Restore only when TikiTown Buildworks is loaded too.
+- **LED wall lights (TikiTown file 57):** 6 new colours to match the neon strips and lanterns: Orange, Yellow, Cyan, Magenta, Pink,
+  White (`worldessentials.tikitown.light_led_<colour>`, the same card, levels 5-10). Art: the green LED recoloured (hue change; white
+  desaturated), centred like the others, `KBWTikiTownExtras` 20-31. Light = the neon / lantern light of that colour. Same cost.
+- **Checks:** `_fix148_verify.py` 0 failures; `_lua_check.py` passes. Built and checked; NOT tested in game.
+
 ## Hand-off 2026-12-06 (tag `handoff-2026-12-06-dylan-store-garden-lights`)
 Compare: https://github.com/AvaliraL/pz-buildworks/compare/we-baseline-2026-12-06...handoff-2026-12-06-dylan-store-garden-lights
 
@@ -830,6 +1595,170 @@ https://github.com/AvaliraL/pz-buildworks/compare/handoff-2026-12-06b-ravencreek
   `raven_07` posters already had no XP, so they are unchanged.
 - **Build step:** `name_tooltip_pass.strip_poster_xp` (called from `apply`, so every builder and the test bundle get it).
 - Built and checked; not tested in game.
+
+### 134. Reinforced TK trash cans and dumpsters (Community, files 42 / 49) (2026-12-06)
+Goes out in `handoff-2026-12-16-decor-dirkies-lights` (listed there). Confirmed in game (2026-12-14).
+
+- **Pieces (8 new `.reinforced` buildables):** `community.tk.containers.trash_containers_tk_01_0` Steel Trash Can, `_2` White Trash Can,
+  `_4` Green Recycling Bin, `_6` Blue Recycling Bin, `_8` Yellow Waste Bin, `_10` Black Trash Barrel (file 42), and `dumpster_green`
+  Green Dumpster, `dumpster_brown` Red Dumpster (file 49). Names "<Name> (Reinforced)", translation key `<id>_reinforced`, tooltip
+  `Tooltip_KBWCB_StorageReinforced`.
+- **Mechanism:** the 8 bases got the `reinforce` tag (file 42 is a hand-maintained deliverable now, so the tag is in the JSON; file 49
+  in `emit_tk_dumpsters.py`). `counter_variants.add_variants` adds the sibling: same art and faces (dumpsters stay 2 tiles, 4
+  facings, same tile layout), same container type `metal_shelves`, capacity 100 per tile (bases: 30 per trash can, 40 per dumpster
+  tile), military-crate cost.
+- **Cost (reinforced):** welding mask (tool), torch 4, rods 4, small sheet metal 2, sheet metal 2, scrap 1 (skills / knowledge as the base).
+- **Base cost UNCHANGED (user, 2026-12-06):** the 8 bases keep `kbwve.extended.metal_light` (torch 2, rods 1, small sheet metal 2,
+  scrap 2). They are in `counter_variants.HALVE_EXCLUDE`, so note 24's half-cost rule does not apply to them; their requirements
+  are byte-identical to WE's. (Base stages may get `allowSpriteReuse` for the shared art.)
+- **Files:** `42_community_tk_containers.json` (6 bases changed, +6), `49_community_tk_dumpsters.json` (2 bases changed, +2).
+  Nothing else changed. Knox Vanilla Expanded's bins untouched.
+- **Test status:** built and checked (no duplicate ids, WE collision check clean). NOT tested in game. In the test bundle the 8
+  Reinforced pieces are In Progress, the bases stay Completed.
+- **In-game report (user, single player, 2026-12-06): "dumpsters don't have the new capacity and build instantly".**
+  - **Instant build, cause found:** every Reinforced piece gets the military crate's construction (stage level, time 50,
+    `BuildMetalStructureMedium`). The TK bases build in 75 (cans) and 100 (dumpsters, `BuildWallMetal`, set at buildable level), so the
+    Reinforced ones took half the time. All ~210 other reinforced pieces are also at 50 against bases of 60-220, so this is the same
+    everywhere; the TK pieces were just compared against their base. **Fix:** for these 8 only (`counter_variants.BASE_CONSTRUCTION_IDS`)
+    the Reinforced piece copies the base's effective construction (time, timedAction, completion sound, category, xp 30). Nothing else changed.
+  - **Capacity, cause NOT proven.** Code path read (Knox `KBWBuildingObject:create`): the dumpsters and cans are plain `IsoThumpable`s
+    (no `isProp`, no attached / floor / roof flags), the tile's container type `bin` replaces the definition's `metal_shelves`
+    (`nativeContainerType`), then `Properties.applyToObject` sets `stage.container.capacity` on `part:getContainer()`: the same code and the
+    same stage keys as the base (the only differences base vs Reinforced in the bundle are cost, construction, name, tooltip). The tiles are
+    `container=bin`, `ContainerCapacity` 30 (dumpster tiles, both tiles), 8-20 (cans), `IsTrashCan`, `IsMoveAble`; nothing in Knox, WE or our Lua
+    reads `IsTrashCan` / `bin` for capacity. console.txt (session of 13:42) has no build or container lines: Knox does not log a build,
+    and our `ContainerCapacities` line only prints for stages using `kbwcbContainerCapacity`. **Change:** the 8 Reinforced stages now also carry
+    `kbwcbContainerCapacity: {bin: 100}` (our property, keyed by the container's real type, applied after Knox's), so each tile's actual container
+    is set to 100 and the console prints `[KBWCommunity] ContainerCapacities <id>: N container(s), set bin=100` per tile.
+    If the capacity is still wrong in game, that line says how many containers each tile has and which type.
+  - **Check next test:** build a Reinforced dumpster (expect 2 log lines, one per tile, `set bin=100`) and a Reinforced can; open it, capacity 100.
+  - Bases byte-identical before / after (bundle, files 42 and 49 in `work/`); only the 8 `.reinforced` entries changed.
+- **Second in-game report (user, 2026-12-06, after the `kbwcbContainerCapacity` change): "no change in our dumpster capacity".
+  Investigation (2026-12-06, same day, code only):**
+  - **Build path:** the dumpster and can tiles carry no `isProp`, no `IsoType`, and are not floor / wall decoration / roof / glass /
+    garage door sprites, so `NativeObjectFactory.resolve` returns nil and `KBWBuildingObject:create` takes the final `else` branch
+    (`IsoThumpable.new`, `buildUtil.setInfo`, `AddSpecialObject`). SpriteGridPos is read only by `Placement.lua` (cursor), not by `create`.
+    **Every branch of `create` that makes a world object calls `Properties.applyToObject`** (lines 1488, 1515, 1563, 1594, 1650 of
+    `KBWBuildingObject.lua`; the Steam copy is byte-identical to `reference/`). So the "skips applyToObject" hypothesis is wrong.
+    The dumpster path is the one at line 1650, the same as every fridge, and fridges do print `ContainerCapacities` lines
+    (last seen 2026-11-23).
+  - **Why the console had no line:** the latest `console.txt` session (13:52 to 14:01) loaded the new bundle (staged 13:51, both new
+    Lua lines registered) but holds only ~40 seconds of play after `OnGameStart` and no build. The report most likely came from the
+    session before the property was added, or from an object built earlier. So the second attempt has NOT been tested at all.
+  - **Vanilla:** `ItemContainer.setCapacity` only warns above 100 (vehicle part, item) and stores it; `getEffectiveCapacity` is capacity
+    x 1.3 / 0.7 for Organized / Disorganized and nothing else; nothing reads `IsTrashCan` or the `bin` type for capacity (`bin` is only in
+    a "can a corpse fit" list). `createContainersFromSpriteProperties` only runs when the object has no container.
+  - **Base dumpsters' 40:** same path, `container.capacity` 40 runs after `setInfo`, so by code they get 40 (cans 30). Knox logs nothing,
+    so this was never visible in a log; the new log line shows it (`before -> after` for the bases too).
+  - **Change (new file, nothing else touched):** `KBWCommunity_ContainerEnforce.lua` (shared, generated by
+    `container_caps.write_container_enforce_lua`, written by both builders). It wraps `Properties.applyToObject`, for `community.tk.containers.*`
+    builds only: (1) prints `ContainerEnforce <id> tile=<n> sprite=<sprite>: bin=30 -> bin=100`; (2) sets `kbwcbContainerCapacity` again
+    right after; (3) re-reads the capacity 2 and 120 ticks later and sets it again if something put it back (and sends the containers to
+    clients on a server), printing `capacity had changed` / `capacity holds`. It is a separate file because
+    `KBWCommunity_StageProperties.lua` is WE-owned (work/ holds WE's copy, which we did not touch). Mock-tested only (lupa, `next = nil`).
+  - **New file for WE:** `work/World Essentials - Community Buildworks/42/media/lua/shared/KBWCommunity_ContainerEnforce.lua`. A
+    diagnostic plus safety net; the WE dev can drop it once the in-game result is known.
+  - **Check next test:** console must show `ContainerEnforce: watching community.tk.containers.* builds` at load, then per tile of a
+    built piece a `before -> after` line, and a `tick 120 ... capacity holds: bin=100` line. No line at all after building = `create`
+    never reached `applyToObject` (send me the console). `capacity had changed` = something resets it after the build (send that line).
+    A `bin=100` that holds while the panel shows less = the screen reads another number.
+- **Third in-game report (user, single player, 2026-12-06 ~14:45, "both sides say 39") and the REAL cause of "no log line":**
+  - **The world did not run our bundle.** `console.txt` (session start 14:46:26) has two Lua states. State 1 (main menu, no `st:`
+    tag) loaded `TikiTownCommunityTest` and printed our `ContainerEnforce: watching` line. State 2 (`st:0`, the actual game) loaded the
+    save's own mod list: `WorldEssentials`, `TikiTownKBW`, `KnoxCommunityTilepack` (line 9999 / 10142 / 10148, the Steam WE copy),
+    and NOT `TikiTownCommunityTest`. So everything built in that world came from WE's Steam definitions: there is no Reinforced
+    dumpster in them (grep of its `49_community_tk_dumpsters.json`: no `reinforced`, only the base with `container.capacity 40`), and
+    none of our Lua (Enforce, `kbwcbContainerCapacity`) exists there. The missing `ContainerEnforce` / `ContainerCapacities` lines are
+    therefore expected, not a failed wrap. The test bundle must be the enabled mod of the SAVE (instead of WE), not only in the main menu.
+  - **Real build path (Knox 3772269882, `KBWBuildingObject.lua`):** dumpster and cans have no `isProp`, `NativeObjectFactory.resolve`
+    returns nil (no `IsType`/native class), so `create` takes the final `else` (line 1599-1657): `IsoThumpable.new`, `nativeContainerType`
+    gives `bin`, `buildUtil.setInfo` (`ISBuildUtil.lua:362`), `AddSpecialObject`, `Properties.applyToObject` (1650), `runOnCreate` (1657),
+    `transmitPart`. `Properties` is a module table (`local Properties = require(...)`, line 14) and `create` calls `Properties.applyToObject`
+    through the table field, so a wrap of the field IS seen by `create`; the earlier wrap was not wrong, just never loaded in that world.
+  - **Base dumpster's 40:** by code the base gets it (`container.capacity 40`, handler `Properties.lua:128`, only if `part:getContainer()`
+    is non-nil). The reported 39 (30 x 1.3 Organized) came from the WE BASE dumpster, so IF the user is Organized, the base's 40 did NOT
+    apply in that world (52 expected). Not proven (Organized is an assumption); not changed (bases stay as shipped, user rule 2026-12-06).
+    The new log line prints only for the 8 Reinforced stages, not the bases. To see a base, build one in the bundle and compare the
+    displayed number with 40 (52 with Organized).
+  - **Fix (nothing relies on module caching any more):** the 8 Reinforced stages get `callbacks.onCreate = "KBWCommunityContainers.OnCreate"`
+    (`counter_variants`). Knox resolves it by global name and calls it for every built tile right after `applyToObject` (same
+    mechanism as `KBWElectricHeat.OnCreate`). `KBWCommunity_ContainerEnforce.lua` was rewritten (the `Properties.applyToObject` wrap is gone):
+    `OnCreate` sets each container to `kbwcbContainerCapacity` (`bin=100`), prints
+    `[KBWCommunity] ContainerEnforce <id> tile=N sprite=...: bin=30 -> bin=100`, checks again 2 and 120 ticks later
+    (`capacity had changed, set again` / `capacity holds`), and on a server sends the containers to clients.
+    A stage whose callback does not resolve is refused by Knox (`runOnCreate` precheck line 1080), so WE must ship the Lua file with
+    these two definition files. Mock-tested (lupa, `next = nil`, Knox call path faithfully mocked, 14 checks); built (community, merged
+    test bundle, we_sync, rc=0). Bases byte-identical in files 42 / 49; only the 8 `.reinforced` stages gained `callbacks`.
+  - **Check next test:** enable `TikiTownCommunityTest` (not WE) on the save, full restart. Console at world load (state 2, `st:0`) must
+    show `ContainerEnforce: onCreate callback KBWCommunityContainers.OnCreate ready`. Build a Reinforced dumpster: one
+    `ContainerEnforce ...dumpster_green.reinforced tile=1 ... bin=30 -> bin=100` per tile, then `tick 120 ... capacity holds: bin=100`.
+    Display: 130 with the Organized trait, 100 without.
+- **Fourth in-game report (user, test bundle, new save, 2026-12-12): Reinforced CONFIRMED, base wrong.** "Green Dumpster (Reinforced)
+  shows 100 capacity, Steel Trash Can (Reinforced) too": the onCreate callback works. "The base Green Dumpster says 40 per side (build
+  menu), but when built it shows 30" (the tile's own `ContainerCapacity`). This is also how the 8 bases ship in WE today.
+  - **Evidence that Knox's own `container.capacity` did not reach these builds (console.txt, this session):** the Reinforced onCreate
+    printed `dumpster_green.reinforced tile=1 ...: bin=30 -> bin=100` and `trash_containers_tk_01_0.reinforced ...: bin=15 -> bin=100`.
+    Knox calls `Properties.applyToObject` (container handler: `part:getContainer():setCapacity(stage.container.capacity)`,
+    `Properties.lua:128-133`) BEFORE `runOnCreate` (`KBWBuildingObject.lua:1650` then `:1657`), and those stages say 100, so "before" should
+    have been 100. Our own `kbwcbContainerCapacity` handler (`KBWCommunity_StageProperties.lua`), which prints a
+    `ContainerCapacities <id>` line unconditionally whenever the stage has the key, printed nothing for these builds although the stage
+    has the key (the onCreate read it from the same `self.stage`). So in this session no `Properties` stage handler took effect on these
+    builds; the base, which has only Knox's handler, kept the tile's 30.
+  - **Where the 30 comes from (vanilla bytecode, `projectzomboid.jar`):** `buildUtil.setInfo` (`ISBuildUtil.lua:366`) calls
+    `IsoThumpable.setIsContainer(true)`, which creates the `ItemContainer` and copies the sprite's `ContainerCapacity` into it (30 per
+    dumpster tile, 8-20 per can); without that property the container keeps `ItemContainer`'s default 50. `setCapacity` just stores the value
+    (warns above 100), `getCapacity` is `min(capacity, 100)`, `createContainersFromSpriteProperties` (from `addToWorld`) returns at once when a
+    container exists. Nothing else writes the capacity on this path.
+  - **Why exactly the handler had no effect: NOT proven.** Knox's Steam `KBWBuildingObject.lua` (2026-11-18) is byte-identical to
+    `reference/`, `Properties.lua` differs only in line endings, no loaded mod replaces `Properties.applyToObject` or the `container` handler
+    (searched the test bundle and all Knox / WE / TikiTown / TableSaw Lua), the `isServer()` sync wrap is off in single player, WE (whose
+    `WorldEssentialsServerOverlay` patches Knox's file) was not loaded. Older reports point the other way: note 46 (2026-11-08, WE loaded) had a
+    pallet hold the definition's 25 over the tile's 90 on this same branch, and the Reinforced counters (tile `counter` without
+    `ContainerCapacity`, so 50 by default) were confirmed at 100 on 2026-08-28. So the definition's capacity has taken on this branch before;
+    what differs now (Knox 2026-11-18 update, test bundle without WE) is not pinned down. The next base build's log line shows it either way.
+  - **Fix (base pieces, only the callback and the property added):** `counter_variants.enforce_base_capacity` (called at the end of
+    `add_variants`, so every builder and the test bundle get it), keyed by `BASE_CAPACITY_IDS` (the 8 base ids, derived from
+    `BASE_CONSTRUCTION_IDS`). Each base stage gets `callbacks.onCreate = "KBWCommunityContainers.OnCreate"` and
+    `kbwcbContainerCapacity = {bin: <its own container.capacity>}`: dumpsters 40 per tile, the six cans 30 each (all six define 30; tiles
+    15 / 10 / 8 / 8 / 20 / 10). Cost, construction, ids, names, container, tags unchanged; the 8 Reinforced pieces and every other piece in files
+    42 / 49 are identical to the build before this change (mock-checked). Chosen over editing file 42 by hand and `emit_tk_dumpsters.py`
+    because the Reinforced ones get the same two keys in the same place. The onCreate Lua is unchanged except its header comment.
+  - **Consequence for WE:** Knox refuses a stage whose onCreate does not resolve (`runOnCreate` precheck, `KBWBuildingObject.lua:1080`), so
+    from now on the BASE trash cans and dumpsters also need `KBWCommunity_ContainerEnforce.lua` shipped with files 42 / 49 (before, only the
+    new Reinforced ones did).
+  - **Other pieces on the same path (scan `pz_craft_loops/_cap_path_scan.py` -> `_cap_path_scan.md`, read-only, nothing changed):** IsoThumpable
+    branch (no `isProp`, not `canPassThrough`, no native IsoType, not a floor / wall-decoration / roof sprite) with definition capacity above the
+    tile's: Community 47 (16 are these TK pieces, now all handled), TikiTown 6, Raven Creek (held) 10, bundle total 63. 22 more Community pieces
+    on this path have no container on the tile (they get vanilla's 50 if the definition does not apply), and 263 bundle stages (235 counters)
+    rely on the definition over vanilla's default 50 (every Reinforced counter, 100). The prop path (placeMoveableInternal) is a different
+    branch and is not affected by this question. If the next base dumpster log line shows `bin=30 -> bin=40`, all of these probably hold the
+    tile's number (or 50) today; the user decides whether they get the same callback.
+  - **Checks:** `_container_enforce_test.py` 40 / 40 pass (14 old + base keys on the real deliverables, byte-identical rest, idempotent second
+    pass, base Lua run 30 -> 40 per dumpster tile and Yellow Waste Bin 20 -> 30, "nothing to change" when the capacity is already right),
+    `_lua_check.py` OK. Mock-tested only; not built (the master builds: `build_community_mod.py`, `build_merged_test_mod.py`, then `we_sync.py`).
+  - **Status:** the 8 Reinforced bins stay HELD (not shipped). Next test: build a base Green Dumpster in the bundle; console
+    `ContainerEnforce community.tk.containers.dumpster_green tile=1 ...: bin=30 -> bin=40` (one per tile), panel 40 (52 with Organized).
+- **Wall Bin (Reinforced), 9th piece (user, 2026-12-14): `community.tk.containers.wall_bin.reinforced`, file 42, Trash Cans, HELD with the rest.**
+  - **Why Knox VE's "Wall Bin" (`kbw.vanillaexpanded.containers.metal_containers.trashcontainers_01_32`) is decoration only:** its definition has no
+    `container` block, and its tiles `trashcontainers_01_32` (Facing E) / `_33` (Facing S) carry no `container` / `ContainerCapacity` either
+    (vanilla props: `MoveType=WallObject`, `IsMoveAble`, `PickUpTool=Hammer`, no `IsTrashCan`, no attached flag). Built through the final
+    `IsoThumpable` branch of `KBWBuildingObject:create` (not `isProp`, `isWallDecorationSprite` false because no `attached*` flag), `isContainer` is set
+    false when the tile and the stage declare none, so the object has no container. Tooltip `Tooltip_KBW_DecorativeWallFixture`. Knox's piece is untouched.
+  - **New piece:** same faces (W `trashcontainers_01_32`, N `_33`), placement (`kind object`, `needToBeAgainstWall`), `object.blockAllSquare false`,
+    construction (200, `BuildMetalStructureMedium`, xp MetalWelding 30, Welding) as Knox's; cost = the standard Reinforced (military crate) cost
+    (mask, torch 4, rods 4, small sheet 2, sheet 2, scrap 1, MetalWelding 7); tooltip `Tooltip_KBWCB_StorageReinforced`; tags like the other TK bins.
+    There is NO base piece: the id ends in `.reinforced` and is written by hand, so `counter_variants._is_counter` skips it (no `.reinforced.reinforced`),
+    `halve_metal_bases` skips it (no base to halve), it is not in `HALVE_EXCLUDE` / `BASE_CONSTRUCTION_IDS` / `BASE_CAPACITY_IDS`.
+  - **Container:** `container {type bin, capacity 100}` (vanilla trash cans use `bin`) + `kbwcbContainerCapacity {bin: 100}` + `callbacks.onCreate =
+    KBWCommunityContainers.OnCreate` (same as the 8 Reinforced bins; the callback keys on the `community.tk.containers.` prefix, no Lua change).
+    `Properties.applyToCursor` turns the stage `container` into `isContainer` + `containerType`, so `buildUtil.setInfo` creates the container. No tile
+    copy was needed: this piece goes the IsoThumpable path (not the prop / `placeMoveableInternal` path of note 23, which only the attached Red
+    Wall Cabinet takes). Tile has no `ContainerCapacity`, so the container starts at vanilla's 50 and is set to 100 by Knox and the callback.
+  - **Not copied:** the vanilla trash cans' `IsTrashCan` tile flag (would need a tile copy); nothing in the game reads it for capacity.
+  - **Test bundle:** added to `INPROGRESS_ID_PREFIXES` (In Progress). Built and checked (`build_community_mod`, `build_merged_test_mod`, `we_sync`,
+    `_we_collision_check`, `_container_enforce_test` ALL PASS, `_dylan_electronics_test` OK); no duplicate ids; the other 18 pieces of file 42 unchanged;
+    no tileset touched. NOT tested in game.
+    A can: Steel Trash Can `bin=15 -> bin=30`. If the line says `bin=40 -> bin=40 (nothing to change)`, Knox's own value did take that time.
 
 ### Summary by submod
 

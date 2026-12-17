@@ -336,6 +336,18 @@ def write_keys(bs):
         _sct.insert_expansion_keys()
     except Exception as e:
         print("WARN: counter-top IG_UI keys not re-inserted:", repr(e))
+    # (2026-12-14, note 164) and the names / colour-card keys of WE's theatre neon strips (vanilla_neon.py)
+    try:
+        import vanilla_neon as _vn
+        print("neon strip names:", _vn.apply_we_keys())
+    except Exception as e:
+        print("WARN: neon strip IG_UI names not re-applied:", repr(e))
+    # (2026-12-14) and the escalator railing name keys (escalator_railings.py)
+    try:
+        import escalator_railings as _er
+        _er.insert_expansion_keys()
+    except Exception as e:
+        print("WARN: escalator railing IG_UI keys not re-inserted:", repr(e))
     json.dump(keys, open(os.path.join(OUT_DIR, "IG_UI_vegetation_EN.json"), "w", encoding="utf-8"), indent=1,
               ensure_ascii=False)
     return len(add), len(keys) - len(add)

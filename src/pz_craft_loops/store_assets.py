@@ -380,11 +380,18 @@ def _store_snap(key, art, meta):
 def _store_polish(key, art, meta):
     """Note 104: the garden clean-up (halo + hard edge) on the other store copies that have art of their own: lamps, spotlights, lanterns,
     shelves, boxes (the 314 faint pixels of the lanterns, the rims of the Bookies / gun shelves). Their lit twins are built from this art."""
-    if meta["kind"] in ("wall", "neon"):
+    bt_sign = meta["kind"] == "wall" and meta["slug"].startswith("bt.")
+    if meta["kind"] in ("wall", "neon") and not bt_sign:
         return art
     art, n = k._dylan_clear_halo(art, meta["kind"] == "tt" and not meta["grid"])
     if n:
         GARDEN_HALO_CLEARED[key] = n
+    if bt_sign:
+        # Block Trasher wall signs (user, in game 2026-12-14: "invisible pixels" at the sign's ends): the faint anti-aliased rim
+        # wrote depth at full strength and punched a see-through line into the wall. Hard edge like the other copies (note 104).
+        art, nc, ns = k._depth_rim_snap(art)
+        STORE_RIM_SNAP[D.copy_name(key)] = (nc, ns)
+        return art
     return _store_snap(key, art, meta)
 
 
@@ -428,7 +435,10 @@ def tile_props(key):
         if meta["high"]:
             p[b"IsHigh"] = b""
     elif kind == "tt":
-        p.update({b"BlocksPlacement": b"", b"IsTableTop": b"", b"IsSurfaceOffset": b"",
+        # bug scan 2026-12-12 item 10: + IsMoveAble (Stacked Storage Boxes, KBWCommunityStore_38 / 39). Same reason as
+        # note 103 for the garden pots (_garden_props): vanilla canPlaceMoveableInternal refuses a table-top tile without
+        # it; every other IsTableTop tile of ours (lamps above, pots, Dylan table-tops) has it.
+        p.update({b"BlocksPlacement": b"", b"IsTableTop": b"", b"IsSurfaceOffset": b"", b"IsMoveAble": b"",
                   b"Surface": str(meta["surface"] or 34).encode()})
     elif kind == "cont":
         ctype, cap = meta["cont"]
@@ -474,7 +484,11 @@ def write_store_assets(media_dir, common_media_dir):
         else:
             tiles.append((D.copy_name(key), art))
         props.append(tile_props(key))
-    n = k._write_pack(os.path.join(media_dir, "texturepacks", D.PACK + ".pack"), D.PACK + "0", tiles + lit)
+    # note 166: the LED bar floor lights (led_floor_lights.py) ride in this pack / tiles file as two more tilesets (no mod.info line)
+    import led_floor_lights as _lfl
+    _led_tiles, _led_sets, _led_depth = _lfl.assets()
+    # (note 166d's gap-free theatre strip copies, tileset id 5, withdrawn in note 166f with the theatre strips)
+    n = k._write_pack(os.path.join(media_dir, "texturepacks", D.PACK + ".pack"), D.PACK + "0", tiles + lit + _led_tiles)
 
     cols = 8
     rows = (len(props) + cols - 1) // cols
@@ -483,7 +497,8 @@ def write_store_assets(media_dir, common_media_dir):
     # the lit-state tileset: same grid, no properties (the game shows <tileset>_on_<i> for a lit HasLightOnSprite tile)
     t_on = [D.ON_TILESET.encode(), (D.ON_TILESET + ".png").encode(), cols, rows, 2, cols * rows,
             [[] for _ in range(cols * rows)]]
-    blob = b"tdef" + struct.pack("<ii", 1, 2) + k._ser_tileset(t_main) + k._ser_tileset(t_on)
+    blob = (b"tdef" + struct.pack("<ii", 1, 2 + len(_led_sets)) + k._ser_tileset(t_main) + k._ser_tileset(t_on)
+            + b"".join(k._ser_tileset(t) for t in _led_sets))
     k._parse(blob)
     open(os.path.join(media_dir, D.TILEDEF_NAME + ".tiles"), "wb").write(blob)
 
@@ -495,6 +510,17 @@ def write_store_assets(media_dir, common_media_dir):
     depth_on = Image.new("RGBA", (cols * cw, rows * ch), (0, 0, 0, 0))
     srcs, missing = {}, []
     ovl_keys = {D.copy_name(s): [o for o in ovs if o in arts] for s, ovs in D.OVERLAYS.items() if s in D.COPY_INDEX}
+    # vanilla overlay sprites (named by string, e.g. the Block Trasher racks' food_01_* / food_02_*; user, in game 2026-12-14: the
+    # rack's food showed only where it overlapped the rack's own art): the shelf's cell must cover their art too
+    _van = sorted({o for ovs in D.OVERLAYS.values() for o in ovs if isinstance(o, str)})
+    if _van:
+        _vc = os.path.join(os.path.dirname(os.path.abspath(__file__)), "_cache_escalator")
+        k._extract_from_pack(k._VANILLA_TILES2X_PACK, set(_van), _vc)
+        for o in _van:
+            arts[o] = Image.open(os.path.join(_vc, o + ".png")).convert("RGBA")
+        for s, ovs in D.OVERLAYS.items():
+            if s in D.COPY_INDEX:
+                ovl_keys[D.copy_name(s)] += [o for o in ovs if isinstance(o, str)]
     for j, key in enumerate(D.COPY_KEYS):
         sheet, src = key
         sheet = D.base_sheet(sheet)      # note 106: lantern colour variants use the White Lantern's depth cell
@@ -513,6 +539,11 @@ def write_store_assets(media_dir, common_media_dir):
             depth.paste(cell, pos)
             if meta0["kind"] == "neon":
                 depth_on.paste(cell, pos)
+            continue
+        if meta0 and meta0["kind"] == "wall" and key in D.SHIFTED and key[0] == "Block_Trasher":
+            # raised letters: the pack cell no longer lines up with the art; the wall plane of their edge (as the neon sign)
+            cell = k._mask_depth(k._wall_plane_depth(meta0["face"], arts[key], D.NEON_DEPTH_BIAS), arts[key])
+            depth.paste(cell, ((j % cols) * cw, (j // cols) * ch))
             continue
         if meta0 and meta0["slug"] == "garden.wooden_divider":
             # note 105 (user: the divider drew over players): vanilla's depth cell for a hoppable low fence / railing of this edge
@@ -567,6 +598,8 @@ def write_store_assets(media_dir, common_media_dir):
     os.makedirs(os.path.join(common_media_dir, "depthmaps"), exist_ok=True)
     depth.save(os.path.join(common_media_dir, "depthmaps", "DEPTH_%s.png" % D.TILESET))
     depth_on.save(os.path.join(common_media_dir, "depthmaps", "DEPTH_%s.png" % D.ON_TILESET))
+    for _fn, _im in _led_depth.items():
+        _im.save(os.path.join(common_media_dir, "depthmaps", _fn))
     # the depth-map loader only runs for mods that ship a tileGeometry.txt; never replace one
     tg = os.path.join(common_media_dir, "tileGeometry.txt")
     if not os.path.isfile(tg):

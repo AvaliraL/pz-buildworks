@@ -43,11 +43,18 @@ _PATCH_GROUPS = [
     # appliances_television_01_1 (Facing=S); 37/39 screen on the right face like _0 (Facing=E).
     # Dirkies nightstands (note 111): the empty add-group only makes the sheet emitted into the patch; the Surface 22 value itself is
     # an override (_PATCH_OVERRIDES, "ADD only inserts a key if absent", Surface exists)
-    ("d_furniture_bedroom_01", {36, 37, 38, 39}, [], set()),
-    ("d_furniture_bedroom_02", {36, 37, 38, 39}, [], set()),
-    ("d_furniture_bedroom_03", {36, 37, 38, 39}, [], set()),
-    ("d_furniture_bedroom_04", {36, 37, 38, 39}, [], set()),
-    ("d_furniture_bedroom_05", {36, 37, 38, 39}, [], set()),
+    ("d_furniture_bedroom_01", {36, 39}, [], set()),
+    ("d_furniture_bedroom_02", {36, 39}, [], set()),
+    ("d_furniture_bedroom_03", {36, 39}, [], set()),
+    ("d_furniture_bedroom_04", {36, 39}, [], set()),
+    ("d_furniture_bedroom_05", {36, 39}, [], set()),
+    # bug scan 2026-12-12 item 10: the E / W facings 37 / 38 have no IsMoveAble in the pack while their S / N
+    # siblings 36 / 39 (same piece, same other props) do: pack omission. Same flag, add-only.
+    ("d_furniture_bedroom_01", {37, 38}, [(b"IsMoveAble", b"")], set()),
+    ("d_furniture_bedroom_02", {37, 38}, [(b"IsMoveAble", b"")], set()),
+    ("d_furniture_bedroom_03", {37, 38}, [(b"IsMoveAble", b"")], set()),
+    ("d_furniture_bedroom_04", {37, 38}, [(b"IsMoveAble", b"")], set()),
+    ("d_furniture_bedroom_05", {37, 38}, [(b"IsMoveAble", b"")], set()),
     ("DylansRandomFurniture02", {36, 38}, [(b"Facing", b"S")], set()),
     ("DylansRandomFurniture02", {37, 39}, [(b"Facing", b"E")], set()),
 
@@ -211,6 +218,12 @@ _TT_PATCH_GROUPS = [
     # moved there and are no longer patched onto the pack tiles.
     ("lighting_outdoor_tterika_01", {6, 7}, [(b"HasLightOnSprite", b"")], set()),
     ("lighting_indoor_tterika_01", {0} | set(range(4, 14)) | set(range(16, 62)), [(b"HasLightOnSprite", b"")], set()),
+    # Orange Door Trim (user, in game 2026-12-14: "it is solid", blocked the doorway). Drazion's tt_newburbs_trim_add_01_orange
+    # 6 / 7 are the same door-frame art as every other trim sheet (checked by render, _door_trim_view.png) but carry NO properties,
+    # so Knox built a plain solid wall-edge piece; the other nine colours have attachedW + doorFrW / attachedN + doorFrN, which
+    # Knox's applyPartFlags turns into a walk-through door frame (isDoorFrame). Same props as the other sheets, nothing else.
+    ("tt_newburbs_trim_add_01_orange", {6}, [(b"attachedW", b""), (b"doorFrW", b"")], set()),
+    ("tt_newburbs_trim_add_01_orange", {7}, [(b"attachedN", b""), (b"doorFrN", b"")], set()),
     # tikitown-props-14 soundproofing: NO LONGER PATCHED (2026-08-28). The IsMoveAble removal, Facing
     # and door-trim overrides changed map-placed soundproofing too; they now live on our own copies
     # (tikitown_soundproof.copy_props, KBWTikiTownWallOverlays_1200..1206).
@@ -231,6 +244,11 @@ _TT_CUT_W = {b"WindowW", b"cutW", b"WallW", b"WallWTrans", b"DoorWallW", b"DoorW
              b"WallNWTrans", b"WallSE", b"UnbreakableWindowW", b"UnbreakableWindowNW"}
 _TT_CUT_N = {b"WindowN", b"cutN", b"WallN", b"WallNTrans", b"DoorWallN", b"DoorWallNTrans", b"WallNW",
              b"WallNWTrans", b"UnbreakableWindowN", b"UnbreakableWindowNW"}
+
+
+# (note 151's _tt_poster_groups, MoveType WallObject on the file-57 wall art tiles, was withdrawn 2026-12-14: it did not give
+# Pick Up on player-built walls (vanilla ISMoveablesAction reads a thumpable wall through ISThumpableSpriteProps, which has no
+# spriteProps, so the attached art is never found). User: keep the wall art as plain overlays with Knox's Remove.)
 
 
 def tt_window_cut_plan():
@@ -410,6 +428,11 @@ def write_community_tilepatch(dest_path, tikitown=False, tikitown_only=False):
         ver, tilesets = _load_community_tilesets()
         overrides = list(_PATCH_OVERRIDES)
         groups_in = _PATCH_GROUPS + _vanilla_copy_groups() + _sheet_copy_groups()
+        # Dirkies furniture_more_ddd_01 (file 85, 2026-12-14): bed / table GroupName + SpriteGridPos + Facing fixes, bath water
+        import dirkies_furniture_more as _dfm
+        _dfm_add, _dfm_ov = _dfm.patch_groups()
+        groups_in = groups_in + _dfm_add
+        overrides += _dfm_ov
         if tikitown:
             _v, tts, _o = _parse(open(_TIKITOWN_TILES, "rb").read())
             for n, t in tts.items():
@@ -1404,6 +1427,26 @@ def pump_sink_name(src_index):
     return "%s_%d" % (ICESHELL_TILESET, PUMP_SINK_BASE + PUMP_SINK_SRC.index(src_index))
 
 
+# Wall Bin (Reinforced) trash-can copies (user, in game 2026-12-14: "works as a container, but not a trash bin") at FIXED
+# indices 68 / 69 (the free slots between the pump sinks and DECOR_BASE). Vanilla's Remove All button and the emptyTrash
+# command test only the SPRITE property IsTrashCan, which vanilla's trashcontainers_01_32 / _33 lack. Our copies carry the
+# vanilla tile's props + IsTrashCan + container=bin (as the vanilla trash cans); vanilla's tiles and Knox VE's decorative
+# Wall Bin stay untouched. Depth: vanilla's own DEPTH_trashcontainers_01 cells.
+WALLBIN_SHEET = "trashcontainers_01"
+WALLBIN_SRC = [32, 33]              # 32 = Facing E (west wall), 33 = Facing S (north wall)
+WALLBIN_BASE = 68
+_VANILLA_DEPTH_TRASH = r"C:\Program Files (x86)\Steam\steamapps\common\ProjectZomboid\media\depthmaps\DEPTH_trashcontainers_01.png"
+
+
+def wallbin_name(src_index):
+    return "%s_%d" % (ICESHELL_TILESET, WALLBIN_BASE + WALLBIN_SRC.index(src_index))
+
+
+def _wallbin_props(src_props):
+    out = [(k, v) for k, v in src_props if k not in (b"IsTrashCan", b"container")]
+    return sorted(out + [(b"IsTrashCan", b""), (b"container", b"bin")])
+
+
 def _pump_sink_props(src_props):
     out = [(k, v) for k, v in src_props if k not in _PUMP_SINK_DROP]
     # waterPiped is KEPT (user, 2026-11-13: the sinks gave tainted water). IsoObject.isWaterInfinite
@@ -1634,7 +1677,9 @@ PUMP_WATER_LUA_NAME = "KBWCommunity_PumpSinkWater.lua"
 
 def pump_sink_sprites():
     """Every infinite hand-pump sink copy: the 20 counter-top sinks + the 4 medical Large Industrial."""
-    return [pump_sink_name(s) for s in PUMP_SINK_SRC] + [decor_copy_name(s, MED_SHEET) for s in MED_SINK]
+    import tikitown_decor_batch as _tdb          # + the TikiTown well-water spigot copies (file 58, 2026-12-14)
+    return ([pump_sink_name(s) for s in PUMP_SINK_SRC] + [decor_copy_name(s, MED_SHEET) for s in MED_SINK]
+            + _tdb.spigot_sprites())
 
 
 def write_pump_sink_water_lua(dest_path):
@@ -2973,6 +3018,16 @@ def write_iceshell_assets(media_dir, common_media_dir=None, include_fridges=Fals
             im = Image.open(os.path.join(cache, "%s_%d.png" % (PUMP_SINK_SHEET, s))).convert("RGBA")
             tiles.append((pump_sink_name(s), im))
             props.append(_pump_sink_props(src_props))
+        # Wall Bin trash-can copies at fixed indices WALLBIN_BASE.. (see WALLBIN_SRC)
+        if len(props) > WALLBIN_BASE:
+            raise RuntimeError("pump sinks reach %d; the wall bins start at %d" % (len(props), WALLBIN_BASE))
+        props += [[] for _ in range(WALLBIN_BASE - len(props))]
+        _extract_from_pack(_VANILLA_TILES2X_PACK, {"%s_%d" % (WALLBIN_SHEET, s) for s in WALLBIN_SRC}, cache)
+        wsrc = vts[WALLBIN_SHEET.encode()]
+        for s in WALLBIN_SRC:
+            im = Image.open(os.path.join(cache, "%s_%d.png" % (WALLBIN_SHEET, s))).convert("RGBA")
+            tiles.append((wallbin_name(s), im))
+            props.append(_wallbin_props(wsrc[6][s]))
         # Dirkies decor-house copies at fixed indices DECOR_BASE.. (ladders, ladder tops, red cabinet)
         if len(props) > DECOR_BASE:
             raise RuntimeError("ice-shell tiles reach %d; decor copies start at %d" % (len(props), DECOR_BASE))
@@ -3044,6 +3099,23 @@ def write_iceshell_assets(media_dir, common_media_dir=None, include_fridges=Fals
         _dsub = tiles[-len(_dmd.COPIES):]
         _dylan_polish(_dsub, _dmd.COPIES)          # note 101: halo, re-centre, overlap, seams (then note 99's seam closing)
         tiles[-len(_dmd.COPIES):] = _dsub
+        # Dirkies furniture_more beds / bath / 2-wide tables, re-cut (note 148, dirkies_fm_copies) at fixed slots from its BASE
+        import dirkies_fm_copies as _dfm
+        if len(props) > _dfm.BASE:
+            raise RuntimeError("Dylan copies reach slot %d; the Dirkies furniture copies start at %d" % (len(props), _dfm.BASE))
+        props += [[] for _ in range(_dfm.BASE - len(props))]
+        for _slot, _nm, _im, _p, _cell in _dfm.tiles()[0]:
+            assert _slot == len(props)
+            tiles.append((_nm, _im))
+            props.append(_p)
+        # Dirkies double-hung window block (note 148): fixed slots from DH_BASE, contiguous (state offsets)
+        if len(props) > _dfm.DH_BASE:
+            raise RuntimeError("Dirkies furniture copies reach slot %d; the window copies start at %d" % (len(props), _dfm.DH_BASE))
+        props += [[] for _ in range(_dfm.DH_BASE - len(props))]
+        for _slot, _nm, _im, _p, _cell in _dfm.dh_tiles():
+            assert _slot == len(props)
+            tiles.append((_nm, _im))
+            props.append(_p)
     n = _write_pack(os.path.join(media_dir, "texturepacks", ICESHELL_PACK + ".pack"), ICESHELL_PACK + "0", tiles)
     cols = 8
     # from the highest index used (props), not the tile count: the pump sinks sit at fixed indices
@@ -3085,6 +3157,17 @@ def write_iceshell_assets(media_dir, common_media_dir=None, include_fridges=Fals
                 sx, sy = (c % scols) * cw, (c // scols) * ch
                 dj = PUMP_SINK_BASE + PUMP_SINK_SRC.index(s)
                 depth.paste(sink_depth.crop((sx, sy, sx + cw, sy + ch)), ((dj % cols) * cw, (dj // cols) * ch))
+        # wall bin copies: vanilla's own cells
+        if os.path.isfile(_VANILLA_DEPTH_TRASH):
+            trash_depth = Image.open(_VANILLA_DEPTH_TRASH).convert("RGBA")
+            tcols = trash_depth.size[0] // cw
+            for s in WALLBIN_SRC:
+                c = _vanilla_depth_cell_index(WALLBIN_SHEET, s)
+                if c is None:
+                    continue
+                sx, sy = (c % tcols) * cw, (c // tcols) * ch
+                dj = WALLBIN_BASE + WALLBIN_SRC.index(s)
+                depth.paste(trash_depth.crop((sx, sy, sx + cw, sy + ch)), ((dj % cols) * cw, (dj // cols) * ch))
         # decor-house copies: the Community pack's own depth cells for the source tiles
         _ddepth = {}
         _couch_depth = None
@@ -3278,6 +3361,10 @@ def write_iceshell_assets(media_dir, common_media_dir=None, include_fridges=Fals
             dj = DYLAN_MORE_BASE + j
             depth.paste(cell, ((dj % cols) * cw, (dj // cols) * ch))
         DYLAN_MORE_NODEPTH[:] = _nodepth
+        # Dirkies furniture_more re-cut copies (note 148): their box-geometry cells
+        import dirkies_fm_copies as _dfm
+        for _slot, _nm, _im, _p, _cell in _dfm.tiles()[0] + _dfm.dh_tiles():
+            depth.paste(_cell, ((_slot % cols) * cw, (_slot // cols) * ch))
         os.makedirs(os.path.join(common_media_dir, "depthmaps"), exist_ok=True)
         _split_h = (_dmd.SPLIT // cols) * ch
         depth.crop((0, 0, cols * cw, _split_h)).save(
@@ -3417,6 +3504,8 @@ TT_TABLETOP_SPRITES = ["tikitown-props-14_%d" % i
 # these lists. props-14 terrarium 90-93 + Mahjong 104-105 (pack table-top flags); the Dirkies
 # medical centrifuge / analyzer / specimen cabinet copies (flags added on the copies, MED_TABLETOP).
 TT_TABLETOP_SPRITES += ["tikitown-props-14_%d" % i for i in (90, 91, 92, 93, 104, 105)]
+# note 152: the fish tank's cleaned-up copies (tt_polish_copies, KBWTikiTownPolish 36 / 37; pack props-05 8 / 9 are table-top)
+TT_TABLETOP_SPRITES += ["KBWTikiTownPolish_36", "KBWTikiTownPolish_37"]
 # (the medical centrifuge / analyzer copies are no longer built, user 2026-08-28: off the list)
 TABLETOP_DECOR = []
 # Blackwood table-top one-offs (blackwood_props.py, file 68): IsTableTop + IsSurfaceOffset, Surface 34

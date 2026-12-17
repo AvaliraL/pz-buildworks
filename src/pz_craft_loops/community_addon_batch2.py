@@ -264,9 +264,15 @@ def dirkies(ts):
         '{ sprite = "edit_ddd_RUS_furniture_storage_03_89", northSprite = "edit_ddd_RUS_furniture_storage_03_88", '
         'eastSprite = "edit_ddd_RUS_furniture_storage_03_91", southSprite = "edit_ddd_RUS_furniture_storage_03_90" }',
         "", "Dark Hall Tree Bench", "Dressers"))
-    out.append(_addon_container(
+    crate = _addon_container(
         "Dirkies", "onBuildWoodenContainer", "CounterRecipe", '{ sprite = "industry_ddd_01_9" }',
-        "canBeLockedByPadlock = true", "Wooden Crate", "Crates"))
+        "canBeLockedByPadlock = true", "Wooden Crate", "Crates")
+    # the transpiler's generic smallcrate / 25 is LOWER than the tile's own container (crate, capacity 60):
+    # take the tile's values (note 46 rule; bug scan 2026-12-12 item 5)
+    for st in crate["stages"]:
+        if st.get("container") is not None:
+            st["container"]["type"], st["container"]["capacity"] = "crate", 60
+    out.append(crate)
     return out
 
 

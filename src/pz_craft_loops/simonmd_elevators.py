@@ -55,9 +55,11 @@ def modinfo_lines():
     return ["pack=%s" % PACK, "tiledef=%s %d" % (TILEDEF_NAME, TILEDEF_ID)]
 
 
-def write_assets(media_dir):
-    """texturepacks/KBWRavenCreekElevator.pack + kbwravencreekelevator.tiles in media_dir. No depth map: the
-    pack's door tiles have none either. Returns the tile count."""
+def write_assets(media_dir, common_media_dir=None):
+    """texturepacks/KBWRavenCreekElevator.pack + kbwravencreekelevator.tiles in media_dir. No depth map for the doors:
+    the pack's door tiles have none either. The same file also holds a second tileset, the glass escalator rail copies
+    (escalator_railings.RAIL_TILESET, 2026-12-14), so the Expansion needs no new mod.info line; their depth map goes to
+    <common_media_dir>/depthmaps when given. Returns the tile count."""
     import struct
     from PIL import Image
     cache = os.path.join(os.path.dirname(os.path.abspath(__file__)), "_cache_simonmd")
@@ -72,12 +74,20 @@ def write_assets(media_dir):
         keys = {a.decode() for a, _b in p}
         assert ("doorW" in keys) or ("doorN" in keys), n      # plain door tiles, as found
         props.append(p)
+    import escalator_railings as _er
+    rails = _er.rail_tiles()
+    tiles += [(nm, im) for nm, im, _p in rails]
     n_written = k._write_pack(os.path.join(media_dir, "texturepacks", PACK + ".pack"), PACK + "0", tiles)
     cols, rows = 8, 1
     t = [TILESET.encode(), (TILESET + ".png").encode(), cols, rows, 1, cols * rows, props]
-    blob = b"tdef" + struct.pack("<ii", 1, 1) + k._ser_tileset(t)
+    rrows = (len(rails) + cols - 1) // cols
+    rprops = [p for _nm, _im, p in rails] + [[] for _ in range(rrows * cols - len(rails))]
+    t2 = [_er.RAIL_TILESET.encode(), (_er.RAIL_TILESET + ".png").encode(), cols, rrows, 2, rrows * cols, rprops]
+    blob = b"tdef" + struct.pack("<ii", 1, 2) + k._ser_tileset(t) + k._ser_tileset(t2)
     k._parse(blob)
     open(os.path.join(media_dir, TILEDEF_NAME + ".tiles"), "wb").write(blob)
+    if common_media_dir:
+        _er.write_rail_depth(common_media_dir)
     return n_written
 
 

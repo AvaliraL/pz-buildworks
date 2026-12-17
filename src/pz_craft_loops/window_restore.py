@@ -127,7 +127,9 @@ end
 
 -- A TikiTown window: Knox stamped one of our buildable ids on it (the smashed sprite is not in any
 -- table, so the id is what tells us it is ours while the glass is still in the frame).
-local TIKITOWN_IDS = { "tikitown.", "worldessentials.tikitown." }
+-- Community windows too (user, in game 2026-12-14: no Restore on the Dirkies double-hung windows; their copies are not in the
+-- sprite tables, which only list the pack sheets)
+local TIKITOWN_IDS = { "tikitown.", "worldessentials.tikitown.", "community." }
 function M.isTikiTownBuilt(window)
     local ok, data = pcall(function() return window:getModData() end)
     if not ok or type(data) ~= "table" or type(data.KBW) ~= "table" then return false end

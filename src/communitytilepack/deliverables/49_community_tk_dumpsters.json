@@ -24,7 +24,8 @@
     "community-tilepack",
     "tk",
     "container",
-    "dumpster"
+    "dumpster",
+    "reinforce"
    ],
    "construction": {
     "time": 100,
@@ -153,7 +154,8 @@
     "community-tilepack",
     "tk",
     "container",
-    "dumpster"
+    "dumpster",
+    "reinforce"
    ],
    "construction": {
     "time": 100,

@@ -535,7 +535,8 @@
     "community-tilepack",
     "tk",
     "container",
-    "trashcan"
+    "trashcan",
+    "reinforce"
    ],
    "construction": {
     "time": 75,
@@ -633,7 +634,8 @@
     "community-tilepack",
     "tk",
     "container",
-    "trashcan"
+    "trashcan",
+    "reinforce"
    ],
    "construction": {
     "time": 75,
@@ -731,7 +733,8 @@
     "community-tilepack",
     "tk",
     "container",
-    "trashcan"
+    "trashcan",
+    "reinforce"
    ],
    "construction": {
     "time": 75,
@@ -829,7 +832,8 @@
     "community-tilepack",
     "tk",
     "container",
-    "trashcan"
+    "trashcan",
+    "reinforce"
    ],
    "construction": {
     "time": 75,
@@ -927,7 +931,8 @@
     "community-tilepack",
     "tk",
     "container",
-    "trashcan"
+    "trashcan",
+    "reinforce"
    ],
    "construction": {
     "time": 75,
@@ -1014,7 +1019,8 @@
     "community-tilepack",
     "tk",
     "container",
-    "trashcan"
+    "trashcan",
+    "reinforce"
    ],
    "construction": {
     "time": 75,
@@ -1076,6 +1082,151 @@
      "container": {
       "type": "metal_shelves",
       "capacity": 30
+     }
+    }
+   ]
+  },
+  {
+   "id": "community.tk.containers.wall_bin.reinforced",
+   "allowSpriteReuse": true,
+   "translationKey": "IGUI_community_tk_containers_wall_bin_reinforced",
+   "displayName": "Wall Bin (Reinforced)",
+   "tooltipKey": "Tooltip_KBWCB_StorageReinforced",
+   "category": "Containers",
+   "subcategory": "Trash Cans",
+   "material": "Metal",
+   "materialTags": [
+    "Metal"
+   ],
+   "iconSprite": "KBWCommunityIceShell_68",
+   "placement": {
+    "kind": "object",
+    "needToBeAgainstWall": true
+   },
+   "tags": [
+    "community-tilepack",
+    "tk",
+    "container",
+    "trashcan",
+    "reinforce"
+   ],
+   "stages": [
+    {
+     "id": "built",
+     "geometry": {
+      "faces": {
+       "W": {
+        "layers": [
+         {
+          "rows": [
+           [
+            "KBWCommunityIceShell_68"
+           ]
+          ]
+         }
+        ]
+       },
+       "N": {
+        "layers": [
+         {
+          "rows": [
+           [
+            "KBWCommunityIceShell_69"
+           ]
+          ]
+         }
+        ]
+       }
+      }
+     },
+     "requirements": {
+      "inputs": [
+       {
+        "id": "welding_mask",
+        "role": "tool",
+        "mode": "keep",
+        "tags": [
+         "base:weldingmask"
+        ],
+        "amount": 1
+       },
+       {
+        "id": "torch_fuel",
+        "role": "consumable",
+        "mode": "drain",
+        "resourceType": "Item",
+        "items": [
+         "Base.BlowTorch"
+        ],
+        "uses": 4
+       },
+       {
+        "id": "small_sheet_metal",
+        "role": "material",
+        "mode": "consume",
+        "resourceType": "Item",
+        "items": [
+         "Base.SmallSheetMetal"
+        ],
+        "amount": 2
+       },
+       {
+        "id": "sheet_metal",
+        "role": "material",
+        "mode": "consume",
+        "resourceType": "Item",
+        "items": [
+         "Base.SheetMetal"
+        ],
+        "amount": 2
+       },
+       {
+        "id": "scrap_metal",
+        "role": "material",
+        "mode": "consume",
+        "resourceType": "Item",
+        "items": [
+         "Base.ScrapMetal"
+        ],
+        "amount": 1
+       },
+       {
+        "id": "welding_rods",
+        "role": "consumable",
+        "mode": "drain",
+        "resourceType": "Item",
+        "items": [
+         "Base.WeldingRods"
+        ],
+        "uses": 4
+       }
+      ],
+      "skills": {
+       "MetalWelding": 7
+      }
+     },
+     "object": {
+      "blockAllSquare": false
+     },
+     "container": {
+      "type": "bin",
+      "capacity": 100
+     },
+     "allowSpriteReuse": true,
+     "construction": {
+      "time": 200,
+      "timedAction": "BuildMetalStructureMedium",
+      "completionSound": "BuildMetalStructureMedium",
+      "xp": {
+       "MetalWelding": 30
+      },
+      "category": "Welding"
+     },
+     "kbwcbContainerCapacity": {
+      "bin": 100
+     },
+     "callbacks": {
+      "onCreate": "KBWCommunityContainers.OnCreate"
      }
     }
    ]

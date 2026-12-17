@@ -42,7 +42,11 @@ NAME_BY_ID = {
     "community.dylan.containers.Block_Trasher_50": "Blue Shop Counter (Corner)",
     "community.dylan.containers.Bookies_Store_13": "Wooden Bookstore Shelf",
     "community.dylan.containers.Bookies_Store_45": "Metal Bookstore Shelf",
-    "community.dylan.containers.Block_Trasher_60": "Angled Shop Display Shelf",
+    # Block Trasher (movie store) shelves: both show movies when filled (user, 2026-12-14: "listed as store bookshelves")
+    "community.dylan.containers.Block_Trasher_60": "Angled Movie Display Shelf",
+    "community.dylan.containers.Block_Trasher_60.reinforced": "Angled Movie Display Shelf (Reinforced)",
+    "community.dylan.containers.blocktrasher_bookshelf": "Movie Store Shelf",
+    "community.dylan.containers.blocktrasher_bookshelf.reinforced": "Movie Store Shelf (Reinforced)",
     "community.dirkies.secret_shelf.d_doors_02_68": "Secret Entrance Bookshelf (Half Empty)",
     # wrong object: the art is a wall-mounted fire extinguisher box (container extinguisher_box)
     "community.tk.containers.industry_tk_02_25": "Fire Extinguisher Cabinet",
@@ -178,6 +182,8 @@ TEXT = {
     "BarrelPlanter": "Decorative plant in a small wooden barrel.",
     "NeonSign": "Wall-mounted neon sign. Lights up when switched on, with power.",
     "BeadCurtain": "Hanging bead curtain for a doorway. You can walk and see through it.",
+    "WindowBlinds": "Blinds that hang over a window. Open or close them for privacy.",
+    "WindowCurtain": "Curtain that hangs over a window. Open or close it for privacy.",
     "StripperPole": "Floor-to-ceiling dance pole.",
     "GunRack": "Two-tile pegboard rack that hangs on a wall. Each half holds items and shows guns when filled.",
     "Ladder": ("Climbable ladder. Leave the square above it open. For more floors, build another "
@@ -270,6 +276,9 @@ def piece_type(b):
     natives = [((st.get("nativeObject") or {}).get("type")) for st in b.get("stages") or []]
     if "television" in natives:
         return "Television", ""
+    # "Curtains" held only the bead curtain; window blinds / curtains (file 59, user 2026-12-14) got its doorway text
+    if sub == "Curtains":
+        return ("BeadCurtain" if "bead" in n else "WindowBlinds" if "blind" in n else "WindowCurtain"), ""
     if sub in SUB_TYPE and not cat.startswith(("Walls", "Doors", "Fencing", "Roofing")):
         t = SUB_TYPE[sub]
         if t == "Shelf" and "bookshelf" in n:
@@ -344,8 +353,11 @@ def strip_poster_xp(buildables, report=None):
         if not is_poster(b):
             continue
         changed = False
-        for st in b.get("stages") or []:
-            con = st.get("construction")
+        # construction lives per stage in most definitions, but some generators (blackwood_props.py)
+        # put it at the top level of the buildable: strip both (2026-12-12, bug scan item 4)
+        cons = [st.get("construction") for st in b.get("stages") or []]
+        cons.append(b.get("construction"))
+        for con in cons:
             if isinstance(con, dict) and "xp" in con:
                 del con["xp"]
                 changed = True
@@ -354,6 +366,41 @@ def strip_poster_xp(buildables, report=None):
             if report is not None:
                 report.append("xp    %s: construction.xp removed (poster)" % b.get("id"))
     return n
+
+
+VARIANT_LABELS = {      # English text of variant labelKeys (picker entries); scheme IGUI_KBW_Variant_<Piece>_<Colour>
+    "IGUI_KBW_Variant_PunchingBag_Red": "Red",
+    "IGUI_KBW_Variant_PunchingBag_Black": "Black",
+    "IGUI_KBW_Variant_ExerciseBall_Pink": "Pink",
+    "IGUI_KBW_Variant_ExerciseBall_Blue": "Blue",
+    "IGUI_KBW_Variant_ExerciseBall_Yellow": "Yellow",
+}
+
+
+# Pieces whose base (the picker's first entry, which Knox always labels IGUI_KBW_DefaultVariant = "Default") is a
+# real colour: {buildable id: IG_UI key of that colour}. Used by variant_default_label.py (client Lua).
+DEFAULT_VARIANT_KEYS = {
+    "community.dylan.rf02.punching_bag": "IGUI_KBW_Variant_PunchingBag_Red",
+    "community.dylan.rf02.exercise_ball": "IGUI_KBW_Variant_ExerciseBall_Pink",
+}
+
+
+def variant_label_texts(buildables):
+    """{labelKey: English text} for every variant labelKey of the given buildables (bug scan item 7,
+    2026-12-12: Knox prints getText(labelKey), so an undefined key shows raw in the picker). Text from
+    VARIANT_LABELS, else the last '_' part of the key. Also the DEFAULT_VARIANT_KEYS keys (the base colour,
+    shown by KBWCommunity_VariantDefaultLabel.lua). Merge into IG_UI with setdefault semantics."""
+    out = {}
+    ids = {b.get("id") for b in buildables}
+    for bid, lk in DEFAULT_VARIANT_KEYS.items():
+        if bid in ids:
+            out[lk] = VARIANT_LABELS.get(lk) or lk.rsplit("_", 1)[-1]
+    for b in buildables:
+        for v in b.get("variants") or []:
+            lk = v.get("labelKey")
+            if lk:
+                out[lk] = VARIANT_LABELS.get(lk) or lk.rsplit("_", 1)[-1]
+    return out
 
 
 def apply(buildables, tooltip_table, report=None):

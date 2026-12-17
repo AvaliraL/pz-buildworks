@@ -14,17 +14,15 @@
    "material": "Wood",
    "iconSprite": "tt_newburbs_trim_01_white_0",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false,
-    "dontNeedFrame": true,
-    "providesWindowFrame": true
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "window",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tt_newburbs_trim_01_white_casing",
     "name": "White Window & Door Trim",
@@ -118,10 +116,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -136,17 +135,15 @@
    "material": "Wood",
    "iconSprite": "tt_newburbs_trim_01_white_1",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false,
-    "dontNeedFrame": true,
-    "providesWindowFrame": true
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "window",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tt_newburbs_trim_01_white_casing",
     "name": "White Window & Door Trim",
@@ -229,10 +226,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -356,17 +354,15 @@
    "material": "Wood",
    "iconSprite": "tt_newburbs_trim_01_white_8",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false,
-    "dontNeedFrame": true,
-    "providesWindowFrame": true
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "window",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tt_newburbs_trim_01_white_casing",
     "name": "White Window & Door Trim",
@@ -449,10 +445,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -467,17 +464,15 @@
    "material": "Wood",
    "iconSprite": "tt_newburbs_trim_01_white_9",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false,
-    "dontNeedFrame": true,
-    "providesWindowFrame": true
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "window",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tt_newburbs_trim_01_white_casing",
     "name": "White Window & Door Trim",
@@ -560,10 +555,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -578,17 +574,15 @@
    "material": "Wood",
    "iconSprite": "tt_newburbs_trim_01_white_10",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false,
-    "dontNeedFrame": true,
-    "providesWindowFrame": true
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "window",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tt_newburbs_trim_01_white_casing",
     "name": "White Window & Door Trim",
@@ -671,10 +665,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -689,17 +684,15 @@
    "material": "Wood",
    "iconSprite": "tt_newburbs_trim_01_white_14",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false,
-    "dontNeedFrame": true,
-    "providesWindowFrame": true
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "window",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tt_newburbs_trim_01_white_casing",
     "name": "White Window & Door Trim",
@@ -782,10 +775,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -800,17 +794,15 @@
    "material": "Wood",
    "iconSprite": "tt_newburbs_trim_01_white_16",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false,
-    "dontNeedFrame": true,
-    "providesWindowFrame": true
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "window",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tt_newburbs_trim_01_white_casing",
     "name": "White Window & Door Trim",
@@ -893,10 +885,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -911,17 +904,15 @@
    "material": "Wood",
    "iconSprite": "tt_newburbs_trim_01_white_17",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false,
-    "dontNeedFrame": true,
-    "providesWindowFrame": true
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "window",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tt_newburbs_trim_01_white_casing",
     "name": "White Window & Door Trim",
@@ -1004,10 +995,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -1022,17 +1014,15 @@
    "material": "Wood",
    "iconSprite": "tt_newburbs_trim_01_white_18",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false,
-    "dontNeedFrame": true,
-    "providesWindowFrame": true
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "window",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tt_newburbs_trim_01_white_casing",
     "name": "White Window & Door Trim",
@@ -1115,10 +1105,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -1133,17 +1124,15 @@
    "material": "Wood",
    "iconSprite": "tt_newburbs_trim_01_white_22",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false,
-    "dontNeedFrame": true,
-    "providesWindowFrame": true
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "window",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tt_newburbs_trim_01_white_casing",
     "name": "White Window & Door Trim",
@@ -1226,10 +1215,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -2135,15 +2125,15 @@
    "material": "Wood",
    "iconSprite": "tt_newburbs_trim_01_white_29",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "wall",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tt_newburbs_trim_01_white_garage",
     "name": "White Garage Door Trim",
@@ -2226,10 +2216,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -2244,15 +2235,15 @@
    "material": "Wood",
    "iconSprite": "tt_newburbs_trim_01_white_30",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "wall",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tt_newburbs_trim_01_white_garage",
     "name": "White Garage Door Trim",
@@ -2335,10 +2326,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -2353,15 +2345,15 @@
    "material": "Wood",
    "iconSprite": "tt_newburbs_trim_01_white_31",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "wall",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tt_newburbs_trim_01_white_garage",
     "name": "White Garage Door Trim",
@@ -2444,10 +2436,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -2695,12 +2688,23 @@
      "id": "built",
      "geometry": {
       "faces": {
-       "E": {
+       "W": {
         "layers": [
          {
           "rows": [
            [
-            "tt_newburbs_trim_01_white_67"
+            "KBWTikiTownExtras_59"
+           ]
+          ]
+         }
+        ]
+       },
+       "N": {
+        "layers": [
+         {
+          "rows": [
+           [
+            "KBWTikiTownExtras_60"
            ]
           ]
          }
@@ -2774,17 +2778,15 @@
    "material": "Wood",
    "iconSprite": "tt_newburbs_trim_02_red_0",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false,
-    "dontNeedFrame": true,
-    "providesWindowFrame": true
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "window",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tt_newburbs_trim_02_red_casing",
     "name": "Red Window & Door Trim",
@@ -2878,10 +2880,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -2896,17 +2899,15 @@
    "material": "Wood",
    "iconSprite": "tt_newburbs_trim_02_red_1",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false,
-    "dontNeedFrame": true,
-    "providesWindowFrame": true
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "window",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tt_newburbs_trim_02_red_casing",
     "name": "Red Window & Door Trim",
@@ -2989,10 +2990,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -3116,17 +3118,15 @@
    "material": "Wood",
    "iconSprite": "tt_newburbs_trim_02_red_8",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false,
-    "dontNeedFrame": true,
-    "providesWindowFrame": true
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "window",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tt_newburbs_trim_02_red_casing",
     "name": "Red Window & Door Trim",
@@ -3209,10 +3209,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -3227,17 +3228,15 @@
    "material": "Wood",
    "iconSprite": "tt_newburbs_trim_02_red_9",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false,
-    "dontNeedFrame": true,
-    "providesWindowFrame": true
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "window",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tt_newburbs_trim_02_red_casing",
     "name": "Red Window & Door Trim",
@@ -3320,10 +3319,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -3338,17 +3338,15 @@
    "material": "Wood",
    "iconSprite": "tt_newburbs_trim_02_red_10",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false,
-    "dontNeedFrame": true,
-    "providesWindowFrame": true
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "window",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tt_newburbs_trim_02_red_casing",
     "name": "Red Window & Door Trim",
@@ -3431,10 +3429,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -3449,17 +3448,15 @@
    "material": "Wood",
    "iconSprite": "tt_newburbs_trim_02_red_14",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false,
-    "dontNeedFrame": true,
-    "providesWindowFrame": true
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "window",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tt_newburbs_trim_02_red_casing",
     "name": "Red Window & Door Trim",
@@ -3542,10 +3539,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -3560,17 +3558,15 @@
    "material": "Wood",
    "iconSprite": "tt_newburbs_trim_02_red_16",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false,
-    "dontNeedFrame": true,
-    "providesWindowFrame": true
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "window",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tt_newburbs_trim_02_red_casing",
     "name": "Red Window & Door Trim",
@@ -3653,10 +3649,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -3671,17 +3668,15 @@
    "material": "Wood",
    "iconSprite": "tt_newburbs_trim_02_red_17",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false,
-    "dontNeedFrame": true,
-    "providesWindowFrame": true
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "window",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tt_newburbs_trim_02_red_casing",
     "name": "Red Window & Door Trim",
@@ -3764,10 +3759,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -3782,17 +3778,15 @@
    "material": "Wood",
    "iconSprite": "tt_newburbs_trim_02_red_18",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false,
-    "dontNeedFrame": true,
-    "providesWindowFrame": true
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "window",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tt_newburbs_trim_02_red_casing",
     "name": "Red Window & Door Trim",
@@ -3875,10 +3869,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -3893,17 +3888,15 @@
    "material": "Wood",
    "iconSprite": "tt_newburbs_trim_02_red_22",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false,
-    "dontNeedFrame": true,
-    "providesWindowFrame": true
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "window",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tt_newburbs_trim_02_red_casing",
     "name": "Red Window & Door Trim",
@@ -3986,10 +3979,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -4895,15 +4889,15 @@
    "material": "Wood",
    "iconSprite": "tt_newburbs_trim_02_red_29",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "wall",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tt_newburbs_trim_02_red_garage",
     "name": "Red Garage Door Trim",
@@ -4986,10 +4980,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -5004,15 +4999,15 @@
    "material": "Wood",
    "iconSprite": "tt_newburbs_trim_02_red_30",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "wall",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tt_newburbs_trim_02_red_garage",
     "name": "Red Garage Door Trim",
@@ -5095,10 +5090,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -5113,15 +5109,15 @@
    "material": "Wood",
    "iconSprite": "tt_newburbs_trim_02_red_31",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "wall",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tt_newburbs_trim_02_red_garage",
     "name": "Red Garage Door Trim",
@@ -5204,10 +5200,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -5455,12 +5452,23 @@
      "id": "built",
      "geometry": {
       "faces": {
-       "E": {
+       "W": {
         "layers": [
          {
           "rows": [
            [
-            "tt_newburbs_trim_02_red_67"
+            "KBWTikiTownExtras_61"
+           ]
+          ]
+         }
+        ]
+       },
+       "N": {
+        "layers": [
+         {
+          "rows": [
+           [
+            "KBWTikiTownExtras_62"
            ]
           ]
          }
@@ -5534,17 +5542,15 @@
    "material": "Wood",
    "iconSprite": "tt_newburbs_trim_05_darkgreen_0",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false,
-    "dontNeedFrame": true,
-    "providesWindowFrame": true
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "window",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tt_newburbs_trim_05_darkgreen_casing",
     "name": "Dark Green Window & Door Trim",
@@ -5638,10 +5644,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -5656,17 +5663,15 @@
    "material": "Wood",
    "iconSprite": "tt_newburbs_trim_05_darkgreen_1",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false,
-    "dontNeedFrame": true,
-    "providesWindowFrame": true
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "window",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tt_newburbs_trim_05_darkgreen_casing",
     "name": "Dark Green Window & Door Trim",
@@ -5749,10 +5754,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -5876,17 +5882,15 @@
    "material": "Wood",
    "iconSprite": "tt_newburbs_trim_05_darkgreen_8",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false,
-    "dontNeedFrame": true,
-    "providesWindowFrame": true
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "window",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tt_newburbs_trim_05_darkgreen_casing",
     "name": "Dark Green Window & Door Trim",
@@ -5969,10 +5973,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -5987,17 +5992,15 @@
    "material": "Wood",
    "iconSprite": "tt_newburbs_trim_05_darkgreen_9",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false,
-    "dontNeedFrame": true,
-    "providesWindowFrame": true
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "window",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tt_newburbs_trim_05_darkgreen_casing",
     "name": "Dark Green Window & Door Trim",
@@ -6080,10 +6083,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -6098,17 +6102,15 @@
    "material": "Wood",
    "iconSprite": "tt_newburbs_trim_05_darkgreen_10",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false,
-    "dontNeedFrame": true,
-    "providesWindowFrame": true
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "window",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tt_newburbs_trim_05_darkgreen_casing",
     "name": "Dark Green Window & Door Trim",
@@ -6191,10 +6193,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -6209,17 +6212,15 @@
    "material": "Wood",
    "iconSprite": "tt_newburbs_trim_05_darkgreen_14",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false,
-    "dontNeedFrame": true,
-    "providesWindowFrame": true
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "window",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tt_newburbs_trim_05_darkgreen_casing",
     "name": "Dark Green Window & Door Trim",
@@ -6302,10 +6303,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -6320,17 +6322,15 @@
    "material": "Wood",
    "iconSprite": "tt_newburbs_trim_05_darkgreen_16",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false,
-    "dontNeedFrame": true,
-    "providesWindowFrame": true
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "window",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tt_newburbs_trim_05_darkgreen_casing",
     "name": "Dark Green Window & Door Trim",
@@ -6413,10 +6413,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -6431,17 +6432,15 @@
    "material": "Wood",
    "iconSprite": "tt_newburbs_trim_05_darkgreen_17",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false,
-    "dontNeedFrame": true,
-    "providesWindowFrame": true
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "window",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tt_newburbs_trim_05_darkgreen_casing",
     "name": "Dark Green Window & Door Trim",
@@ -6524,10 +6523,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -6542,17 +6542,15 @@
    "material": "Wood",
    "iconSprite": "tt_newburbs_trim_05_darkgreen_18",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false,
-    "dontNeedFrame": true,
-    "providesWindowFrame": true
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "window",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tt_newburbs_trim_05_darkgreen_casing",
     "name": "Dark Green Window & Door Trim",
@@ -6635,10 +6633,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -6653,17 +6652,15 @@
    "material": "Wood",
    "iconSprite": "tt_newburbs_trim_05_darkgreen_22",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false,
-    "dontNeedFrame": true,
-    "providesWindowFrame": true
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "window",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tt_newburbs_trim_05_darkgreen_casing",
     "name": "Dark Green Window & Door Trim",
@@ -6746,10 +6743,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -7655,15 +7653,15 @@
    "material": "Wood",
    "iconSprite": "tt_newburbs_trim_05_darkgreen_29",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "wall",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tt_newburbs_trim_05_darkgreen_garage",
     "name": "Dark Green Garage Door Trim",
@@ -7746,10 +7744,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -7764,15 +7763,15 @@
    "material": "Wood",
    "iconSprite": "tt_newburbs_trim_05_darkgreen_30",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "wall",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tt_newburbs_trim_05_darkgreen_garage",
     "name": "Dark Green Garage Door Trim",
@@ -7855,10 +7854,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -7873,15 +7873,15 @@
    "material": "Wood",
    "iconSprite": "tt_newburbs_trim_05_darkgreen_31",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "wall",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tt_newburbs_trim_05_darkgreen_garage",
     "name": "Dark Green Garage Door Trim",
@@ -7964,10 +7964,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -8215,12 +8216,23 @@
      "id": "built",
      "geometry": {
       "faces": {
-       "E": {
+       "W": {
         "layers": [
          {
           "rows": [
            [
-            "tt_newburbs_trim_05_darkgreen_67"
+            "KBWTikiTownExtras_63"
+           ]
+          ]
+         }
+        ]
+       },
+       "N": {
+        "layers": [
+         {
+          "rows": [
+           [
+            "KBWTikiTownExtras_64"
            ]
           ]
          }
@@ -8294,17 +8306,15 @@
    "material": "Wood",
    "iconSprite": "tt_newburbs_trim_06_darkblue_0",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false,
-    "dontNeedFrame": true,
-    "providesWindowFrame": true
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "window",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tt_newburbs_trim_06_darkblue_casing",
     "name": "Dark Blue Window & Door Trim",
@@ -8398,10 +8408,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -8416,17 +8427,15 @@
    "material": "Wood",
    "iconSprite": "tt_newburbs_trim_06_darkblue_1",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false,
-    "dontNeedFrame": true,
-    "providesWindowFrame": true
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "window",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tt_newburbs_trim_06_darkblue_casing",
     "name": "Dark Blue Window & Door Trim",
@@ -8509,10 +8518,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -8636,17 +8646,15 @@
    "material": "Wood",
    "iconSprite": "tt_newburbs_trim_06_darkblue_8",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false,
-    "dontNeedFrame": true,
-    "providesWindowFrame": true
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "window",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tt_newburbs_trim_06_darkblue_casing",
     "name": "Dark Blue Window & Door Trim",
@@ -8729,10 +8737,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -8747,17 +8756,15 @@
    "material": "Wood",
    "iconSprite": "tt_newburbs_trim_06_darkblue_9",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false,
-    "dontNeedFrame": true,
-    "providesWindowFrame": true
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "window",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tt_newburbs_trim_06_darkblue_casing",
     "name": "Dark Blue Window & Door Trim",
@@ -8840,10 +8847,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -8858,17 +8866,15 @@
    "material": "Wood",
    "iconSprite": "tt_newburbs_trim_06_darkblue_10",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false,
-    "dontNeedFrame": true,
-    "providesWindowFrame": true
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "window",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tt_newburbs_trim_06_darkblue_casing",
     "name": "Dark Blue Window & Door Trim",
@@ -8951,10 +8957,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -8969,17 +8976,15 @@
    "material": "Wood",
    "iconSprite": "tt_newburbs_trim_06_darkblue_14",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false,
-    "dontNeedFrame": true,
-    "providesWindowFrame": true
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "window",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tt_newburbs_trim_06_darkblue_casing",
     "name": "Dark Blue Window & Door Trim",
@@ -9062,10 +9067,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -9080,17 +9086,15 @@
    "material": "Wood",
    "iconSprite": "tt_newburbs_trim_06_darkblue_16",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false,
-    "dontNeedFrame": true,
-    "providesWindowFrame": true
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "window",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tt_newburbs_trim_06_darkblue_casing",
     "name": "Dark Blue Window & Door Trim",
@@ -9173,10 +9177,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -9191,17 +9196,15 @@
    "material": "Wood",
    "iconSprite": "tt_newburbs_trim_06_darkblue_17",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false,
-    "dontNeedFrame": true,
-    "providesWindowFrame": true
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "window",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tt_newburbs_trim_06_darkblue_casing",
     "name": "Dark Blue Window & Door Trim",
@@ -9284,10 +9287,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -9302,17 +9306,15 @@
    "material": "Wood",
    "iconSprite": "tt_newburbs_trim_06_darkblue_18",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false,
-    "dontNeedFrame": true,
-    "providesWindowFrame": true
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "window",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tt_newburbs_trim_06_darkblue_casing",
     "name": "Dark Blue Window & Door Trim",
@@ -9395,10 +9397,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -9413,17 +9416,15 @@
    "material": "Wood",
    "iconSprite": "tt_newburbs_trim_06_darkblue_22",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false,
-    "dontNeedFrame": true,
-    "providesWindowFrame": true
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "window",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tt_newburbs_trim_06_darkblue_casing",
     "name": "Dark Blue Window & Door Trim",
@@ -9506,10 +9507,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -10415,15 +10417,15 @@
    "material": "Wood",
    "iconSprite": "tt_newburbs_trim_06_darkblue_29",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "wall",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tt_newburbs_trim_06_darkblue_garage",
     "name": "Dark Blue Garage Door Trim",
@@ -10506,10 +10508,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -10524,15 +10527,15 @@
    "material": "Wood",
    "iconSprite": "tt_newburbs_trim_06_darkblue_30",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "wall",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tt_newburbs_trim_06_darkblue_garage",
     "name": "Dark Blue Garage Door Trim",
@@ -10615,10 +10618,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -10633,15 +10637,15 @@
    "material": "Wood",
    "iconSprite": "tt_newburbs_trim_06_darkblue_31",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "wall",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tt_newburbs_trim_06_darkblue_garage",
     "name": "Dark Blue Garage Door Trim",
@@ -10724,10 +10728,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -10975,12 +10980,23 @@
      "id": "built",
      "geometry": {
       "faces": {
-       "E": {
+       "W": {
         "layers": [
          {
           "rows": [
            [
-            "tt_newburbs_trim_06_darkblue_67"
+            "KBWTikiTownExtras_65"
+           ]
+          ]
+         }
+        ]
+       },
+       "N": {
+        "layers": [
+         {
+          "rows": [
+           [
+            "KBWTikiTownExtras_66"
            ]
           ]
          }
@@ -11054,17 +11070,15 @@
    "material": "Wood",
    "iconSprite": "tt_newburbs_trim_08_black_0",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false,
-    "dontNeedFrame": true,
-    "providesWindowFrame": true
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "window",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tt_newburbs_trim_08_black_casing",
     "name": "Black Window & Door Trim",
@@ -11158,10 +11172,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -11176,17 +11191,15 @@
    "material": "Wood",
    "iconSprite": "tt_newburbs_trim_08_black_1",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false,
-    "dontNeedFrame": true,
-    "providesWindowFrame": true
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "window",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tt_newburbs_trim_08_black_casing",
     "name": "Black Window & Door Trim",
@@ -11269,10 +11282,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -11396,17 +11410,15 @@
    "material": "Wood",
    "iconSprite": "tt_newburbs_trim_08_black_8",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false,
-    "dontNeedFrame": true,
-    "providesWindowFrame": true
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "window",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tt_newburbs_trim_08_black_casing",
     "name": "Black Window & Door Trim",
@@ -11489,10 +11501,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -11507,17 +11520,15 @@
    "material": "Wood",
    "iconSprite": "tt_newburbs_trim_08_black_9",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false,
-    "dontNeedFrame": true,
-    "providesWindowFrame": true
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "window",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tt_newburbs_trim_08_black_casing",
     "name": "Black Window & Door Trim",
@@ -11600,10 +11611,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -11618,17 +11630,15 @@
    "material": "Wood",
    "iconSprite": "tt_newburbs_trim_08_black_10",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false,
-    "dontNeedFrame": true,
-    "providesWindowFrame": true
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "window",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tt_newburbs_trim_08_black_casing",
     "name": "Black Window & Door Trim",
@@ -11711,10 +11721,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -11729,17 +11740,15 @@
    "material": "Wood",
    "iconSprite": "tt_newburbs_trim_08_black_14",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false,
-    "dontNeedFrame": true,
-    "providesWindowFrame": true
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "window",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tt_newburbs_trim_08_black_casing",
     "name": "Black Window & Door Trim",
@@ -11822,10 +11831,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -11840,17 +11850,15 @@
    "material": "Wood",
    "iconSprite": "tt_newburbs_trim_08_black_16",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false,
-    "dontNeedFrame": true,
-    "providesWindowFrame": true
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "window",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tt_newburbs_trim_08_black_casing",
     "name": "Black Window & Door Trim",
@@ -11933,10 +11941,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -11951,17 +11960,15 @@
    "material": "Wood",
    "iconSprite": "tt_newburbs_trim_08_black_17",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false,
-    "dontNeedFrame": true,
-    "providesWindowFrame": true
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "window",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tt_newburbs_trim_08_black_casing",
     "name": "Black Window & Door Trim",
@@ -12044,10 +12051,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -12062,17 +12070,15 @@
    "material": "Wood",
    "iconSprite": "tt_newburbs_trim_08_black_18",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false,
-    "dontNeedFrame": true,
-    "providesWindowFrame": true
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "window",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tt_newburbs_trim_08_black_casing",
     "name": "Black Window & Door Trim",
@@ -12155,10 +12161,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -12173,17 +12180,15 @@
    "material": "Wood",
    "iconSprite": "tt_newburbs_trim_08_black_22",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false,
-    "dontNeedFrame": true,
-    "providesWindowFrame": true
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "window",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tt_newburbs_trim_08_black_casing",
     "name": "Black Window & Door Trim",
@@ -12266,10 +12271,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -13175,15 +13181,15 @@
    "material": "Wood",
    "iconSprite": "tt_newburbs_trim_08_black_29",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "wall",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tt_newburbs_trim_08_black_garage",
     "name": "Black Garage Door Trim",
@@ -13266,10 +13272,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -13284,15 +13291,15 @@
    "material": "Wood",
    "iconSprite": "tt_newburbs_trim_08_black_30",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "wall",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tt_newburbs_trim_08_black_garage",
     "name": "Black Garage Door Trim",
@@ -13375,10 +13382,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -13393,15 +13401,15 @@
    "material": "Wood",
    "iconSprite": "tt_newburbs_trim_08_black_31",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "wall",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tt_newburbs_trim_08_black_garage",
     "name": "Black Garage Door Trim",
@@ -13484,10 +13492,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -13735,12 +13744,23 @@
      "id": "built",
      "geometry": {
       "faces": {
-       "E": {
+       "W": {
         "layers": [
          {
           "rows": [
            [
-            "tt_newburbs_trim_08_black_67"
+            "KBWTikiTownExtras_67"
+           ]
+          ]
+         }
+        ]
+       },
+       "N": {
+        "layers": [
+         {
+          "rows": [
+           [
+            "KBWTikiTownExtras_68"
            ]
           ]
          }
@@ -13814,17 +13834,15 @@
    "material": "Wood",
    "iconSprite": "tt_newburbs_trim_add_01_brightred_0",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false,
-    "dontNeedFrame": true,
-    "providesWindowFrame": true
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "window",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tt_newburbs_trim_add_01_brightred_casing",
     "name": "Bright Red Window & Door Trim",
@@ -13918,10 +13936,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -13936,17 +13955,15 @@
    "material": "Wood",
    "iconSprite": "tt_newburbs_trim_add_01_brightred_1",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false,
-    "dontNeedFrame": true,
-    "providesWindowFrame": true
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "window",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tt_newburbs_trim_add_01_brightred_casing",
     "name": "Bright Red Window & Door Trim",
@@ -14029,10 +14046,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -14156,17 +14174,15 @@
    "material": "Wood",
    "iconSprite": "tt_newburbs_trim_add_01_brightred_8",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false,
-    "dontNeedFrame": true,
-    "providesWindowFrame": true
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "window",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tt_newburbs_trim_add_01_brightred_casing",
     "name": "Bright Red Window & Door Trim",
@@ -14249,10 +14265,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -14267,17 +14284,15 @@
    "material": "Wood",
    "iconSprite": "tt_newburbs_trim_add_01_brightred_9",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false,
-    "dontNeedFrame": true,
-    "providesWindowFrame": true
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "window",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tt_newburbs_trim_add_01_brightred_casing",
     "name": "Bright Red Window & Door Trim",
@@ -14360,10 +14375,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -14378,17 +14394,15 @@
    "material": "Wood",
    "iconSprite": "tt_newburbs_trim_add_01_brightred_10",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false,
-    "dontNeedFrame": true,
-    "providesWindowFrame": true
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "window",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tt_newburbs_trim_add_01_brightred_casing",
     "name": "Bright Red Window & Door Trim",
@@ -14471,10 +14485,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -14489,17 +14504,15 @@
    "material": "Wood",
    "iconSprite": "tt_newburbs_trim_add_01_brightred_14",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false,
-    "dontNeedFrame": true,
-    "providesWindowFrame": true
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "window",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tt_newburbs_trim_add_01_brightred_casing",
     "name": "Bright Red Window & Door Trim",
@@ -14582,10 +14595,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -14600,17 +14614,15 @@
    "material": "Wood",
    "iconSprite": "tt_newburbs_trim_add_01_brightred_16",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false,
-    "dontNeedFrame": true,
-    "providesWindowFrame": true
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "window",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tt_newburbs_trim_add_01_brightred_casing",
     "name": "Bright Red Window & Door Trim",
@@ -14693,10 +14705,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -14711,17 +14724,15 @@
    "material": "Wood",
    "iconSprite": "tt_newburbs_trim_add_01_brightred_17",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false,
-    "dontNeedFrame": true,
-    "providesWindowFrame": true
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "window",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tt_newburbs_trim_add_01_brightred_casing",
     "name": "Bright Red Window & Door Trim",
@@ -14804,10 +14815,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -14822,17 +14834,15 @@
    "material": "Wood",
    "iconSprite": "tt_newburbs_trim_add_01_brightred_18",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false,
-    "dontNeedFrame": true,
-    "providesWindowFrame": true
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "window",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tt_newburbs_trim_add_01_brightred_casing",
     "name": "Bright Red Window & Door Trim",
@@ -14915,10 +14925,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -14933,17 +14944,15 @@
    "material": "Wood",
    "iconSprite": "tt_newburbs_trim_add_01_brightred_22",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false,
-    "dontNeedFrame": true,
-    "providesWindowFrame": true
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "window",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tt_newburbs_trim_add_01_brightred_casing",
     "name": "Bright Red Window & Door Trim",
@@ -15026,10 +15035,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -15935,15 +15945,15 @@
    "material": "Wood",
    "iconSprite": "tt_newburbs_trim_add_01_brightred_29",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "wall",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tt_newburbs_trim_add_01_brightred_garage",
     "name": "Bright Red Garage Door Trim",
@@ -16026,10 +16036,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -16044,15 +16055,15 @@
    "material": "Wood",
    "iconSprite": "tt_newburbs_trim_add_01_brightred_30",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "wall",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tt_newburbs_trim_add_01_brightred_garage",
     "name": "Bright Red Garage Door Trim",
@@ -16135,10 +16146,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -16153,15 +16165,15 @@
    "material": "Wood",
    "iconSprite": "tt_newburbs_trim_add_01_brightred_31",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "wall",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tt_newburbs_trim_add_01_brightred_garage",
     "name": "Bright Red Garage Door Trim",
@@ -16244,10 +16256,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -16495,12 +16508,23 @@
      "id": "built",
      "geometry": {
       "faces": {
-       "E": {
+       "W": {
         "layers": [
          {
           "rows": [
            [
-            "tt_newburbs_trim_add_01_brightred_67"
+            "KBWTikiTownExtras_69"
+           ]
+          ]
+         }
+        ]
+       },
+       "N": {
+        "layers": [
+         {
+          "rows": [
+           [
+            "KBWTikiTownExtras_70"
            ]
           ]
          }
@@ -16574,17 +16598,15 @@
    "material": "Wood",
    "iconSprite": "tt_newburbs_trim_add_01_orange_0",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false,
-    "dontNeedFrame": true,
-    "providesWindowFrame": true
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "window",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tt_newburbs_trim_add_01_orange_casing",
     "name": "Orange Window & Door Trim",
@@ -16678,10 +16700,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -16696,17 +16719,15 @@
    "material": "Wood",
    "iconSprite": "tt_newburbs_trim_add_01_orange_1",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false,
-    "dontNeedFrame": true,
-    "providesWindowFrame": true
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "window",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tt_newburbs_trim_add_01_orange_casing",
     "name": "Orange Window & Door Trim",
@@ -16789,10 +16810,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -16916,17 +16938,15 @@
    "material": "Wood",
    "iconSprite": "tt_newburbs_trim_add_01_orange_8",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false,
-    "dontNeedFrame": true,
-    "providesWindowFrame": true
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "window",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tt_newburbs_trim_add_01_orange_casing",
     "name": "Orange Window & Door Trim",
@@ -17009,10 +17029,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -17027,17 +17048,15 @@
    "material": "Wood",
    "iconSprite": "tt_newburbs_trim_add_01_orange_9",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false,
-    "dontNeedFrame": true,
-    "providesWindowFrame": true
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "window",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tt_newburbs_trim_add_01_orange_casing",
     "name": "Orange Window & Door Trim",
@@ -17120,10 +17139,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -17138,17 +17158,15 @@
    "material": "Wood",
    "iconSprite": "tt_newburbs_trim_add_01_orange_10",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false,
-    "dontNeedFrame": true,
-    "providesWindowFrame": true
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "window",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tt_newburbs_trim_add_01_orange_casing",
     "name": "Orange Window & Door Trim",
@@ -17231,10 +17249,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -17249,17 +17268,15 @@
    "material": "Wood",
    "iconSprite": "tt_newburbs_trim_add_01_orange_14",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false,
-    "dontNeedFrame": true,
-    "providesWindowFrame": true
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "window",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tt_newburbs_trim_add_01_orange_casing",
     "name": "Orange Window & Door Trim",
@@ -17342,10 +17359,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -17360,17 +17378,15 @@
    "material": "Wood",
    "iconSprite": "tt_newburbs_trim_add_01_orange_16",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false,
-    "dontNeedFrame": true,
-    "providesWindowFrame": true
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "window",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tt_newburbs_trim_add_01_orange_casing",
     "name": "Orange Window & Door Trim",
@@ -17453,10 +17469,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -17471,17 +17488,15 @@
    "material": "Wood",
    "iconSprite": "tt_newburbs_trim_add_01_orange_17",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false,
-    "dontNeedFrame": true,
-    "providesWindowFrame": true
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "window",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tt_newburbs_trim_add_01_orange_casing",
     "name": "Orange Window & Door Trim",
@@ -17564,10 +17579,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -17582,17 +17598,15 @@
    "material": "Wood",
    "iconSprite": "tt_newburbs_trim_add_01_orange_18",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false,
-    "dontNeedFrame": true,
-    "providesWindowFrame": true
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "window",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tt_newburbs_trim_add_01_orange_casing",
     "name": "Orange Window & Door Trim",
@@ -17675,10 +17689,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -17693,17 +17708,15 @@
    "material": "Wood",
    "iconSprite": "tt_newburbs_trim_add_01_orange_22",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false,
-    "dontNeedFrame": true,
-    "providesWindowFrame": true
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "window",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tt_newburbs_trim_add_01_orange_casing",
     "name": "Orange Window & Door Trim",
@@ -17786,10 +17799,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -18695,15 +18709,15 @@
    "material": "Wood",
    "iconSprite": "tt_newburbs_trim_add_01_orange_29",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "wall",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tt_newburbs_trim_add_01_orange_garage",
     "name": "Orange Garage Door Trim",
@@ -18786,10 +18800,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -18804,15 +18819,15 @@
    "material": "Wood",
    "iconSprite": "tt_newburbs_trim_add_01_orange_30",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "wall",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tt_newburbs_trim_add_01_orange_garage",
     "name": "Orange Garage Door Trim",
@@ -18895,10 +18910,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -18913,15 +18929,15 @@
    "material": "Wood",
    "iconSprite": "tt_newburbs_trim_add_01_orange_31",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "wall",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tt_newburbs_trim_add_01_orange_garage",
     "name": "Orange Garage Door Trim",
@@ -19004,10 +19020,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -19255,12 +19272,23 @@
      "id": "built",
      "geometry": {
       "faces": {
-       "E": {
+       "W": {
         "layers": [
          {
           "rows": [
            [
-            "tt_newburbs_trim_add_01_orange_67"
+            "KBWTikiTownExtras_71"
+           ]
+          ]
+         }
+        ]
+       },
+       "N": {
+        "layers": [
+         {
+          "rows": [
+           [
+            "KBWTikiTownExtras_72"
            ]
           ]
          }
@@ -19334,17 +19362,15 @@
    "material": "Wood",
    "iconSprite": "tikitown_trim_02_yellow_0",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false,
-    "dontNeedFrame": true,
-    "providesWindowFrame": true
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "window",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tikitown_trim_02_yellow_casing",
     "name": "Yellow Window & Door Trim",
@@ -19438,10 +19464,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -19456,17 +19483,15 @@
    "material": "Wood",
    "iconSprite": "tikitown_trim_02_yellow_1",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false,
-    "dontNeedFrame": true,
-    "providesWindowFrame": true
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "window",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tikitown_trim_02_yellow_casing",
     "name": "Yellow Window & Door Trim",
@@ -19549,10 +19574,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -19676,17 +19702,15 @@
    "material": "Wood",
    "iconSprite": "tikitown_trim_02_yellow_8",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false,
-    "dontNeedFrame": true,
-    "providesWindowFrame": true
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "window",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tikitown_trim_02_yellow_casing",
     "name": "Yellow Window & Door Trim",
@@ -19769,10 +19793,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -19787,17 +19812,15 @@
    "material": "Wood",
    "iconSprite": "tikitown_trim_02_yellow_9",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false,
-    "dontNeedFrame": true,
-    "providesWindowFrame": true
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "window",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tikitown_trim_02_yellow_casing",
     "name": "Yellow Window & Door Trim",
@@ -19880,10 +19903,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -19898,17 +19922,15 @@
    "material": "Wood",
    "iconSprite": "tikitown_trim_02_yellow_10",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false,
-    "dontNeedFrame": true,
-    "providesWindowFrame": true
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "window",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tikitown_trim_02_yellow_casing",
     "name": "Yellow Window & Door Trim",
@@ -19991,10 +20013,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -20009,17 +20032,15 @@
    "material": "Wood",
    "iconSprite": "tikitown_trim_02_yellow_14",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false,
-    "dontNeedFrame": true,
-    "providesWindowFrame": true
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "window",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tikitown_trim_02_yellow_casing",
     "name": "Yellow Window & Door Trim",
@@ -20102,10 +20123,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -20120,17 +20142,15 @@
    "material": "Wood",
    "iconSprite": "tikitown_trim_02_yellow_16",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false,
-    "dontNeedFrame": true,
-    "providesWindowFrame": true
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "window",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tikitown_trim_02_yellow_casing",
     "name": "Yellow Window & Door Trim",
@@ -20213,10 +20233,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -20231,17 +20252,15 @@
    "material": "Wood",
    "iconSprite": "tikitown_trim_02_yellow_17",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false,
-    "dontNeedFrame": true,
-    "providesWindowFrame": true
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "window",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tikitown_trim_02_yellow_casing",
     "name": "Yellow Window & Door Trim",
@@ -20324,10 +20343,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -20342,17 +20362,15 @@
    "material": "Wood",
    "iconSprite": "tikitown_trim_02_yellow_18",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false,
-    "dontNeedFrame": true,
-    "providesWindowFrame": true
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "window",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tikitown_trim_02_yellow_casing",
     "name": "Yellow Window & Door Trim",
@@ -20435,10 +20453,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -20453,17 +20472,15 @@
    "material": "Wood",
    "iconSprite": "tikitown_trim_02_yellow_22",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false,
-    "dontNeedFrame": true,
-    "providesWindowFrame": true
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "window",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tikitown_trim_02_yellow_casing",
     "name": "Yellow Window & Door Trim",
@@ -20546,10 +20563,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -21455,15 +21473,15 @@
    "material": "Wood",
    "iconSprite": "tikitown_trim_02_yellow_29",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "wall",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tikitown_trim_02_yellow_garage",
     "name": "Yellow Garage Door Trim",
@@ -21546,10 +21564,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -21564,15 +21583,15 @@
    "material": "Wood",
    "iconSprite": "tikitown_trim_02_yellow_30",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "wall",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tikitown_trim_02_yellow_garage",
     "name": "Yellow Garage Door Trim",
@@ -21655,10 +21674,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -21673,15 +21693,15 @@
    "material": "Wood",
    "iconSprite": "tikitown_trim_02_yellow_31",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "wall",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tikitown_trim_02_yellow_garage",
     "name": "Yellow Garage Door Trim",
@@ -21764,10 +21784,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -22015,12 +22036,23 @@
      "id": "built",
      "geometry": {
       "faces": {
-       "E": {
+       "W": {
         "layers": [
          {
           "rows": [
            [
-            "tikitown_trim_02_yellow_67"
+            "KBWTikiTownExtras_73"
+           ]
+          ]
+         }
+        ]
+       },
+       "N": {
+        "layers": [
+         {
+          "rows": [
+           [
+            "KBWTikiTownExtras_74"
            ]
           ]
          }
@@ -22094,17 +22126,15 @@
    "material": "Wood",
    "iconSprite": "tikitown_trim_03_orange_0",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false,
-    "dontNeedFrame": true,
-    "providesWindowFrame": true
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "window",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tikitown_trim_03_orange_casing",
     "name": "Bright Orange Window & Door Trim",
@@ -22198,10 +22228,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -22216,17 +22247,15 @@
    "material": "Wood",
    "iconSprite": "tikitown_trim_03_orange_1",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false,
-    "dontNeedFrame": true,
-    "providesWindowFrame": true
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "window",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tikitown_trim_03_orange_casing",
     "name": "Bright Orange Window & Door Trim",
@@ -22309,10 +22338,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -22436,17 +22466,15 @@
    "material": "Wood",
    "iconSprite": "tikitown_trim_03_orange_8",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false,
-    "dontNeedFrame": true,
-    "providesWindowFrame": true
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "window",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tikitown_trim_03_orange_casing",
     "name": "Bright Orange Window & Door Trim",
@@ -22529,10 +22557,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -22547,17 +22576,15 @@
    "material": "Wood",
    "iconSprite": "tikitown_trim_03_orange_9",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false,
-    "dontNeedFrame": true,
-    "providesWindowFrame": true
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "window",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tikitown_trim_03_orange_casing",
     "name": "Bright Orange Window & Door Trim",
@@ -22640,10 +22667,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -22658,17 +22686,15 @@
    "material": "Wood",
    "iconSprite": "tikitown_trim_03_orange_10",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false,
-    "dontNeedFrame": true,
-    "providesWindowFrame": true
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "window",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tikitown_trim_03_orange_casing",
     "name": "Bright Orange Window & Door Trim",
@@ -22751,10 +22777,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -22769,17 +22796,15 @@
    "material": "Wood",
    "iconSprite": "tikitown_trim_03_orange_14",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false,
-    "dontNeedFrame": true,
-    "providesWindowFrame": true
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "window",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tikitown_trim_03_orange_casing",
     "name": "Bright Orange Window & Door Trim",
@@ -22862,10 +22887,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -22880,17 +22906,15 @@
    "material": "Wood",
    "iconSprite": "tikitown_trim_03_orange_16",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false,
-    "dontNeedFrame": true,
-    "providesWindowFrame": true
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "window",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tikitown_trim_03_orange_casing",
     "name": "Bright Orange Window & Door Trim",
@@ -22973,10 +22997,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -22991,17 +23016,15 @@
    "material": "Wood",
    "iconSprite": "tikitown_trim_03_orange_17",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false,
-    "dontNeedFrame": true,
-    "providesWindowFrame": true
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "window",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tikitown_trim_03_orange_casing",
     "name": "Bright Orange Window & Door Trim",
@@ -23084,10 +23107,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -23102,17 +23126,15 @@
    "material": "Wood",
    "iconSprite": "tikitown_trim_03_orange_18",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false,
-    "dontNeedFrame": true,
-    "providesWindowFrame": true
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "window",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tikitown_trim_03_orange_casing",
     "name": "Bright Orange Window & Door Trim",
@@ -23195,10 +23217,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -23213,17 +23236,15 @@
    "material": "Wood",
    "iconSprite": "tikitown_trim_03_orange_22",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false,
-    "dontNeedFrame": true,
-    "providesWindowFrame": true
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "window",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tikitown_trim_03_orange_casing",
     "name": "Bright Orange Window & Door Trim",
@@ -23306,10 +23327,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -24215,15 +24237,15 @@
    "material": "Wood",
    "iconSprite": "tikitown_trim_03_orange_29",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "wall",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tikitown_trim_03_orange_garage",
     "name": "Bright Orange Garage Door Trim",
@@ -24306,10 +24328,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -24324,15 +24347,15 @@
    "material": "Wood",
    "iconSprite": "tikitown_trim_03_orange_30",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "wall",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tikitown_trim_03_orange_garage",
     "name": "Bright Orange Garage Door Trim",
@@ -24415,10 +24438,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -24433,15 +24457,15 @@
    "material": "Wood",
    "iconSprite": "tikitown_trim_03_orange_31",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "wall",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tikitown_trim_03_orange_garage",
     "name": "Bright Orange Garage Door Trim",
@@ -24524,10 +24548,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -24775,12 +24800,23 @@
      "id": "built",
      "geometry": {
       "faces": {
-       "E": {
+       "W": {
         "layers": [
          {
           "rows": [
            [
-            "tikitown_trim_03_orange_67"
+            "KBWTikiTownExtras_75"
+           ]
+          ]
+         }
+        ]
+       },
+       "N": {
+        "layers": [
+         {
+          "rows": [
+           [
+            "KBWTikiTownExtras_76"
            ]
           ]
          }
@@ -24854,17 +24890,15 @@
    "material": "Wood",
    "iconSprite": "tikitown_trim_04_gray_0",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false,
-    "dontNeedFrame": true,
-    "providesWindowFrame": true
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "window",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tikitown_trim_04_gray_casing",
     "name": "Gray Window & Door Trim",
@@ -24958,10 +24992,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -24976,17 +25011,15 @@
    "material": "Wood",
    "iconSprite": "tikitown_trim_04_gray_1",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false,
-    "dontNeedFrame": true,
-    "providesWindowFrame": true
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "window",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tikitown_trim_04_gray_casing",
     "name": "Gray Window & Door Trim",
@@ -25069,10 +25102,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -25196,17 +25230,15 @@
    "material": "Wood",
    "iconSprite": "tikitown_trim_04_gray_8",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false,
-    "dontNeedFrame": true,
-    "providesWindowFrame": true
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "window",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tikitown_trim_04_gray_casing",
     "name": "Gray Window & Door Trim",
@@ -25289,10 +25321,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -25307,17 +25340,15 @@
    "material": "Wood",
    "iconSprite": "tikitown_trim_04_gray_9",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false,
-    "dontNeedFrame": true,
-    "providesWindowFrame": true
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "window",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tikitown_trim_04_gray_casing",
     "name": "Gray Window & Door Trim",
@@ -25400,10 +25431,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -25418,17 +25450,15 @@
    "material": "Wood",
    "iconSprite": "tikitown_trim_04_gray_10",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false,
-    "dontNeedFrame": true,
-    "providesWindowFrame": true
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "window",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tikitown_trim_04_gray_casing",
     "name": "Gray Window & Door Trim",
@@ -25511,10 +25541,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -25529,17 +25560,15 @@
    "material": "Wood",
    "iconSprite": "tikitown_trim_04_gray_14",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false,
-    "dontNeedFrame": true,
-    "providesWindowFrame": true
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "window",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tikitown_trim_04_gray_casing",
     "name": "Gray Window & Door Trim",
@@ -25622,10 +25651,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -25640,17 +25670,15 @@
    "material": "Wood",
    "iconSprite": "tikitown_trim_04_gray_16",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false,
-    "dontNeedFrame": true,
-    "providesWindowFrame": true
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "window",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tikitown_trim_04_gray_casing",
     "name": "Gray Window & Door Trim",
@@ -25733,10 +25761,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -25751,17 +25780,15 @@
    "material": "Wood",
    "iconSprite": "tikitown_trim_04_gray_17",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false,
-    "dontNeedFrame": true,
-    "providesWindowFrame": true
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "window",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tikitown_trim_04_gray_casing",
     "name": "Gray Window & Door Trim",
@@ -25844,10 +25871,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -25862,17 +25890,15 @@
    "material": "Wood",
    "iconSprite": "tikitown_trim_04_gray_18",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false,
-    "dontNeedFrame": true,
-    "providesWindowFrame": true
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "window",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tikitown_trim_04_gray_casing",
     "name": "Gray Window & Door Trim",
@@ -25955,10 +25981,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -25973,17 +26000,15 @@
    "material": "Wood",
    "iconSprite": "tikitown_trim_04_gray_22",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false,
-    "dontNeedFrame": true,
-    "providesWindowFrame": true
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "window",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tikitown_trim_04_gray_casing",
     "name": "Gray Window & Door Trim",
@@ -26066,10 +26091,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -26975,15 +27001,15 @@
    "material": "Wood",
    "iconSprite": "tikitown_trim_04_gray_29",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "wall",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tikitown_trim_04_gray_garage",
     "name": "Gray Garage Door Trim",
@@ -27066,10 +27092,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -27084,15 +27111,15 @@
    "material": "Wood",
    "iconSprite": "tikitown_trim_04_gray_30",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "wall",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tikitown_trim_04_gray_garage",
     "name": "Gray Garage Door Trim",
@@ -27175,10 +27202,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -27193,15 +27221,15 @@
    "material": "Wood",
    "iconSprite": "tikitown_trim_04_gray_31",
    "placement": {
-    "kind": "wall",
-    "requiresFloor": false
+    "kind": "overlay",
+    "needToBeAgainstWall": true
    },
    "tags": [
     "tikitown",
     "drazion",
     "newburbs-trim"
    ],
-   "pieceClass": "wall",
+   "pieceClass": "decoration",
    "group": {
     "id": "tikitown.newburbs_trim.tikitown_trim_04_gray_garage",
     "name": "Gray Garage Door Trim",
@@ -27284,10 +27312,11 @@
       "category": "Carpentry"
      },
      "object": {
-      "isThumpable": true,
+      "blockAllSquare": false,
+      "canPassThrough": true,
+      "canBarricade": false,
       "dismantable": true
-     },
-     "health": 150
+     }
     }
    ]
   },
@@ -27535,12 +27564,23 @@
      "id": "built",
      "geometry": {
       "faces": {
-       "E": {
+       "W": {
         "layers": [
          {
           "rows": [
            [
-            "tikitown_trim_04_gray_67"
+            "KBWTikiTownExtras_77"
+           ]
+          ]
+         }
+        ]
+       },
+       "N": {
+        "layers": [
+         {
+          "rows": [
+           [
+            "KBWTikiTownExtras_78"
            ]
           ]
          }

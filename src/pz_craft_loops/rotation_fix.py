@@ -247,15 +247,66 @@ def _lua_val(v):
     return ('"%s"' % v) if isinstance(v, str) else ("%d" % v)
 
 
-def write_rotation_lua(path, offsets):
+def write_rotation_lua(path, offsets, placement_wrap=True):
+    """placement_wrap=False drops the ISMoveableSpriteProps.new wrap (only needed for entries with a MoveType override;
+    the Expansion's Raven Creek file has none, and the Community file already wraps for the whole game)."""
     lines = []
     for s in sorted(offsets):
         vals = ", ".join("%s = %s" % (kk, _lua_val(offsets[s][kk])) for kk in sorted(offsets[s]))
         lines.append('    ["%s"] = { %s },' % (s, vals))
-    lua = _LUA_HEAD + "\n".join(lines) + "\n" + _LUA_TAIL
+    tail = _LUA_TAIL
+    if not placement_wrap:
+        a = tail.index("-- Moveable placement (picking")
+        b = tail.index("if Events.OnLoadedTileDefinitions")
+        tail = tail[:a] + tail[b:]
+        tail = "".join(l for l in tail.splitlines(True) if "wrapMoveableProps" not in l)
+    lua = _LUA_HEAD + "\n".join(lines) + "\n" + tail
     for bad in ("next(", "goto ", "//", "debug."):
         if bad in lua.replace("-- AUTO-GENERATED", ""):
             raise RuntimeError("Kahlua-unsafe construct in %s: %s" % (LUA_NAME, bad))
     os.makedirs(os.path.dirname(path), exist_ok=True)
     open(path, "w", encoding="utf-8", newline="\n").write(lua)
     return len(offsets)
+
+
+# ---- Knox Buildworks Expansion (bug scan C-3, note 135) ------------------------------------------------------------
+# The Raven Creek pieces WE's Expansion builds (raven_02..10) have tile data without the engine's face offsets (WE's
+# kbwravencreek.tiles: 0 of 100 sprites carry a N/E/S/Woffset, and the engine's grouping does not fit), so they could
+# not be rotated when placed from the inventory. Only the test bundle (rotation_fix over the merged definitions) had the
+# entries. The Expansion gets its own file, KBWRavenCreek_Rotation.lua (not KBWCommunity_Rotation.lua: the same path
+# in two mods means only one loads), generated from the Expansion work-copy definitions and tiles.
+WORK_EXP = r"c:\Users\josep\Kiro\zomboid\WE_submods\work\World Essentials - Knox Buildworks Expansion (our files only)"
+EXP_LUA_NAME = "KBWRavenCreek_Rotation.lua"
+EXP_TILES = ("kbwravencreek.tiles", "kbwravencreektops.tiles", "kbwravencreekelevator.tiles")
+
+
+def expansion_offsets():
+    """(offsets, report) for every buildable in the Expansion work copy, with the Expansion's own tile files on top."""
+    import json
+    media = os.path.join(WORK_EXP, "42", "media")
+    sheets = load_sheets()
+    for fn in EXP_TILES:
+        p = os.path.join(media, fn)
+        if os.path.isfile(p):
+            _v, ts, _o = k._parse(open(p, "rb").read())
+            for n, t in ts.items():
+                sheets[n.decode("utf-8", "replace")] = [
+                    {a.decode("utf-8", "replace"): b.decode("utf-8", "replace") for a, b in raw} for raw in t[6]]
+    builds = []
+    ddir = os.path.join(media, "KnoxBuildworks", "definitions")
+    for f in sorted(os.listdir(ddir)):
+        if f.lower().endswith(".json"):
+            builds += json.load(open(os.path.join(ddir, f), encoding="utf-8-sig")).get("buildables", [])
+    return build_offsets(builds, sheets)
+
+
+def export_to_expansion(log):
+    offsets, rep = expansion_offsets()
+    if not offsets:
+        log.append("  Expansion work copy: no rotation entries needed")
+        return 0
+    dst = os.path.join(WORK_EXP, "42", "media", "lua", "shared", EXP_LUA_NAME)
+    n = write_rotation_lua(dst, offsets, placement_wrap=False)
+    log.append("  Expansion work copy: %s (%d sprites; fixed %d pieces, already rotating %d, skipped %s)"
+               % (EXP_LUA_NAME, n, rep["fixed"], rep["already"], {r: len(v) for r, v in rep["skipped"].items()}))
+    return n

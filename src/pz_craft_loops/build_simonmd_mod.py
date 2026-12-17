@@ -82,7 +82,8 @@ def main():
     _sdf.write_overlay_lua(os.path.join(mod42, "media", "lua", "server", "Items", _sdf.OVERLAY_LUA_NAME))
     # elevator doors: json (SRC_DIR), tile copies, Lua (pair logic, link, ride, menu), menu texts
     _sel.write_json()
-    out.append("  elevator tile copies: %d (%s)" % (_sel.write_assets(os.path.join(mod42, "media")), _sel.TILESET))
+    out.append("  elevator tile copies: %d (%s)" % (_sel.write_assets(os.path.join(mod42, "media"),
+                                                                       os.path.join(mod_root, "common", "media")), _sel.TILESET))
     _sel.write_lua(os.path.join(mod42, "media", "lua"))
     _sel.write_translations(tr_dir)
     # counter-top callbacks: shared, KBW resolves onIsValid / onCreate on both sides
@@ -174,6 +175,16 @@ def main():
         _np.export_tiles_to_expansion(os.path.join(mod42, "media"), out)
     except Exception as e:
         out.append("WARN: neon light colours to the Expansion work copy failed: %r" % (e,))
+    try:      # bug scan C-2 (note 135): the corner-trim validator the raven_07 pieces call, self-sufficient in the Expansion
+        import corner_trim
+        corner_trim.export_to_expansion(out)
+    except Exception as e:
+        out.append("WARN: corner-trim export to the Expansion work copy failed: %r" % (e,))
+    try:      # bug scan C-3 (note 135): moveable-rotation offsets for the Raven Creek pieces the Expansion builds
+        import rotation_fix
+        rotation_fix.export_to_expansion(out)
+    except Exception as e:
+        out.append("WARN: rotation export to the Expansion work copy failed: %r" % (e,))
     out.append("translations: %d names, %d tooltips" % (len(ig), len(tooltips)))
     open(LOG, "w", encoding="utf-8").write("\n".join(out) + "\n")
     print("done", len(built), "buildables,", len(manifest), "defs")

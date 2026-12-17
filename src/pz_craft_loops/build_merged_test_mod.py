@@ -110,6 +110,11 @@ PACK_OF = {
     "81": "Dylan", "82": "Dylan",
     # Dylan garden sheets (83 plants / planters, 84 decor / tools / fences), garden_sheets.py, note 95: In Progress
     "83": "Dylan", "84": "Dylan",
+    # Dirkies furniture_more + seating_outdoor (note 140): In Progress
+    "85": "Dirkies",
+    "86": "Dirkies",   # walls_interior_house_ddd_01 + fixtures_windows_ddd_02 (note 141): In Progress
+    "87": "Dylan",     # Block_Trasher signs + racks (note 142): In Progress
+    "88": "Community", # vanilla neon strip end caps + Pole Position / Show signs (vanilla_neon.py, note 164): In Progress
 }
 # Completed = verified in-game; everything else -> In Progress.
 # Whole sheets confirmed complete:
@@ -196,6 +201,76 @@ COMPLETED_IDS = {
     "worldessentials.tikitown.industry_vent_middle", "worldessentials.tikitown.industry_vent_low",
     "worldessentials.tikitown.industry_electrical_cabinet", "worldessentials.tikitown.industry_wall_computer",
 } | {_DC + "edit_ddd_RUS_fixtures_counters_03_%d" % i for c in range(2, 60, 8) for i in (c, c + 1)}
+# Dirkies files 85 / 86 (user, in game 2026-12-14): dining chairs, garden armchair, the 1-tile tables, both fancy toilets, the
+# tall grid window wall and every standard wall piece (wall, window, door frame, corner, pillar) of the 10 wall types
+_FM, _WW = "community.dirkies.furniture_more.", "community.dirkies.walls_windows."
+COMPLETED_IDS |= ({_FM + "chair_" + c for c in ("blue", "green", "tan", "burgundy", "teal")}
+                  | {_FM + "table_" + c for c in ("red", "blue", "oak", "green", "teal")}
+                  | {_FM + "garden_armchair", _FM + "toilet_low_tank", _FM + "toilet_high_tank", _WW + "tall_grid"}
+                  # user, in game 2026-12-14 (second pass): the 2-wide tables (re-cut) and the White Storefront Glass Wall
+                  | {_FM + "table_%s_large" % c for c in ("red", "blue", "oak", "green", "teal")}
+                  | {_WW + "storefront_white"}
+                  # TikiTown, user in game 2026-12-14: OneLife graffiti, window planters, well spigot, picnic table, plastic chair,
+                  # the Blue / Dark Oak outdoor benches
+                  | {"worldessentials.tikitown." + s for s in (
+                      "graffiti_onelife_emblem", "graffiti_onelife_heart_knife", "props05_planter_tt_blue",
+                      "props05_planter_tt_purple", "props05_planter_tt_empty_black", "tt_well_spigot",
+                      "tterika.seat_picnic_table", "tterika.seat_plastic_chair_green", "tterika.seat_bench_blue",
+                      "tterika.seat_bench_dark_oak")}
+                  # user, in game 2026-12-14: TikiTown shelves (the TV units), both black half walls, the TikiTown windows of file 57
+                  | {"worldessentials.tikitown." + s for s in (
+                      "tterika.low_tv_unit_white", "tterika.low_tv_unit_black", "tterika.low_tv_unit_light",
+                      "tterika.low_tv_unit_dark_brown", "wtf_black_half_wall", "wtf_black_half_wall_glow",
+                      "tt_window_brown_round", "tt_window_small_slit", "tt_window_brown_double", "tt_window_white_double",
+                      "tt_window_white_casement_2w", "tt_window_white_sash_2w", "tt_window_brown_awning_2w",
+                      "tt_window_old_style_brown", "tt_window_old_style_white",
+                      "props05_trellis_ladder")}     # Vine Trellis Ladder (2 Storey), confirmed 2026-12-14
+                  # user, in game 2026-12-14: every TikiTown floor (raised edges / steps), all TikiTown furniture (tterika low
+                  # tables / TV benches), all couches (beach chairs, Fancy Dark bench) and the 4 remaining tterika windows
+                  | {"worldessentials.tikitown." + s for s in (
+                      "tt_raised_edge_concrete", "tt_raised_edge_concrete_corner", "tt_raised_edge_concrete_small_corner",
+                      "tt_raised_edge_concrete_stepped", "tt_raised_edge_dark", "tt_raised_edge_dark_corner",
+                      "tt_raised_edge_dark_end", "tt_raised_edge_dark_small_corner", "tt_raised_steps_black",
+                      "tt_raised_steps_concrete_2w", "tt_raised_steps_concrete_low_2w", "tt_raised_steps_metal",
+                      "tt_raised_steps_wood",
+                      "tterika.seat_beach_chair_green", "tterika.seat_beach_chair_red", "tterika.seat_beach_chair_yellow",
+                      "tterika.seat_bench_fancy_dark",
+                      "tterika.window_black_slider", "tterika.window_brown_slider", "tterika.window_brown_tiled",
+                      "tterika.window_white_half_tiled")}
+                  # user, in game (note 166): "mark it complete" (Fish Tank: opaque glass; the table lit as one square is the engine's
+                  # per-object lighting, accepted as is)
+                  # user, in game (note 166e): "fish tank is complete, as are the base trims ... the LED floor lights and the LED bar floor
+                  # versions can be marked complete as well"
+                  | {"worldessentials.tikitown.props05_fish_tank"}
+                  | {"worldessentials.tikitown.trim01_%s_%s" % (s, r) for s in ("tan_stone", "gray_stone", "black")
+                     for r in ("run", "corner", "end")}
+                  | {"worldessentials.kbw.recreational_01_%d" % i for i in range(88, 95)}
+                  # user, in game (note 166): "pole position light now works correctly. mark it complete as do the show neon signs"
+                  | {"community.vanilla.neon_sign_" + s for s in (
+                      "pole_position", "show_girls_pink", "live_show_pink", "show_girls_blue", "live_show_blue")}
+                  # user, in game (note 166d): "LED floor lights are good"
+                  | {"community.vanilla.led_bar_floor_light_" + c for c in ("cyan", "green", "yellow", "red", "magenta", "blue", "white")}
+                  # user, in game (note 166): "crown moulding is complete" (run, corner, end)
+                  | {"worldessentials.tikitown.trim01_crown_white_" + r for r in ("run", "corner", "end")}
+                  # user, in game 2026-12-14: "the office blinds are complete"
+                  | {"worldessentials.tikitown.tterika.blinds_" + c for c in ("beige", "brown", "pearl", "white")}
+                  # user, in game 2026-12-14: "all of the tikitown window frame trims can be marked complete" (the Wall Trim subcategory)
+                  | {"worldessentials.tikitown.tterika.window_frame_" + c for c in (
+                      "black", "brown", "dark_brown", "light_oak", "mahogany", "white")}
+                  # user, in game 2026-12-14: "the new led wall lights are complete" (all 10 colours)
+                  | {"worldessentials.tikitown.light_led_" + c for c in (
+                      "green", "blue", "purple", "red", "orange", "yellow", "cyan", "magenta", "pink", "white")}
+                  | {"worldessentials.tikitown.tterika.low_" + s for s in (
+                      "black_coffee", "black_side", "black_tv_bench", "black_wooden_tv_bench", "brown_coffee",
+                      "brown_oak_wooden_tv_bench", "brown_side", "brown_tv_bench", "dark_oak_wooden_tv_bench",
+                      "dark_wooden_tv_bench", "fancy_black_coffee", "fancy_black_tv_bench", "fancy_dark_coffee",
+                      "fancy_dark_oak_coffee", "fancy_dark_oak_tv_bench", "fancy_dark_tv_bench", "light_coffee",
+                      "light_oak_wooden_tv_bench", "light_side", "light_tv_bench", "light_wooden_tv_bench",
+                      "oak_wooden_tv_bench", "white_coffee", "white_side", "white_tv_bench", "white_wooden_tv_bench")}
+                  | {_WW + "%s_%s" % (t, p) for t in ("cream_diamond", "lilac_geometric", "dark_teal_stone", "teal_geometric",
+                                                      "magenta_scale", "indigo_brick", "sage_plaster", "peach_plaster",
+                                                      "orange_lattice", "green_lattice")
+                     for p in ("wall", "window", "door_frame", "corner", "pillar")})
 # Pieces explicitly NOT yet confirmed (force In Progress even if a sibling on the sheet is done):
 INPROGRESS_ID_PREFIXES = {
     # re-check after the 2026-08-28 repack (user): the pegboard gun racks drew behind some wall trim (now
@@ -239,6 +314,12 @@ INPROGRESS_ID_PREFIXES = {
     "worldessentials.tikitown.tikitown_furniture_02.",
     # Dylan garden sheets (files 83 / 84, note 95, 2026-12): not tested yet
     "community.dylan.garden.",
+    # Reinforced TK trash cans / dumpsters (note 134, 2026-12-06): not tested in game; the base pieces stay Completed
+    "community.tk.containers.trash_containers_tk_01_0.reinforced", "community.tk.containers.trash_containers_tk_01_2.reinforced",
+    "community.tk.containers.trash_containers_tk_01_4.reinforced", "community.tk.containers.trash_containers_tk_01_6.reinforced",
+    "community.tk.containers.trash_containers_tk_01_8.reinforced", "community.tk.containers.trash_containers_tk_01_10.reinforced",
+    "community.tk.containers.dumpster_green.reinforced", "community.tk.containers.dumpster_brown.reinforced",
+    "community.tk.containers.wall_bin.reinforced",
 }
 
 # RETEST (user, 2026-08-28: "we will need to mark all of those back to in progress so i can retest all of
@@ -290,6 +371,13 @@ def retest_pass(merged):
 # Confirmed in game inside files that are otherwise held In Progress (checked FIRST, so they win over
 # INPROGRESS_ID_PREFIXES). Prefixes; a prefix also covers the piece's ".reinforced" sibling.
 CONFIRMED_ID_PREFIXES = (
+    # user, in game 2026-12-14: "all dirkies in progress can be marked complete" (beds, bath, deck chair, double-hung and
+    # paneled storefront windows, storefront pillar)
+    "community.dirkies.",
+    # user, in game 2026-12-14: "TK in progress can be marked complete" (the 8 Reinforced trash cans / dumpsters, Wall Bin)
+    "community.tk.",
+    # user, in game 2026-12-14: "all of dylan in progress can be marked complete"
+    "community.dylan.",
     # user, in game 2026-11-30 (Dylan): pet beds, the Crates subcategory (book bins), all shelves, vending,
     # posters / boards, rope ladders, gnomes, bee house, spade, both lawnmowers, wall plant shelf, store signs and
     # storage boxes. NOT confirmed: the Neon Beer Mug Sign and the BOOKIES sign (fixed in note 99).
@@ -384,6 +472,13 @@ CONFIRMED_ID_PREFIXES = (
     # TikiTown: Window Air Conditioner; every railing in Fences and Gates except the Gray Metal Stair Top Railing
     # (was "Stair Fence Sloped End") and its new stair railing (note 100), which are excluded below
     "worldessentials.tikitown.industry_window_ac", "worldessentials.tikitown.railing_",
+    # user, in game 2026-12-14: "all tikitown Trash can category can be marked complete" (the 16 file-58 bins + their Reinforced versions,
+    # i.e. the whole Trash Cans subcategory), and "the toilet roll holder can be marked complete"
+    "worldessentials.tikitown.tt_bins_", "worldessentials.tikitown.props05_toilet_roll_holder",
+    # user, in game 2026-12-14: "all mirrors, decals, posters, and art can be marked complete" (the file-57 wall art and decals,
+    # tikitown_wall_decoration_05_* / tikitown_walls_decoration_09_*, and the 10 tterika mirrors). NOT the blinds, trim, fish tank.
+    "worldessentials.tikitown.tikitown_wall_decoration_05_", "worldessentials.tikitown.tikitown_walls_decoration_09_",
+    "worldessentials.tikitown.tterika.mirror_",
 )
 # (the Gray Metal Stair Top Railing and its stair railing were confirmed in game by the user, 2026-12-05: no exclusions left)
 # (the desk safes, made containers in note 107, were re-confirmed with their Reinforced versions by the user, 2026-12-06)
@@ -438,6 +533,9 @@ TT_FILES = [
     "54_tikitown_railings.json",
     "55_tikitown_railings_02.json",
     "56_tikitown_bar_counters.json",   # note 114: tikitown_furniture_02 bar counters + cladding (not tested yet)
+    "57_tikitown_decor_batch.json",    # note 138: posters, trim_01, LEDs, half wall, windows, props-05 (not tested yet)
+    "58_tikitown_bins_raised_floors.json",   # note 139: tterika bins, raised floors, well spigot (not tested yet)
+    "59_tikitown_tterika_batch.json",        # note 144: tterika mirrors, low tables, seating, blinds, frames, windows (not tested yet)
 ]
 
 MOD_ID   = "TikiTownCommunityTest"
@@ -477,6 +575,9 @@ TT_PACK_OF = {
     "54": "TikiTown",           # 54_tikitown_railings.json (tterika railings, 5 finishes; In Progress)
     "55": "TikiTown",           # 55_tikitown_railings_02.json (tikitown_railings_02 colours + wall handrail; In Progress)
     "56": "TikiTown",           # 56_tikitown_bar_counters.json (tikitown_furniture_02 bar counters + cladding; In Progress)
+    "57": "TikiTown",           # 57_tikitown_decor_batch.json (note 138; In Progress)
+    "58": "TikiTown",           # 58_tikitown_bins_raised_floors.json (note 139; In Progress)
+    "59": "TikiTown",           # 59_tikitown_tterika_batch.json (note 144; In Progress)
 }
 # TikiTown sheets confirmed in-game. Newburbs trim (35) marked Completed by user (2026-08-28).
 TT_COMPLETED = {"21","22","23","24","25","26","27","28","29","31","32","33","34","35",
@@ -507,7 +608,8 @@ COMM_KEEP_GROUPS = {"63", "64", "65", "66", "67", "68",
                     "77", "78", "79", "80",   # Dylan diorama / electronics / future room / random furniture (colour + variant cards)
                     "74", "75",   # foundation trim / column / floor / garage-door cards (community_addon_batch2.py)
                     "10",   # Knox Expansion 10_vegetation.json: one card per tree size + species (knox_vegetation.py)
-                    "07"}   # Simon MD decor: one card per neon colour (user 2026-11-17), posters, speakers ...
+                    "07",   # Simon MD decor: one card per neon colour (user 2026-11-17), posters, speakers ...
+                    "88", "99b"}   # note 164: vanilla neon caps / show signs + WE's renamed strips / LED bar floors (cards are what's tested)
 # Simon MD submod files confirmed in game
 SIMON_COMPLETED = {"01"}          # scrap fences: all confirmed working (user, 2026-11-14)
 # Simon MD test-bundle subcategories confirmed in game (user, 2026-11-17): counters (glass display counter +
@@ -592,7 +694,14 @@ def load_sources():
     import knox_vegetation as _kv
     for p in sorted(glob.glob(os.path.join(_kv.OUT_DIR, "*.json"))):
         # vegetation (trees, shrubs): confirmed in game (user, 2026-11-17)
-        yield "Knox Expansion", "Completed", os.path.basename(p), json.load(open(p, encoding="utf-8"))
+        # escalator glass railings (escalator_railings.py, 2026-12-14): not tested yet
+        # escalator railings confirmed in game (user, 2026-12-14)
+        st = "Completed"
+        yield "Knox Expansion", st, os.path.basename(p), json.load(open(p, encoding="utf-8"))
+    # TEST ONLY (note 164): WE's own theatre neon strips + LED bar floors with the hand-off names / cards. The bundle runs without WE's
+    # Expansion, so they are copied in here (in memory) to test the names before the WE dev ships them. Not tested in game yet.
+    import vanilla_neon as _vn
+    yield "Knox Expansion", "In Progress", "99b_we_neon_floors_test.json", _vn.test_bundle_document()
     import build_simonmd_mod as _sm
     for fn in _sm.SRC_FILES:
         p = os.path.join(_sm.SRC_DIR, fn)
@@ -649,11 +758,14 @@ def main():
     mi += _sct1.modinfo_lines()
     import store_data as _std0                              # Dylan store copies (8170), note 92
     mi += _std0.MODINFO_LINES
+    import debug_test_walls as _dbg0                        # TEST ONLY, never shipped: debug walls + floor (8171)
+    mi += _dbg0.MODINFO_LINES
     open(os.path.join(mod42,"mod.info"),"w",encoding="utf-8").write("\n".join(mi)+"\n")
     _media=os.path.join(mod42,"media"); os.makedirs(_media, exist_ok=True)
     _sdf0.write_copy_assets(_media, os.path.join(os.path.dirname(mod42), "common", "media"))
     _sdf0.write_overlay_lua(os.path.join(_media, "lua", "server", "Items", _sdf0.OVERLAY_LUA_NAME))
-    _sel0.write_assets(_media)                              # elevator doors: tile copies, ride / link / menu Lua
+    # elevator doors: tile copies, ride / link / menu Lua; the same tiles file holds the escalator rail copies + their depth
+    _sel0.write_assets(_media, os.path.join(os.path.dirname(mod42), "common", "media"))
     _sel0.write_lua(os.path.join(_media, "lua"))
     import simonmd_countertops as _sct0                     # marble counter tops (2026-11-17)
     _sct0.write_assets(_media, os.path.join(os.path.dirname(mod42), "common", "media"))   # counter-top sets B / C3 / C4
@@ -675,6 +787,9 @@ def main():
     write_orange_couch_assets(_media, _oc_check)
     print("orange couch recolor check:", _oc_check)
     write_sofaking_depth_override(os.path.join(os.path.dirname(mod42), "common", "media"))
+    # Dirkies beds / bathtub depth override (note 145)
+    import dirkies_furniture_depth
+    dirkies_furniture_depth.write_override(os.path.join(os.path.dirname(mod42), "common", "media"))
     # inert shell art (two-stage appliances); the test bundle also gets the fridge / freezer shells
     write_iceshell_assets(_media, os.path.join(os.path.dirname(mod42), "common", "media"), include_fridges=True)
     import store_assets as _sta0                            # Dylan store copies (neon sign, shop shelves), note 92
@@ -699,6 +814,9 @@ def main():
     # multi-tile builds pick up / smash as one piece (all tiles of a KBW group)
     from container_caps import write_multipart_lua, MULTIPART_LUA_NAME as _MP_LUA
     write_multipart_lua(os.path.join(_media, "lua", "shared", _MP_LUA))
+    # Reinforced TK trash cans / dumpsters: capacity log + re-apply (note 134)
+    from container_caps import write_container_enforce_lua, ENFORCE_LUA_NAME as _CE_LUA
+    write_container_enforce_lua(os.path.join(_media, "lua", "shared", _CE_LUA))
     write_tv_screen_lua(os.path.join(_media, "lua", "shared", "KBWCommunity_TVScreens.lua"))
     # optional-mod hook of the Dylan record player (Lifestyle: Hobbies; the Sapph's Cooking blender hook was removed)
     import dylan_more_data as _dmd91
@@ -707,6 +825,9 @@ def main():
     _dmd91.write_overlay_lua(os.path.join(_media, "lua", "server", "Items", _dmd91.OVERLAY_LUA_NAME))
     # sledgehammer destroy for our builds (vanilla blocks d_/e_/f_ sprites)
     write_destroy_lua(os.path.join(_media, "lua", "client", "KBWCommunity_Destroyable.lua"))
+    # variant picker shows the base colour ("Red" / "Pink") instead of "Default" (note 136)
+    import variant_default_label
+    variant_default_label.write_lua(_media)
     # viewscreen image cycle (frosted -> Earth -> Mars); shared so the timed action exists server-side
     write_viewscreen_lua(os.path.join(_media, "lua", "shared", "KBWCommunity_Viewscreens.lua"))
     # counter-top appliance height (coffee makers / slicer on floor vs counter)
@@ -730,6 +851,8 @@ def main():
     electric_heating.write_all(_media)
     import neon_placement      # neon signs / strips next to counters and upper cabinets (2026-12)
     neon_placement.write_lua(_media)
+    import light_group         # multi-tile lights (Pole Position / Show signs) switch as one (note 165)
+    light_group.write_lua(_media)
     # ramp removal: WE's own files as WE ships them (2026-11-16; we_sync.WE_RAMP_FILES)
     import we_sync as _ws
     for _rel in _ws.WE_RAMP_FILES:
@@ -758,6 +881,12 @@ def main():
     # TikiTown wall overlays: our own copied tiles (as in the submod)
     from tikitown_wall_overlays import write_overlay_assets
     write_overlay_assets(_media, os.path.join(os.path.dirname(mod42), "common", "media"))
+    # TEST ONLY: debug walls + floor (debug_test_walls.py); after the overlays, its depth lines are appended to theirs
+    print("debug walls: %d tiles, %d depth assignments" % _dbg0.write_assets(
+        _media, os.path.join(os.path.dirname(mod42), "common", "media")))
+    # TEST ONLY: right-click "Spawn Test Structure" (38 x 38, three levels of debug walls / floors)
+    import debug_test_structure as _dts
+    _dts.write_lua(_media)
     # Electrical Cabinet Generator item scripts (one per facing; see tikitown_props14)
     import tikitown_props14 as _p14
     _p14.write_generator_items(_media)
@@ -884,6 +1013,12 @@ def main():
             raise RuntimeError("duplicate buildable id %s" % _b["id"])
         seen.add(_b["id"])
         merged.append(_b); cat_counts[_b["category"]] += 1
+    # TEST ONLY, never shipped (user, 2026-12-14): debug-colour Newburbs interior walls + floor for screenshots
+    for _b in _dbg0.buildables():
+        if _b["id"] in seen:
+            raise RuntimeError("duplicate buildable id %s" % _b["id"])
+        seen.add(_b["id"])
+        merged.append(_b); cat_counts[_b["category"]] += 1
     # vanilla ladders (ladders.py): In Progress until confirmed in game
     from ladders import build_vanilla_ladder_defs
     _ld, _ld_tips, _ld_rep = build_vanilla_ladder_defs()
@@ -950,6 +1085,9 @@ def main():
         g=nb.get("group") or {}
         if g.get("translationKey") and g.get("name"):
             _ig[g["translationKey"]]=g["name"]
+    import name_tooltip_pass as _ntp
+    for _k, _t in _ntp.variant_label_texts(merged).items():
+        _ig.setdefault(_k, _t)                       # variant picker labels (bug scan item 7)
     # "Build first: <shell name>" instead of the raw previous-stage id
     from container_caps import previous_stage_names
     _prev_names = previous_stage_names(merged)

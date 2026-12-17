@@ -1,0 +1,443 @@
+{
+ "schemaVersion": 1,
+ "buildables": [
+  {
+   "id": "worldessentials.kbw.escalator_rail_back",
+   "translationKey": "IGUI_WEKBW_escalator_rail_back",
+   "displayName": "Escalator Glass Railing (Back)",
+   "tooltipKey": "Tooltip_KBW_Shared_Stairs",
+   "category": "Stairs",
+   "subcategory": "Metal Stairs",
+   "material": "Metal",
+   "iconSprite": "WEKBWEscalatorRails_9",
+   "placement": {
+    "kind": "object",
+    "requiresFloor": false
+   },
+   "stages": [
+    {
+     "id": "built",
+     "geometry": {
+      "faces": {
+       "N": {
+        "layers": [
+         {
+          "x": -3,
+          "z": 0,
+          "rows": [
+           [
+            "WEKBWEscalatorRails_7",
+            "WEKBWEscalatorRails_8",
+            "WEKBWEscalatorRails_9",
+            "WEKBWEscalatorRails_10"
+           ]
+          ]
+         },
+         {
+          "x": -4,
+          "z": 1,
+          "rows": [
+           [
+            "WEKBWEscalatorRails_5",
+            "WEKBWEscalatorRails_6"
+           ]
+          ]
+         }
+        ]
+       },
+       "W": {
+        "layers": [
+         {
+          "y": -3,
+          "z": 0,
+          "rows": [
+           [
+            "WEKBWEscalatorRails_19"
+           ],
+           [
+            "WEKBWEscalatorRails_18"
+           ],
+           [
+            "WEKBWEscalatorRails_17"
+           ],
+           [
+            "WEKBWEscalatorRails_16"
+           ]
+          ]
+         },
+         {
+          "y": -4,
+          "z": 1,
+          "rows": [
+           [
+            "WEKBWEscalatorRails_21"
+           ],
+           [
+            "WEKBWEscalatorRails_20"
+           ]
+          ]
+         }
+        ]
+       }
+      }
+     },
+     "requirements": {
+      "inputs": [
+       {
+        "id": "tool_welding_mask",
+        "role": "tool",
+        "mode": "keep",
+        "resourceType": "Item",
+        "tags": [
+         "base:weldingmask"
+        ],
+        "amount": 1
+       },
+       {
+        "id": "sheet_metal",
+        "role": "material",
+        "mode": "consume",
+        "resourceType": "Item",
+        "items": [
+         "Base.SmallSheetMetal"
+        ],
+        "amount": 2
+       },
+       {
+        "id": "metal_stock",
+        "role": "material",
+        "mode": "consume",
+        "resourceType": "Item",
+        "items": [
+         "Base.IronBar",
+         "Base.MetalBar",
+         "Base.SteelBar",
+         "Base.MetalPipe"
+        ],
+        "amount": 3
+       },
+       {
+        "id": "glass_pane",
+        "role": "material",
+        "mode": "consume",
+        "resourceType": "Item",
+        "items": [
+         "Base.GlassPanel"
+        ],
+        "amount": 2
+       },
+       {
+        "id": "fasteners_screws",
+        "role": "material",
+        "mode": "consume",
+        "resourceType": "Item",
+        "items": [
+         "Base.Screws"
+        ],
+        "amount": 4
+       },
+       {
+        "id": "tool_screwdriver",
+        "role": "tool",
+        "mode": "keep",
+        "resourceType": "Item",
+        "tags": [
+         "base:screwdriver"
+        ],
+        "amount": 1,
+        "flags": [
+         "Prop2",
+         "MayDegradeVeryLight"
+        ]
+       },
+       {
+        "id": "torch_fuel",
+        "role": "consumable",
+        "mode": "drain",
+        "resourceType": "Item",
+        "items": [
+         "Base.BlowTorch"
+        ],
+        "amount": 1,
+        "uses": 5
+       },
+       {
+        "id": "welding_rods",
+        "role": "consumable",
+        "mode": "drain",
+        "resourceType": "Item",
+        "items": [
+         "Base.WeldingRods"
+        ],
+        "amount": 1,
+        "uses": 3
+       }
+      ],
+      "skills": {
+       "MetalWelding": 5
+      },
+      "knowledge": {
+       "recipes": [
+        "KBWKnowledge_TheFamilyHandyman_StairsFences"
+       ],
+       "hideUntilLearned": true,
+       "needToBeLearned": true,
+       "sources": [
+        {
+         "type": "magazine",
+         "item": "KnoxBuildworks.TheFamilyHandyman_StairsFences"
+        }
+       ],
+       "skillAlternatives": [
+        {
+         "mode": "all",
+         "skills": {
+          "MetalWelding": 5,
+          "Woodwork": 6
+         }
+        }
+       ]
+      }
+     },
+     "construction": {
+      "time": 300,
+      "timedAction": "BuildWallMetal",
+      "completionSound": "BuildMetalStructureMedium",
+      "xp": {
+       "MetalWelding": 40
+      },
+      "category": "Welding"
+     },
+     "object": {
+      "isThumpable": true,
+      "blockAllSquare": false
+     }
+    }
+   ],
+   "allowSpriteReuse": true,
+   "tags": [
+    "world-essentials",
+    "escalator",
+    "railing",
+    "glass"
+   ]
+  },
+  {
+   "id": "worldessentials.kbw.escalator_rail_front",
+   "translationKey": "IGUI_WEKBW_escalator_rail_front",
+   "displayName": "Escalator Glass Railing (Front)",
+   "tooltipKey": "Tooltip_KBW_Shared_Stairs",
+   "category": "Stairs",
+   "subcategory": "Metal Stairs",
+   "material": "Metal",
+   "iconSprite": "WEKBWEscalatorRails_3",
+   "placement": {
+    "kind": "object",
+    "requiresFloor": false
+   },
+   "stages": [
+    {
+     "id": "built",
+     "geometry": {
+      "faces": {
+       "N": {
+        "layers": [
+         {
+          "x": -2,
+          "z": 0,
+          "rows": [
+           [
+            "WEKBWEscalatorRails_2",
+            "WEKBWEscalatorRails_3",
+            "WEKBWEscalatorRails_4"
+           ]
+          ]
+         },
+         {
+          "x": -4,
+          "z": 1,
+          "rows": [
+           [
+            "WEKBWEscalatorRails_0",
+            "WEKBWEscalatorRails_1"
+           ]
+          ]
+         }
+        ]
+       },
+       "W": {
+        "layers": [
+         {
+          "y": -2,
+          "z": 0,
+          "rows": [
+           [
+            "WEKBWEscalatorRails_13"
+           ],
+           [
+            "WEKBWEscalatorRails_12"
+           ],
+           [
+            "WEKBWEscalatorRails_11"
+           ]
+          ]
+         },
+         {
+          "y": -4,
+          "z": 1,
+          "rows": [
+           [
+            "WEKBWEscalatorRails_15"
+           ],
+           [
+            "WEKBWEscalatorRails_14"
+           ]
+          ]
+         }
+        ]
+       }
+      }
+     },
+     "requirements": {
+      "inputs": [
+       {
+        "id": "tool_welding_mask",
+        "role": "tool",
+        "mode": "keep",
+        "resourceType": "Item",
+        "tags": [
+         "base:weldingmask"
+        ],
+        "amount": 1
+       },
+       {
+        "id": "sheet_metal",
+        "role": "material",
+        "mode": "consume",
+        "resourceType": "Item",
+        "items": [
+         "Base.SmallSheetMetal"
+        ],
+        "amount": 2
+       },
+       {
+        "id": "metal_stock",
+        "role": "material",
+        "mode": "consume",
+        "resourceType": "Item",
+        "items": [
+         "Base.IronBar",
+         "Base.MetalBar",
+         "Base.SteelBar",
+         "Base.MetalPipe"
+        ],
+        "amount": 3
+       },
+       {
+        "id": "glass_pane",
+        "role": "material",
+        "mode": "consume",
+        "resourceType": "Item",
+        "items": [
+         "Base.GlassPanel"
+        ],
+        "amount": 2
+       },
+       {
+        "id": "fasteners_screws",
+        "role": "material",
+        "mode": "consume",
+        "resourceType": "Item",
+        "items": [
+         "Base.Screws"
+        ],
+        "amount": 4
+       },
+       {
+        "id": "tool_screwdriver",
+        "role": "tool",
+        "mode": "keep",
+        "resourceType": "Item",
+        "tags": [
+         "base:screwdriver"
+        ],
+        "amount": 1,
+        "flags": [
+         "Prop2",
+         "MayDegradeVeryLight"
+        ]
+       },
+       {
+        "id": "torch_fuel",
+        "role": "consumable",
+        "mode": "drain",
+        "resourceType": "Item",
+        "items": [
+         "Base.BlowTorch"
+        ],
+        "amount": 1,
+        "uses": 5
+       },
+       {
+        "id": "welding_rods",
+        "role": "consumable",
+        "mode": "drain",
+        "resourceType": "Item",
+        "items": [
+         "Base.WeldingRods"
+        ],
+        "amount": 1,
+        "uses": 3
+       }
+      ],
+      "skills": {
+       "MetalWelding": 5
+      },
+      "knowledge": {
+       "recipes": [
+        "KBWKnowledge_TheFamilyHandyman_StairsFences"
+       ],
+       "hideUntilLearned": true,
+       "needToBeLearned": true,
+       "sources": [
+        {
+         "type": "magazine",
+         "item": "KnoxBuildworks.TheFamilyHandyman_StairsFences"
+        }
+       ],
+       "skillAlternatives": [
+        {
+         "mode": "all",
+         "skills": {
+          "MetalWelding": 5,
+          "Woodwork": 6
+         }
+        }
+       ]
+      }
+     },
+     "construction": {
+      "time": 300,
+      "timedAction": "BuildWallMetal",
+      "completionSound": "BuildMetalStructureMedium",
+      "xp": {
+       "MetalWelding": 40
+      },
+      "category": "Welding"
+     },
+     "object": {
+      "isThumpable": true,
+      "blockAllSquare": false
+     }
+    }
+   ],
+   "allowSpriteReuse": true,
+   "tags": [
+    "world-essentials",
+    "escalator",
+    "railing",
+    "glass"
+   ]
+  }
+ ]
+}

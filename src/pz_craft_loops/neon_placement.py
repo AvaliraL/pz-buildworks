@@ -43,8 +43,10 @@ ZOMBOID = r"c:\Users\josep\Kiro\zomboid"
 SOURCE_SHEETS = [
     os.path.join(ZOMBOID, "tikitown", "47_tikitown_entertainment.json"),
     os.path.join(ZOMBOID, "tikitown", "52_tikitown_lighting.json"),
+    os.path.join(ZOMBOID, "tikitown", "57_tikitown_decor_batch.json"),     # LED wall lights (2026-12-14)
     os.path.join(ZOMBOID, "simonmd", "07_simonmd_decor.json"),
     os.path.join(ZOMBOID, "communitytilepack", "deliverables", "81_community_dylan_store_bar_gun.json"),
+    os.path.join(ZOMBOID, "communitytilepack", "deliverables", "88_community_vanilla_neon.json"),   # vanilla neon signs (note 164)
 ]
 
 WE_EXPANSION_RAVEN_07 = (r"C:\Program Files (x86)\Steam\steamapps\workshop\content\108600\3733324672\mods"
@@ -57,9 +59,14 @@ EXP_LUA_REL = os.path.join("42", "media", "lua", "shared", LUA_NAME)
 
 
 def is_target(b):
-    """A neon piece whose placement still demands needToBeAgainstWall (the pieces Knox's wall branch blocks)."""
+    """A neon piece whose placement still demands needToBeAgainstWall (the pieces Knox's wall branch blocks). The TikiTown
+    LED wall lights too (user, in game 2026-12-14: "the led lights can stack"): the same wall test plus "no other of these
+    lights on the same edge". The TikiTown Toilet Roll Holder (user, in game 2026-12-14: "still requires placement against the
+    opposite wall"): Knox's own wall branch picked the other edge; this test uses the tile's attached flag, which is the
+    edge its art (our copies KBWTikiTownExtras 32 / 33) sits on."""
     text = (str(b.get("id", "")) + " " + str(b.get("displayName", ""))).lower()
-    return "neon" in text and (b.get("placement") or {}).get("needToBeAgainstWall") is True
+    return (("neon" in text or ".light_led_" in text or ".props05_toilet_roll_holder" in text)
+            and (b.get("placement") or {}).get("needToBeAgainstWall") is True)
 
 
 def patch_buildables(builds):
@@ -83,24 +90,35 @@ TILES_REL = os.path.join("42", "media", "kbwravencreek.tiles")
 LIGHT_PROPS = (b"lightR", b"lightG", b"lightB")
 
 
-def export_tiles_to_expansion(built_media, log):
-    """Neon light colours (notes 125 / 127) into WE's own kbwravencreek.tiles (WE's copy of our KBWRavenCreek
-    tileset, tracked since the 2026-12-06b baseline addendum). Starts from WE's installed file and changes ONLY the
-    lightR / lightG / lightB values of tiles whose property list is otherwise identical to ours; everything else stays
-    byte for byte WE's. Tiles that differ in any other way are reported, not touched. built_media = our build's
-    42/media folder. Returns (tiles changed, tiles differing in other ways)."""
+# Tiles whose non-light props we also fix in WE's file (bug scan 2026-12-12 item 8): the Green Military Locker's
+# S-facing copy KBWRavenCreek_148 was tagged attachedW (the pack tags all four lockers so); ours is attachedN.
+# {(tileset, index): property names that are taken from our file for that ONE tile}
+PROP_FIXES = {(b"KBWRavenCreek", 148): {b"Facing", b"attachedW", b"attachedN", b"attachedE", b"attachedS"}}
+
+
+def _merge_props(wl, ol, allowed):
+    """WE's property list with the `allowed` names taken from ours (value, presence and position). None when
+    the remaining names (and their order) differ: then the tile is only reported."""
+    if [a for a, _b in wl if a not in allowed] != [a for a, _b in ol if a not in allowed]:
+        return None
+    rest = iter([b for a, b in wl if a not in allowed])
+    return [(a, ov) if a in allowed else (a, next(rest)) for a, ov in ol]
+
+
+def port_tiles(raw, ours_raw, log=None):
+    """Pure core of export_tiles_to_expansion: WE's tiles file `raw` + our file `ours_raw` -> (bytes, light tiles
+    changed, other differences left alone, fixed tiles). Changes ONLY (a) lightR / lightG / lightB of any tile whose
+    other props are identical to ours (values changed, or a missing channel added; any light tile, not only the
+    neon strips) and (b) for the tiles in PROP_FIXES, the listed Facing / attached props. All else stays WE's."""
     import struct
     import kbw_tilepatch as k
-    import we_sync
-    src = we_sync.track_expansion_file(TILES_REL, log)
-    raw = open(src, "rb").read()
 
     def ser(ver, ts, order):
         return b"tdef" + struct.pack("<ii", ver, len(order)) + b"".join(k._ser_tileset(ts[n]) for n in order)
     ver, wts, order = k._parse(raw)
     assert ser(ver, wts, order) == raw, "kbw_tilepatch does not round-trip WE's kbwravencreek.tiles"
-    _v, ots, _o = k._parse(open(os.path.join(built_media, "kbwravencreek.tiles"), "rb").read())
-    changed, other = 0, []
+    _v, ots, _o = k._parse(ours_raw)
+    changed, other, fixed = 0, [], []
     for n in order:
         wt, ot = wts[n], ots.get(n)
         if ot is None or wt[2:6] != ot[2:6]:
@@ -109,30 +127,50 @@ def export_tiles_to_expansion(built_media, log):
         for i in range(wt[5]):
             if wt[6][i] == ot[6][i]:
                 continue
-            if [a for a, _b in wt[6][i]] != [a for a, _b in ot[6][i]]:
+            wl, ol = wt[6][i], ot[6][i]
+            fix = PROP_FIXES.get((n, i), set())
+            allowed = set(LIGHT_PROPS) | fix
+            new = _merge_props(wl, ol, allowed)
+            if new is None:
                 other.append((n.decode(), i, "property list differs"))
                 continue
-            new, hit = [], False
-            for (a, wv), (_a, ov) in zip(wt[6][i], ot[6][i]):
-                if wv != ov and a in LIGHT_PROPS:
-                    new.append((a, ov))
-                    hit = True
-                else:
-                    new.append((a, wv))
-                    if wv != ov:
-                        other.append((n.decode(), i, a.decode()))
-            if hit:
+            # anything still different outside the allowed names is reported (cannot happen after the merge
+            # except for values of non-allowed names)
+            for (a, wv) in wl:
+                ov = dict(ol).get(a)
+                if a not in allowed and ov is not None and ov != wv:
+                    other.append((n.decode(), i, a.decode()))
+            if new != wl:
                 wt[6][i] = new
-                changed += 1
+                if [(a, b) for a, b in wl if a in fix] != [(a, b) for a, b in new if a in fix]:
+                    fixed.append((n.decode(), i, [a.decode() for a, _b in wl if a in fix],
+                                  [a.decode() for a, _b in new if a in fix]))
+                if [(a, b) for a, b in wl if a in LIGHT_PROPS] != [(a, b) for a, b in new if a in LIGHT_PROPS]:
+                    changed += 1
     out = ser(ver, wts, order)
     k._parse(out)
+    return out, changed, other, fixed
+
+
+def export_tiles_to_expansion(built_media, log):
+    """Light colours (notes 125 / 127; bug scan 2026-12-12 item 9: every light tile of our file, e.g. the Tsargate
+    lamp and disco ball, not only the neon strips) and the PROP_FIXES tile (item 8, the S locker's attached flag)
+    into WE's own kbwravencreek.tiles (WE's copy of our KBWRavenCreek tileset, tracked since the 2026-12-06b baseline
+    addendum). Starts from WE's installed file and changes ONLY lightR / lightG / lightB of tiles whose other
+    props are identical to ours (a channel we add that WE lacks counts) and the listed props of PROP_FIXES tiles;
+    everything else stays byte for byte WE's. Tiles that differ in any other way are reported, not touched.
+    built_media = our build's 42/media folder. Returns (tiles with light changes, tiles differing otherwise)."""
+    import we_sync
+    src = we_sync.track_expansion_file(TILES_REL, log)
+    raw = open(src, "rb").read()
+    out, changed, other, fixed = port_tiles(raw, open(os.path.join(built_media, "kbwravencreek.tiles"), "rb").read())
     dst = os.path.join(WORK_EXP, TILES_REL)
     os.makedirs(os.path.dirname(dst), exist_ok=True)
     open(dst, "wb").write(out)
     log.append("  Expansion work copy: kbwravencreek.tiles (WE's file + light colours of %d tiles; %d size delta; "
                "tiles differing from ours in other ways, untouched: %s)" % (changed, len(out) - len(raw), other or "none"))
+    log.append("  Expansion work copy: kbwravencreek.tiles prop fix (Facing / attached) on %s" % (fixed or "no tile (WE's already matches)"))
     return changed, other
-
 
 def _tiles(node, out):
     if isinstance(node, str):

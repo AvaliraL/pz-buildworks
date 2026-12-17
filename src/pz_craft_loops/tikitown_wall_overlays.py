@@ -592,6 +592,55 @@ def write_overlay_assets(media_dir, common_media_dir=None):
     for i, n in bcl.SRC.items():
         bcl_art[i] = bcl.fix_art(i, Image.open(os.path.join(cache, "%s_%d.png" % (bcl.SHEET, n))).convert("RGBA"))
         add(bcl.copy_sprite(i), bcl_art[i], [])
+    # Black Half Wall (Green Glow), file 57 (2026-12-14): copies of whatthefun 0 / 1 with a soft green light,
+    # own tileset KBWTikiTownGlowWalls (tikitown_decor_batch). APPENDED last; depth = the pack tile's.
+    import tikitown_decor_batch as tdb
+    g_tiles = tdb.copy_tiles(tts)
+    k._extract_from_pack(_TIKITOWN_PACK, {s for s, _c, _p, _m in g_tiles}, cache)
+    for src_name, copy_name, props, mirrored in g_tiles:
+        im = Image.open(os.path.join(cache, src_name + ".png")).convert("RGBA")
+        j = int(copy_name.rsplit("_", 1)[1])
+        if mirrored:   # whole-tile flip; depth from the copy's attach flag (wall preset)
+            im = ImageOps.mirror(im)
+        if j in tdb.TRELLIS_SHIFT:   # upper trellis moved onto the ladder's own square (note 153)
+            dx, dy = tdb.TRELLIS_SHIFT[j]
+            moved = Image.new("RGBA", im.size, (0, 0, 0, 0))
+            moved.paste(im, (dx, dy), im)
+            add(copy_name, moved, props)
+        elif mirrored:
+            add(copy_name, im, props)
+        else:
+            add(copy_name, im, props, src_name)
+    # OneLife graffiti (generated art on the wall plane, KBWTikiTownExtras 8-11); depth = the wall preset of its attach flag
+    for copy_name, im, props in tdb.graffiti_tiles():
+        add(copy_name, im, props)
+    # LED wall lights centred on their wall (KBWTikiTownExtras 12-19); depth as the pack tile's
+    k._extract_from_pack(_TIKITOWN_PACK, {"%s_%d" % (tdb.WTF, i) for _s, _c, n, w in tdb.LEDS for i in (n, w)}, cache)
+    for copy_name, im, props, src_name in tdb.led_tiles(tts, cache):
+        add(copy_name, im, props, src_name)
+    # toilet roll holder moved onto its own wall edge (KBWTikiTownExtras 40 / 41); depth = the wall preset of the attach flag
+    k._extract_from_pack(_TIKITOWN_PACK, {"%s_%d" % (tdb.P5, v[0]) for v in tdb.TOILET_ROLL.values()}, cache)
+    for copy_name, im, props in tdb.toilet_roll_tiles(tts, cache):
+        add(copy_name, im, props)
+    # wall art centred on its wall (note 159, tt_centre_copies): KBWTikiTownExtras 34+ (appended); depth = the wall preset of the attach flag
+    import tt_centre_copies as tcc
+    k._extract_from_pack(_TIKITOWN_PACK, tcc.source_names(), cache)
+    for copy_name, im, props in tcc.tiles(tts, cache):
+        add(copy_name, im, props)
+    # trim END pieces on both wall edges (note 160, tt_trim_ends): KBWTikiTownExtras 54+ (appended); depth = the wall preset of the attach flag
+    import tt_trim_ends as tte
+    k._extract_from_pack(_TIKITOWN_PACK, tte.source_names(), cache)
+    for copy_name, im, props in tte.tiles(tts, cache):
+        add(copy_name, im, props)
+    # cleaned-up copies (note 152, tt_polish_copies): own tileset KBWTikiTownPolish with its OWN depth map. APPENDED last.
+    import tt_polish_copies as tpc
+    for copy_name, im, props, _cell in tpc.tiles():
+        add(copy_name, im, props)
+    # trim01 trims with their own wall-plane depth (note 163, tt_trim_depth): own tileset KBWTikiTownTrim + DEPTH_KBWTikiTownTrim.png. APPENDED last.
+    import tt_trim_depth as ttd
+    k._extract_from_pack(_TIKITOWN_PACK, ttd.source_names(), cache)
+    for copy_name, im, props, _cell in ttd.tiles(tts, cache):
+        add(copy_name, im, props)
     assert len({n for n, _im in tiles}) == len(tiles), "duplicate copied sprite names"
     npages, ntiles, size = _write_pack_multi(
         os.path.join(media_dir, "texturepacks", OVERLAY_PACK + ".pack"), tiles)
@@ -624,6 +673,8 @@ def write_overlay_assets(media_dir, common_media_dir=None):
             print("own depth %s: %d tiles, %d overhanging art px filled" % (tsn, len(tilesets[tsn]), nfill))
     if common_media_dir:
         print("bar cladding depth: %d art px filled" % bcl.write_depth(common_media_dir, bcl_art))
+        print("polish copies depth: %d tiles" % tpc.write_depth(common_media_dir))
+        print("trim copies depth: %d tiles" % ttd.write_depth(common_media_dir, tts, cache))
     print("wall overlay tiles: %d tiles in %d tilesets (%s), %d pages, pack %.1f MB; depth assignments %d" % (
         ntiles, len(parsed), ", ".join("%s=%d" % (n.decode(), t[5]) for n, t in parsed.items()),
         npages, size / 1048576.0, ndepth))
@@ -654,6 +705,8 @@ _PRESET_PNG = r"C:\Program Files (x86)\Steam\steamapps\common\ProjectZomboid\med
 # cell = its wall preset, plus the preset's wall plane (least-squares fit, about 0.5 / 255 error)
 # extended under every art pixel outside the slab. No preset assignment for them.
 OWN_DEPTH_TILESETS = ("KBWTikiTownEntertainment", "KBWTikiTownEntertainment_on")
+# tilesets whose DEPTH_<tileset>.png is written by their own module (no assignments, no write_own_depth): note 152
+CUSTOM_DEPTH_TILESETS = ("KBWTikiTownPolish", "KBWTikiTownTrim")     # note 163: the trim01 trims
 
 
 def _plane(cell):
@@ -791,7 +844,7 @@ def _write_depth_assignments(common_media_dir, tilesets, source_of=None, explici
                 dz[m[0].strip()] = m[1].strip()
     lines = []
     for tsname, by_index in tilesets.items():
-        if tsname in OWN_DEPTH_TILESETS:            # depth from DEPTH_<tileset>.png instead
+        if tsname in OWN_DEPTH_TILESETS or tsname in CUSTOM_DEPTH_TILESETS:   # depth from DEPTH_<tileset>.png instead
             continue
         for j in sorted(by_index):
             name = "%s_%d" % (tsname, j)

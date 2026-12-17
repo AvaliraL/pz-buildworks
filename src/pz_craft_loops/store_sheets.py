@@ -13,9 +13,11 @@ import dylan_more_sheets as DS  # noqa: E402
 import tikitown_entertainment as TE  # noqa: E402
 
 DELIV = DS.DELIV
-FILES = {"81": "81_community_dylan_store_bar_gun.json", "82": "82_community_dylan_bookies_store.json"}
+FILES = {"81": "81_community_dylan_store_bar_gun.json", "82": "82_community_dylan_bookies_store.json",
+         "87": "87_community_dylan_block_trasher.json"}
 SOURCES = {"81": "Dylan DylansBar01 0 / 1 (neon beer mug sign) and DarthGunStore 36-39 (2-wide shop shelf + generated mirror)",
-           "82": "Dylan Bookies_Store (Community pack): bookstore shelves, display pieces, signs and their fill overlays"}
+           "82": "Dylan Bookies_Store (Community pack): bookstore shelves, display pieces, signs and their fill overlays",
+           "87": "Dylan Block_Trasher (Community pack): wall signs, standing sign, racks (note 142)"}
 # cost class -> (file, id) of the closest existing piece (the dylan_more_sheets classes add to these)
 DS.COST_FROM["wood_cont"] = ("54_community_dylan_blocktrasher_shelf.json", "community.dylan.containers.blocktrasher_bookshelf")
 DS.COST_FROM["metal_cont"] = ("66_community_dylan_gun_racks.json", "community.dylan.gun_rack_rifles_shotguns")
@@ -61,6 +63,8 @@ def build_piece(p):
         elif kind == "tt":
             obj = dict(WALKTHROUGH)
             tags += ["decoration", "walkthrough", "table-top"]
+        elif kind == "gfloor":                 # note 142: floor piece, walk-through unless solid
+            obj = dict(SOLID if p["solid"] else WALKTHROUGH)
         elif kind == "cont":
             obj = dict(SOLID)
             tags += ["container"]

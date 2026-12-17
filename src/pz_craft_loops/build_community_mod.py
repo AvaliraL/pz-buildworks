@@ -77,6 +77,16 @@ SRC_DEFS = [
     # planters, 84 garden tools / decor / bicycles / wall pieces / low fences (NOT tested in game)
     r"c:\Users\josep\Kiro\zomboid\communitytilepack\deliverables\83_community_dylan_garden_plants.json",
     r"c:\Users\josep\Kiro\zomboid\communitytilepack\deliverables\84_community_dylan_garden_decor.json",
+    # Dirkies furniture_more + seating_outdoor: beds, dining sets, bath, toilets, garden seating (dirkies_furniture_more.py,
+    # note 140; NOT tested in game)
+    r"c:\Users\josep\Kiro\zomboid\communitytilepack\deliverables\85_community_dirkies_furniture_more.json",
+    # Dirkies walls_interior_house_ddd_01 + fixtures_windows_ddd_02 (dirkies_walls_windows.py, note 141; NOT tested in game)
+    r"c:\Users\josep\Kiro\zomboid\communitytilepack\deliverables\86_community_dirkies_walls_windows.json",
+    # Dylan Block_Trasher signs + racks on our KBWCommunityStore copies (store_sheets.py, note 142; NOT tested in game)
+    r"c:\Users\josep\Kiro\zomboid\communitytilepack\deliverables\87_community_dylan_block_trasher.json",
+    # vanilla neon: theatre neon strip end caps (all 4 corners) + Pole Position / Show Girls / Live Show signs (vanilla_neon.py, note 164;
+    # NOT tested in game)
+    r"c:\Users\josep\Kiro\zomboid\communitytilepack\deliverables\88_community_vanilla_neon.json",
 ]
 OUT_ROOT = r"c:\Users\josep\Kiro\zomboid\communitytilepack\mod"
 
@@ -169,6 +179,9 @@ def write_mod(mod_id, mod_name, description):
     write_cases_assets(_media, os.path.join(base,"common","media"))
     write_orange_couch_assets(_media)
     write_sofaking_depth_override(os.path.join(base,"common","media"))
+    # Dirkies beds / bathtub: continuous box depth across the multi-tile joins (note 145)
+    import dirkies_furniture_depth
+    dirkies_furniture_depth.write_override(os.path.join(base,"common","media"))
     # inert shell art (stage 1 of the two-stage ice machines and fridge / freezer tiers) + depth map
     write_iceshell_assets(_media, os.path.join(base,"common","media"), include_fridges=True)
     # Dylan store copies (neon beer sign, DarthGunStore shelf, Bookies_Store; own tileset + lit tileset + depth)
@@ -189,6 +202,9 @@ def write_mod(mod_id, mod_name, description):
     _dmd91.write_overlay_lua(os.path.join(_media, "lua", "server", "Items", _dmd91.OVERLAY_LUA_NAME))
     # sledgehammer destroy for our builds (vanilla blocks d_/e_/f_ sprites)
     write_destroy_lua(os.path.join(_media, "lua", "client", "KBWCommunity_Destroyable.lua"))
+    # variant picker shows the base colour ("Red" / "Pink") instead of "Default" for the punching bag / exercise ball (note 136)
+    import variant_default_label
+    variant_default_label.write_lua(_media)
     # viewscreen image cycle (frosted -> Earth -> Mars); shared so the timed action exists server-side
     write_viewscreen_lua(os.path.join(_media, "lua", "shared", "KBWCommunity_Viewscreens.lua"))
     # counter-top appliance height (coffee makers / slicer on floor vs counter)
@@ -208,6 +224,9 @@ def write_mod(mod_id, mod_name, description):
     write_pickup_lua(os.path.join(_media, "lua", "shared", _PU_LUA))
     from container_caps import write_multipart_lua, MULTIPART_LUA_NAME as _MP_LUA
     write_multipart_lua(os.path.join(_media, "lua", "shared", _MP_LUA))
+    # Reinforced TK trash cans / dumpsters: capacity log + re-apply (note 134)
+    from container_caps import write_container_enforce_lua, ENFORCE_LUA_NAME as _CE_LUA
+    write_container_enforce_lua(os.path.join(_media, "lua", "shared", _CE_LUA))
     # ladders must hang on a wall (onIsValid used by 72_kbwcb_ladders.json; ladders.py)
     from ladders import write_ladder_guard_lua, GUARD_LUA_COMMUNITY
     write_ladder_guard_lua(os.path.join(_media, "lua", "shared", GUARD_LUA_COMMUNITY))
@@ -231,6 +250,9 @@ def write_mod(mod_id, mod_name, description):
     # neon signs next to counters / upper cabinets: the identical KBWNeonPlacement.lua in every submod with neon
     import neon_placement
     neon_placement.write_lua(_media)
+    # multi-tile lights (Pole Position / Show signs) switch as one (light_group.py, note 165)
+    import light_group
+    light_group.write_lua(_media)
     # ramp removal: WE's own server-side version since 2026-11-16 (we_sync.WE_RAMP_FILES, WE-owned);
     # our first client-only version (vehicle_ramps.write_ramp_remove_lua) is no longer shipped
     # workbench built-in tools + bench craft menu (bench_tools.py): HELD BACK from World Essentials
@@ -360,6 +382,8 @@ def write_mod(mod_id, mod_name, description):
     ROT_REPORT.append("rotation: fixed %d pieces (%d sprites), engine already rotates %d; skipped %s" % (
         _rot_rep["fixed"], len(_rot), _rot_rep["already"],
         {k: len(v) for k, v in _rot_rep["skipped"].items()}))
+    for _k, _t in name_tooltip_pass.variant_label_texts(all_buildables).items():
+        ig_ui.setdefault(_k, _t)                    # variant picker labels (bug scan item 7)
     # "Build first: <shell name>" instead of the raw previous-stage id (two-stage ice machines)
     from container_caps import previous_stage_names
     ig_ui.update(previous_stage_names(all_buildables))
@@ -425,6 +449,15 @@ _lines.append("WE table-top list: added %s" % (sync_we_tabletop_sprites(_we_tt) 
 from kbw_tilepatch import sync_we_tv_screens
 _we_tv = os.path.join(os.path.dirname(_we_tt), "KBWCommunity_TVScreens.lua")
 _lines.append("WE TV screen list: added %s" % (sync_we_tv_screens(_we_tv) or "nothing (up to date)"))
+# WE's WorldEssentialsCommunityGrid.register() rejects the whole call when ONE name is not on its fixed allowlist, so the
+# two lists above must be mirrored into that allowlist (bug scan C-1, note 135). MUST run after the two syncs. WE-owned.
+try:
+    import we_grid_allowlist
+    _ga = we_grid_allowlist.sync_grid_allowlist(os.path.dirname(_we_tt))
+    _lines.append("WE Grid allowlist: added %d TV + %d table-top names (block in WorldEssentialsCommunityGrid.lua)"
+                  % (len(_ga["tv"]), len(_ga["tabletop"])))
+except Exception as e:
+    _lines.append("WARN: WE Grid allowlist step failed: %r" % (e,))
 OUT.write("\n".join(_lines) + "\n")
 # list tree
 OUT.write("\n%s\n"%b1)

@@ -41,6 +41,16 @@ NEON_DEPTH_BIAS = 12                # note 99: wall-plane depth, this much neare
 # composite store/_bookies_sign_raised.png: tightest gaps top 119 / bottom 5 rows -> shift 114; no art row leaves the tile)
 SIGN_SHIFT_UP = 114
 SHIFTED = {(BOOK, i): SIGN_SHIFT_UP for i in range(6)}      # Bookies_Store 0-5 = the 3-wide sign
+# BLOCKTRASHER Wall Letters (Block_Trasher 32-34 W, 35-37 N; user, in game 2026-12-14: "should be at the top of the wall"):
+# raised as far as the tile allows (the art of 34 / 35 then starts at row 0; gaps to the wall top were 146 W / 144 N, now ~26,
+# measured _bt_sign_scan.py). The same shift for the three tiles of a face keeps the letters in line.
+SHIFTED.update({("Block_Trasher", i): 120 for i in (32, 33, 34)})
+SHIFTED.update({("Block_Trasher", i): 117 for i in (35, 36, 37)})
+# BLOCKTRASHER Wall Sign (3 Wide) (Block_Trasher 16-18 W, 19-21 N; user, 2026-12-14: "can we raise the 3 wide blocktrasher wall
+# sign"): gaps to the wall top were 64 W / 52 N rows (_bt_sign_scan.py); raised to a ~5 row gap. The tiles' own top rows allow
+# 60 W / 57 N (_bt_sign_raise.py), so no art row is lost.
+SHIFTED.update({("Block_Trasher", i): 59 for i in (16, 17, 18)})
+SHIFTED.update({("Block_Trasher", i): 47 for i in (19, 20, 21)})
 # note 102 (user): the last letter of the BOOKIES sign stuck out past the end of its wall (W face: the "S" 28 px past the north
 # square's wall line; N face: the "B" 23 px past the west end). The art is 216 / 218 px long along the wall, the 3 wall squares
 # are 193 px: it cannot be shifted in, so the whole sign is compressed ALONG THE WALL PLANE (a scale of the 3-tile composite
@@ -316,6 +326,42 @@ def lantern_colour(key):
         return key[0].split("#")[1]
     return "red" if key[1] == 15 else "white"
 
+# ---------------------------------------------------------------------------------------------
+# File 87 (note 142, user 2026-12-14): the rest of Dylan's Block_Trasher (a Blockbuster spoof). Already built, NOT rebuilt:
+# 0-7 large shelf (file 54), 48-55 counters and 60-63 shelf (file 41), on WE's WECommunity_* copies. APPENDED LAST.
+# Joins and facings from composites (_tiki_batch/bt_comp.png); single tiles by the slant of their art.
+BT = "Block_Trasher"
+
+
+def bt(i):
+    return (BT, i)
+
+
+piece("87", "bt.sign_large", "BLOCKTRASHER Wall Sign (3 Wide)", DEC, "Signs",
+      {"W": [[bt(18)], [bt(17)], [bt(16)]], "N": [[bt(19), bt(20), bt(21)]]}, "wall", "decor")
+piece("87", "bt.sign_letters", "BLOCKTRASHER Wall Letters (3 Wide)", DEC, "Signs",
+      {"W": [[bt(34)], [bt(33)], [bt(32)]], "N": [[bt(35), bt(36), bt(37)]]}, "wall", "decor")
+piece("87", "bt.sign_small", "BLOCKTRASHER Wall Sign (Small)", DEC, "Signs", {"W": bt(22), "N": bt(23)}, "wall", "decor",
+      high=True)
+piece("87", "bt.sign_all_you_can_watch", "\"All You Can Watch\" Wall Sign (2 Wide)", DEC, "Signs",
+      {"W": [[bt(29)], [bt(28)]], "N": [[bt(26), bt(27)]]}, "wall", "decor", high=True)
+piece("87", "bt.sign_newest_releases", "\"Newest Releases\" Wall Sign", DEC, "Signs", {"W": bt(31), "N": bt(30)}, "wall",
+      "decor", high=True)
+# 38 (Facing E) / 39 (Facing S): one standing sale sign, its two sides; walk-through (pack: BlocksPlacement, IsLow, not solid)
+piece("87", "bt.sign_standing", "\"Buy Ten\" Standing Sign", DEC, "Signs", {"W": bt(38), "N": bt(39)}, "gfloor", "decor",
+      src=True)
+# 24 (E) / 25 (S) display rack, 40-43 (S) / 44-47 (E) 4-wide blue rack; fill overlays = the pack's vanilla food tiles
+piece("87", "bt.display_rack", "Block Trasher Display Rack", CONT, "Shelves", {"W": bt(24), "N": bt(25)}, "cont", "wood_cont",
+      cont=("shelves", 20), tags=("reinforce",))
+piece("87", "bt.store_rack", "Blue Store Rack (4 Wide)", CONT, "Shelves",
+      {"W": [[bt(47)], [bt(46)], [bt(45)], [bt(44)]], "N": [[bt(40), bt(41), bt(42), bt(43)]]}, "cont", "wood_cont",
+      cont=("shelves", 20), tags=("reinforce",))
+# the large shelf (file 54) is on WE's copies too; its N / W tiles 4-7 have no overlays in the pack (none drawn)
+BT_FOOD_OVERLAYS = {24: ["food_01_0", "food_01_2"], 25: ["food_01_1", "food_01_3"],
+                    40: ["food_02_8", "food_02_16"], 41: ["food_02_9", "food_02_17"], 42: ["food_02_9", "food_02_17"],
+                    43: ["food_02_10", "food_02_18"], 44: ["food_02_11", "food_02_19"], 45: ["food_02_12", "food_02_20"],
+                    46: ["food_02_12", "food_02_20"], 47: ["food_02_13", "food_02_21"]}
+
 # Bookies 12-15 (Oakwood shelf, 2 wide, both orientations) and 44-47 (grey metal shelf, 2 wide, both orientations) are
 # ALREADY built (file 41, community.dylan.containers.Bookies_Store_13 / _45, on WE's WECommunity_* copies, confirmed in game),
 # so they are not rebuilt here; only their fill overlays are added, registered on WE's sprite names.
@@ -338,6 +384,19 @@ OVERLAYS = {
 # Bookies 12 -> 15: overlay 19 = mirror of 8, 17 = mirror of 10, ...).
 OVERLAYS[m((GUN, 38))] = [m((GUN, 36))]
 OVERLAYS[m((GUN, 39))] = [m((GUN, 37)), m((GUN, 37))]
+# Block_Trasher racks (file 87): vanilla food overlays, registered by sprite name (strings are not copied)
+for _i, _ovs in BT_FOOD_OVERLAYS.items():
+    OVERLAYS[bt(_i)] = list(_ovs)
+
+# Movie fill overlays of the Block_Trasher shelves WE already builds (user, in game 2026-12-14: "the movie overlays dont
+# seem to be applying"): large shelf 0-3 (file 54; overlays 8-15) and shelf 60-63 (file 41; overlays 56-59), as the pack
+# registers them (WorldFiller_dylan.lua). The shelves are WE's WECommunity_* copies, so the pack's own registration (on
+# Block_Trasher_*) never matched them. Registered on WE's names; overlay art copied into KBWCommunityStore, numbered
+# AFTER every piece (append-only).
+LATE_SHELVES = {bt(i): "WECommunity_%s_%d" % (BT, i) for i in (0, 1, 2, 3, 60, 61, 62, 63)}
+for _i in range(4):
+    OVERLAYS[bt(_i)] = [bt(8 + _i), bt(12 + _i)]
+    OVERLAYS[bt(60 + _i)] = [bt(56 + _i), bt(56 + _i)]
 
 
 def _tiles_of(p):
@@ -358,15 +417,20 @@ def _build():
             use(key)
         for key in _tiles_of(p):
             for ov in OVERLAYS.get(key, ()):
-                use(ov)
-    shelf_keys = {k for p in PIECES if p["kind"] == "cont" for k in _tiles_of(p)} | set(EXISTING_SHELVES)
+                if not isinstance(ov, str):     # a plain sprite name (vanilla overlay) is not copied
+                    use(ov)
+    for key in sorted(LATE_SHELVES):       # after every piece: overlays of the WE-built Block_Trasher shelves
+        for ov in OVERLAYS[key]:
+            use(ov)
+    shelf_keys = ({k for p in PIECES if p["kind"] == "cont" for k in _tiles_of(p)} | set(EXISTING_SHELVES)
+                  | set(LATE_SHELVES))
     unused = [k for k in OVERLAYS if k not in shelf_keys]
     assert not unused, unused
     return order
 
 COPY_KEYS = _build()
 COPY_INDEX = {k: j for j, k in enumerate(COPY_KEYS)}
-OVERLAY_KEYS = {ov for ovs in OVERLAYS.values() for ov in ovs}
+OVERLAY_KEYS = {ov for ovs in OVERLAYS.values() for ov in ovs if not isinstance(ov, str)}
 
 
 def copy_name(key):
@@ -379,7 +443,8 @@ def lit_name(key):
 
 def overlay_map():
     """{our shelf copy: [our overlay copies]}"""
-    return {EXISTING_SHELVES.get(k) or copy_name(k): [copy_name(o) for o in ovs] for k, ovs in OVERLAYS.items()}
+    return {EXISTING_SHELVES.get(k) or LATE_SHELVES.get(k) or copy_name(k): [o if isinstance(o, str) else copy_name(o) for o in ovs]
+            for k, ovs in OVERLAYS.items()}
 
 
 def tabletop_names():

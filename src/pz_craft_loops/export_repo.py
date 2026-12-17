@@ -61,6 +61,41 @@ SRC_SCRIPTS = [
     "_test_elevator_mock.py", "_lua_check.py", "_wallobject_solid_audit.py", "_verify95.py", "_audit99.py",
     "_p101_bbox.py", "_we_yoga_aids_test.py", "_we_own_diff.py", "_countertop_lua_test.py", "knox_vegetation.py",
     "fix_inwall_bookshelf_passthrough.py",
+    "we_grid_allowlist.py", "corner_trim.py", "_scanC_fix135_test.py", "variant_default_label.py", "_variant_default_label_test.py",     # note 135 (bug scan C-1 / C-2 / C-3)
+    "escalator_railings.py", "_escalator_map_scan.py",                          # note 137
+    "tikitown_decor_batch.py", "_tiki_batch_scan.py",                           # note 138
+    "dirkies_furniture_more.py", "_bed_solve.py", "_dirkies_twin_check.py",     # note 140
+    "dirkies_walls_windows.py",                                                  # note 141
+    "tterika_batch.py", "_sheet_cover.py", "_group_summary.py",                  # note 144
+    "dirkies_furniture_depth.py", "_depth_seam85.py", "_seam_scan85.py",         # note 145
+    "_fix145b_verify.py", "_bt_overlay_check.py",                                # note 146
+    "debug_test_walls.py", "_debug_walls_verify.py",                             # test bundle only (debug walls)
+    "debug_test_structure.py", "_struct_spawner_test.py", "_struct_join_check.py", "_struct_syntax.py",   # test structure
+    "_esc_floor_check.py", "_esc_depth_view.py", "_led_check.py", "_fix147_verify.py",                    # note 147
+    "_trellis_stack.py", "_trellis_stack2.py",                                   # note 146 correction
+    "tt_polish_copies.py", "_tt_round_scan.py", "_fix152_view.py", "_fix152_verify.py", "_fix151_verify.py",
+    "_bt_sign_scan.py", "_bt_sign_px.py", "_bt_rack_view.py", "_fix149_verify.py",   # notes 149-152
+    "_bt_sign_raise.py", "_fishtank_scan.py", "_tt_inprog_scan.py", "_tt_bins_scan.py", "_fix154_verify.py",   # note 154
+    "_poster_props_scan.py", "_poster_patch_check.py", "_wall_host_props.py", "_poster_compare.py",           # note 155
+    "_trim_props_scan.py", "_wall_kind_overlay_scan.py", "_fix156_verify.py",                                   # note 156
+    "_wall_replace_scan.py", "_nonsolid_wall_scan.py", "_nonsolid_detail.py", "_nonsolid_detail2.py",          # note 156 follow-up
+    "_door_trim_check.py", "_door_trim_view.py", "_we_wallattach_scan.py", "_fix157_verify.py",               # note 157
+    "_fishtank_depth_probe.py",                                                                                # note 158
+    "tt_centre_copies.py", "_wallart_overhang_scan.py", "_wallart_clip_scan.py", "_wallart_centre_scan.py", "_wallart_overlap_scan.py",
+    "_wallart_centre_list.py", "_poster_list.py", "_poster_edge_view.py", "_fix159_verify.py",                # note 159
+    "tt_trim_ends.py", "_trim_ends_check.py", "_trim_end_art.py", "_fix160_verify.py",                         # note 160
+    "_trim_end_slope.py",                                                                                       # note 160 swap
+    "tt_trim_depth.py", "_trim_footprint_check.py", "_fix163_verify.py",                                       # note 163
+    "vanilla_neon.py", "_vanilla_neon_scan.py", "_vanilla_neon_summary.py", "_vanilla_neon_sheet.py", "_vanilla_neon_colours.py",
+    "_vanilla_neon_shapes.py", "_vanilla_sign_props.py", "_we_neon_strip_scan.py", "_we_neon_strip_def.py", "_we_bc_lights.py",
+    "_we_sign_uses.py", "_kve_neon_scan.py", "_kve_neon_defs.py", "_pole_position_view.py", "_pole_position_view2.py",
+    "_find_neon_history.py", "_fix164_verify.py", "_led_floor_scan.py", "_led_floor_where.py", "_bundle_we_neon_check.py",  # note 164
+    "light_group.py", "_light_group_test.py",                                                                   # note 165
+    "led_floor_lights.py", "_led_floor_tex.py", "_round166_scan.py", "_floor_scrap_scan.py", "_neon_on_scan.py",
+    "_crown_end_view.py", "_fishtank_px_view.py", "_fishtank_nw_view.py", "_fix166_verify.py", "_fix166b_check.py",
+    "_fix166c_verify.py", "theatre_neon_copies.py", "_theatre_strip_gap.py", "_fix166d_verify.py",            # note 166
+    "dirkies_fm_copies.py", "_fm_join_view.py", "_fm_alpha_view.py", "_deck_solve.py", "_dh_check.py", "_fix148_verify.py",  # note 148
+
 ]
 XC3_STUB = '''"""Stub. The generator for the withdrawn emblem neon signs is not part of the public repo (it names two
 game factions). ENABLED False means it builds nothing, which is what the shipped build does too."""
@@ -93,6 +128,7 @@ TIKI_SRC = [  # build_tikitown_mod.SRC_FILES
     "45_tikitown_ladders.json", "46_tikitown_barrel_planters.json", "47_tikitown_entertainment.json",
     "48_tikitown_rugs.json", "49_tikitown_signs.json", "50_tikitown_tile_floors.json",
     "51_tikitown_commercial_glass_walls.json", "52_tikitown_lighting.json", "53_tikitown_industry.json", "54_tikitown_railings.json", "55_tikitown_railings_02.json", "56_tikitown_bar_counters.json",
+    "57_tikitown_decor_batch.json", "58_tikitown_bins_raised_floors.json", "59_tikitown_tterika_batch.json",
 ]
 
 

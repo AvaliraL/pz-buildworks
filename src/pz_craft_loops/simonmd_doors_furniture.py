@@ -889,7 +889,10 @@ GATE_SRC = 0
 GATE_HORIZON_ROWS = (93, 123)
 GATE_RIM = 4                  # (1st pass only)
 GATE_HORIZON_B = 140          # horizon = blue pixels brighter than this (the ring's inner rim is dimmer)
-GATE_LIGHT = {"lightR": "90", "lightG": "200", "lightB": "255", "LightRadius": "4"}
+# lantern rule (notes 110 / 117 / 125): max channel 255, the weak channels pulled down so the light keeps its
+# colour instead of washing toward white. Former 90 / 200 / 255 (hue 199 deg): subtracting the weakest channel
+# and rescaling to 255 keeps the hue exactly -> 0 / 170 / 255 (bug scan 2026-12-12 item 9).
+GATE_LIGHT = {"lightR": "0", "lightG": "170", "lightB": "255", "LightRadius": "4"}
 
 
 def _blue(a):
@@ -925,7 +928,77 @@ def gate_off_art(im):
     lum = (a[:, :, 0] * 3 + a[:, :, 1] * 6 + a[:, :, 2]) // 10
     for ch in range(3):
         a[:, :, ch] = np.where(glow, lum, a[:, :, ch])
+    _gate_platform_fix(a, glow, lum, on)
     return Image.fromarray(a.astype(np.uint8), "RGBA")
+
+
+# Unlit platform (user, in game 2026-12-12: "the added grey section is a lighter grey, and the wrong angle to the
+# rest of the pedestal"; 2026-12-14: the first fix, which filled 164 px along 2:1 back edges, was "far worse: wrong
+# direction and expanded significantly. The original was almost right, the angle slightly off, and it needed to be
+# a bit darker"). The fill is gone. GATE_UNLIT_STYLE picks what the unlit art does to the platform top's patch
+# (the event horizon's glow turned grey):
+#   0 = the original patch (glow -> luminance grey, flat top edge at row 124)
+#   1 = darker only: the patch's mean luminance = the adjacent stone's mean, the texture kept at GATE_TEXTURE_K  (default)
+#   2 = 1 + the top edge tilted slightly, descending to the right (option A)
+#   3 = 1 + the top edge tilted slightly, rising to the right (option B)
+GATE_UNLIT_STYLE = 2             # user 2026-12-14: option 2 (darker + descending to the right), edge anti-aliased
+GATE_TEXTURE_K = 0.5            # share of the patch's own variation kept around the new mean
+GATE_TILT_SLOPE = 1 / 8.0       # rows per column, about the middle of the flat edge: +-2 rows at its ends
+GATE_TOP_LEFT = (27, 129)       # left corner of the platform top (x, y)
+GATE_TOP_RIGHT = (83, 127)      # right corner
+
+
+def _gate_platform_masks(a, glow, lum, on):
+    """(top, stone): the platform top's glow patch, and the pedestal's own non-glow stone beside it."""
+    import numpy as np
+    h, w = glow.shape
+    ys, xs = np.mgrid[0:h, 0:w]
+    lx, ly = GATE_TOP_LEFT
+    rx, ry = GATE_TOP_RIGHT
+    fx = (lx + rx) // 2
+    fy = ly + (fx - lx) // 2
+    top = (on & glow & (ys >= 124) & (ys <= ly + (xs - lx) / 2.0 + 0.5) & (ys <= fy - (xs - fx) / 2.0 + 0.5))
+    stone = on & ~glow & (ys >= 130) & (ys <= 146) & (xs >= 26) & (xs <= 56) & (lum > 50) & (lum < 200)
+    return top, stone
+
+
+def _gate_platform_fix(a, glow, lum, on, style=None):
+    """Darken the platform-top patch to the stone's mean (style >= 1) and tilt its top edge a few pixels (2, 3)."""
+    import numpy as np
+    style = GATE_UNLIT_STYLE if style is None else style
+    if style < 1:
+        return
+    top, stone = _gate_platform_masks(a, glow, lum, on)
+    if stone.sum() < 20 or top.sum() < 20:
+        return
+    target = float(lum[stone].mean())
+    rgb = a[stone][:, :3].mean(axis=0)
+    tint = rgb / max(rgb.mean(), 1.0)
+    new = target + (lum - lum[top].mean()) * GATE_TEXTURE_K
+    for ch in range(3):
+        a[:, :, ch][top] = np.clip(new[top] * tint[ch], 0, 255).astype(int)
+    if style >= 2:
+        sign = 1 if style == 2 else -1                    # +1: the edge descends to the right (A), -1: rises (B)
+        cols = [x for x in range(a.shape[1]) if top[124, x] and a[123, x, 3] == 0]
+        xc = (min(cols) + max(cols)) / 2.0
+        # 2026-12-14 (user: option 2 is right, "smooth out the line a bit"): the edge is the exact line
+        # e(x) = 124 + slope * (x - xc); rows below it are solid, the row it crosses gets partial alpha
+        # (its covered share), so the integer steps of the first version become an anti-aliased slope.
+        base = a[124:126, :, 3].max(axis=0).copy()
+        for x in cols:
+            e = 124.0 + sign * GATE_TILT_SLOPE * (x - xc)
+            t = int(np.floor(e))
+            f = e - t                                      # share of row t ABOVE the edge (uncovered)
+            for y in range(min(t, 124), 124):              # edge above row 124: the patch's own texture upward
+                a[y, x] = a[124 + (123 - y), x]
+            for y in range(124, max(t, 124)):              # edge below row 124: those rows go
+                a[y, x] = 0
+            if f > 0:
+                if t < 124:                                # row t was copied up: copy its colour, partial alpha
+                    a[t, x, :3] = a[124 + (123 - t), x, :3]
+                a[t, x, 3] = int(round(int(base[x]) * (1.0 - f)))
+                if a[t, x, 3] == 0:
+                    a[t, x, :3] = 0
 
 
 def _figure_art(im, ref=None):
@@ -1607,6 +1680,10 @@ def _copy_props(ts, sh, i, im):
         pairs = [(a.decode(), b.decode()) for a, b in ts[sh.encode()][6][i]]
         return [(a, facing if a == "Facing" else b) for a, b in pairs if a not in ("solidtrans", "solid", "IsLow")]
     pairs = [(a.decode(), b.decode()) for a, b in ts[sh.encode()][6][i]]
+    if (sh, i) == (FURN_SHEET, 0):                           # Green Military Locker 148 (Facing S): the pack
+        # tags all four lockers attachedW; the S-facing one hangs on the N wall, so attachedN (bug scan
+        # 2026-12-12 item 8; same rule as the shop shelves above). neon_placement ports it into WE's tiles.
+        pairs = [("attachedN" if a == "attachedW" else a, b) for a, b in pairs]
     if sh == NEON_SHEET:                                     # neon: lit sprite, own colour, no streetlight
         if i in NEON_STRIPS:
             wall, rgb = neon_role(i)
@@ -1633,6 +1710,11 @@ def _copy_props(ts, sh, i, im):
         return pairs + [("lightR", rgb[0]), ("lightG", rgb[1]), ("lightB", rgb[2]), ("HasLightOnSprite", "")]
     if (sh, i) == (D1_SHEET, DISCO_SRC):                     # disco ball: its pack light + a lit sprite
         pairs = [(a.decode(), b.decode()) for a, b in ts[sh.encode()][6][i] if a not in (b"solid", b"solidtrans")]
+        if "lightR" not in dict(pairs):
+            # the pack tile has lightG 198 / lightB 255 but no lightR (an undefined channel). The lit art is
+            # cyan-blue (hue 150-240 deg, mean 85 / 182 / 230), so keep the pack's cyan and make the red channel
+            # explicit 0 (lantern rule: max 255, weak channel 0). Bug scan 2026-12-12 item 9.
+            pairs = pairs + [("lightR", "0")]
         return pairs + [("HasLightOnSprite", "")]
     if (sh, i) in WALKABLE_COPY_SHEETS:                      # low tables / floor statues: walk-through
         return [(a.decode(), b.decode()) for a, b in ts[sh.encode()][6][i] if a not in (b"solid", b"solidtrans")]

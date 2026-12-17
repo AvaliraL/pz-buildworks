@@ -62,6 +62,9 @@ SRC_FILES = [
     "54_tikitown_railings.json",          # tterika_railings.py
     "55_tikitown_railings_02.json",       # tikitown_railings_more.py
     "56_tikitown_bar_counters.json",      # tikitown_bar_counters.py (furniture_02 bar counters + cladding)
+    "57_tikitown_decor_batch.json",       # tikitown_decor_batch.py (posters, trim_01, LEDs, half wall, windows, props-05)
+    "58_tikitown_bins_raised_floors.json",   # tikitown_decor_batch.py (tterika bins, raised floors, well spigot)
+    "59_tikitown_tterika_batch.json",        # tterika_batch.py (mirrors, low tables, outdoor seating, blinds, frames, windows)
 ]
 
 # WE merge 2026-11-10: the WE dev declined these pending a multiplayer review. Not built for WE
@@ -203,6 +206,12 @@ def main():
     # neon signs next to counters / upper cabinets: the validator the neon definitions call (identical file in
     # every submod with a neon piece; neon_placement.py)
     neon_placement.write_lua(os.path.join(mod42, "media"))
+    # file 58 (2026-12-14): the bins' capacity callback and the spigot's clean well water. Identical files to the
+    # Community submod's (same names, same text), so either submod alone is enough.
+    from container_caps import write_container_enforce_lua, ENFORCE_LUA_NAME as _CE_LUA
+    write_container_enforce_lua(os.path.join(_lua, "shared", _CE_LUA))
+    from kbw_tilepatch import write_pump_sink_water_lua, PUMP_WATER_LUA_NAME
+    write_pump_sink_water_lua(os.path.join(_lua, "server", PUMP_WATER_LUA_NAME))
     # wall overlays: our own copies of tiles 72-91 (overlay-only props) -- map tiles untouched
     from tikitown_wall_overlays import write_overlay_assets
     # corner / end-cap depth maps go to <mod>/common/media (the only place the game reads them)
@@ -261,6 +270,8 @@ def main():
     json.dump(_ig, open(_ig_path,"w",encoding="utf-8"), indent=1, ensure_ascii=False)
     # tooltips: only our type keys now (the old per-piece keys just repeated the name; KBW-owned
     # keys are never shipped -- tooltip_fix still guards that)
+    import pump_sinks as _ps_tip                   # the well-water spigot (file 58) uses the pump sinks' tooltip
+    nt_tooltips.setdefault(*_ps_tip.TOOLTIP)
     from tooltip_fix import fix_table
     nt_tooltips, _tt_rep = fix_table(nt_tooltips)
     json.dump(nt_tooltips, open(os.path.join(tr_dir,"Tooltip.json"),"w",encoding="utf-8"), indent=1, ensure_ascii=False)

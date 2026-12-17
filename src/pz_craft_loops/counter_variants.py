@@ -122,7 +122,53 @@ HALVE_EXCLUDE = {
     "worldessentials.simonmd.display_counter_glass",
     "worldessentials.simonmd.display_cabinet_glass",
     "worldessentials.simonmd.gun_rack_wall",
+    # TK trash cans + dumpsters (note 134, user 2026-12-06): Reinforced versions added, base cost unchanged (shipped pieces)
+    "community.tk.containers.trash_containers_tk_01_0", "community.tk.containers.trash_containers_tk_01_2",
+    "community.tk.containers.trash_containers_tk_01_4", "community.tk.containers.trash_containers_tk_01_6",
+    "community.tk.containers.trash_containers_tk_01_8", "community.tk.containers.trash_containers_tk_01_10",
+    "community.tk.containers.dumpster_green", "community.tk.containers.dumpster_brown",
 }
+
+
+# TK trash cans + dumpsters (note 134, user report 2026-12-06): their Reinforced versions keep the
+# BASE's own construction (time, timedAction, sounds, category, xp) instead of the crate's fixed
+# time 50 (the dumpsters build in 100, the cans in 75; at 50 they felt instant), and name the
+# tile's real container type ("bin") in `kbwcbContainerCapacity`, so the capacity is also set by
+# the actual container type and logged ("[KBWCommunity] ContainerCapacities <id>: N container(s)").
+# Every other reinforced piece is unchanged (all of them use the crate's 50).
+BASE_CONSTRUCTION_IDS = {i + SUFFIX for i in HALVE_EXCLUDE if i.startswith("community.tk.containers.")
+                         and ("trash_containers_tk_01_" in i or "dumpster_" in i)}
+BIN_TYPE = "bin"
+# The 8 BASE pieces get the same capacity mechanism (note 134, user report 2026-12-12: the base Green Dumpster's
+# build menu says 40 per tile, the built one holds the tile's 30). Knox's own stage `container.capacity` does
+# not reach these IsoThumpable builds (the Reinforced ones showed bin=30 at onCreate although their stage says
+# 100), so each base stage also carries `kbwcbContainerCapacity = {bin: <its own container.capacity>}` and the
+# onCreate callback. Nothing else on the base changes (cost, construction, ids, names stay as WE ships them).
+BASE_CAPACITY_IDS = {i[:-len(SUFFIX)] for i in BASE_CONSTRUCTION_IDS}
+CALLBACK_ON_CREATE = "KBWCommunityContainers.OnCreate"
+# (2026-12-14) new trash cans / dumpsters opt in by tag instead of an id list (TikiTown file 58): the same
+# capacity callback on the base and the Reinforced version, and the Reinforced one keeps the base's construction.
+BIN_TAG = "bin-capacity"
+
+
+def _bin_tagged(b):
+    return BIN_TAG in (b.get("tags") or [])
+
+
+def enforce_base_capacity(buildables):
+    """Give the TK base stages (and BIN_TAG pieces) the onCreate capacity callback (in place). Returns ids changed."""
+    done = []
+    for b in buildables:
+        if b.get("id") not in BASE_CAPACITY_IDS and not (_bin_tagged(b) and not b.get("id", "").endswith(SUFFIX)):
+            continue
+        for st in b.get("stages") or []:
+            cap = (st.get("container") or {}).get("capacity")
+            if cap is None:
+                continue
+            st["kbwcbContainerCapacity"] = {BIN_TYPE: cap}
+            st["callbacks"] = dict(st.get("callbacks") or {}, onCreate=CALLBACK_ON_CREATE)
+            done.append(b["id"])
+    return done
 
 
 def _cost_str(req):
@@ -164,6 +210,7 @@ def add_variants(buildables):
         return _add_variants(buildables)
     finally:
         halve_metal_bases(buildables)
+        enforce_base_capacity(buildables)
 
 
 def _add_variants(buildables):
@@ -198,6 +245,14 @@ def _add_variants(buildables):
             st["allowSpriteReuse"] = True
             st["requirements"] = copy.deepcopy(crate["requirements"])
             st["construction"] = copy.deepcopy(crate["construction"])
+            if v["id"] in BASE_CONSTRUCTION_IDS or _bin_tagged(b):
+                merged = dict(b.get("construction") or {})
+                merged.update((b.get("stages") or [{}])[0].get("construction") or {})
+                if merged:
+                    st["construction"] = copy.deepcopy(merged)
+                st["kbwcbContainerCapacity"] = {BIN_TYPE: CAPACITY}
+                # note 134: Knox calls this for every built tile (KBWCommunity_ContainerEnforce.lua)
+                st["callbacks"] = dict(st.get("callbacks") or {}, onCreate=CALLBACK_ON_CREATE)
             if st.get("container") is not None:
                 st["container"] = dict(st["container"], capacity=CAPACITY)
         out.append(v)

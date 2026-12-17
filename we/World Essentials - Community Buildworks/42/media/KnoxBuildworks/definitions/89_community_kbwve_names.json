@@ -1,0 +1,15 @@
+{
+ "schemaVersion": 1,
+ "buildables": [],
+ "patches": {
+  "kbw.vanillaexpanded.tiles.appliances_com_01_154": {
+   "translationKey": "IGUI_community_kbwve_appliances_com_01_154",
+   "displayName": "Pedestrian Crossing Signal"
+  },
+  "kbw.vanillaexpanded.tiles.appliances_com_01_158": {
+   "translationKey": "IGUI_community_kbwve_appliances_com_01_158",
+   "displayName": "Pedestrian Crossing Signal (2)"
+  }
+ },
+ "source": "Knox VE name fixes (kbwve_name_fixes.py): pieces of Knox Vanilla Expanded renamed through patches; nothing else changed."
+}

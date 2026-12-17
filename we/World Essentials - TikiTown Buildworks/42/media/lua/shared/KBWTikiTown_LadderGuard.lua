@@ -51,6 +51,10 @@ end
 function G.OnIsValid(params)
     local square = params and params.square
     if not square then return false end
+    -- a two-storey piece (TikiTown Vine Trellis Ladder): only its ground tile needs the wall; the
+    -- upper tile hangs over it
+    local tile = params.tile
+    if type(tile) == "table" and (tonumber(tile.dz) or 0) > 0 then return true end
     local ok, valid = pcall(function()
         local edge = spriteEdge(spriteOf(params))
         if not edge then return false end

@@ -24,7 +24,8 @@
         "community-tilepack",
         "tk",
         "container",
-        "dumpster"
+        "dumpster",
+        "reinforce"
       ],
       "construction": {
         "time": 100,
@@ -128,6 +129,13 @@
           "container": {
             "type": "metal_shelves",
             "capacity": 40
+          },
+          "allowSpriteReuse": true,
+          "kbwcbContainerCapacity": {
+            "bin": 40
+          },
+          "callbacks": {
+            "onCreate": "KBWCommunityContainers.OnCreate"
           }
         }
       ]
@@ -153,7 +161,8 @@
         "community-tilepack",
         "tk",
         "container",
-        "dumpster"
+        "dumpster",
+        "reinforce"
       ],
       "construction": {
         "time": 100,
@@ -257,6 +266,365 @@
           "container": {
             "type": "metal_shelves",
             "capacity": 40
+          },
+          "allowSpriteReuse": true,
+          "kbwcbContainerCapacity": {
+            "bin": 40
+          },
+          "callbacks": {
+            "onCreate": "KBWCommunityContainers.OnCreate"
+          }
+        }
+      ]
+    },
+    {
+      "id": "community.tk.containers.dumpster_green.reinforced",
+      "allowSpriteReuse": true,
+      "translationKey": "IGUI_community_tk_containers_dumpster_green_reinforced",
+      "displayName": "Green Dumpster (Reinforced)",
+      "tooltipKey": "Tooltip_KBWCB_StorageReinforced",
+      "category": "Containers",
+      "subcategory": "Trash Cans",
+      "material": "Metal",
+      "materialTags": [
+        "Metal"
+      ],
+      "iconSprite": "trash_containers_tk_01_27",
+      "placement": {
+        "kind": "object",
+        "requiresFloor": true
+      },
+      "tags": [
+        "community-tilepack",
+        "tk",
+        "container",
+        "dumpster",
+        "reinforce"
+      ],
+      "stages": [
+        {
+          "id": "built",
+          "geometry": {
+            "faces": {
+              "W": {
+                "layers": [
+                  {
+                    "rows": [
+                      [
+                        "trash_containers_tk_01_26",
+                        "trash_containers_tk_01_27"
+                      ]
+                    ]
+                  }
+                ]
+              },
+              "N": {
+                "layers": [
+                  {
+                    "rows": [
+                      [
+                        "trash_containers_tk_01_25"
+                      ],
+                      [
+                        "trash_containers_tk_01_24"
+                      ]
+                    ]
+                  }
+                ]
+              },
+              "E": {
+                "layers": [
+                  {
+                    "rows": [
+                      [
+                        "trash_containers_tk_01_30",
+                        "trash_containers_tk_01_31"
+                      ]
+                    ]
+                  }
+                ]
+              },
+              "S": {
+                "layers": [
+                  {
+                    "rows": [
+                      [
+                        "trash_containers_tk_01_29"
+                      ],
+                      [
+                        "trash_containers_tk_01_28"
+                      ]
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          "requirements": {
+            "inputs": [
+              {
+                "id": "welding_mask",
+                "role": "tool",
+                "mode": "keep",
+                "tags": [
+                  "base:weldingmask"
+                ],
+                "amount": 1
+              },
+              {
+                "id": "torch_fuel",
+                "role": "consumable",
+                "mode": "drain",
+                "resourceType": "Item",
+                "items": [
+                  "Base.BlowTorch"
+                ],
+                "uses": 4
+              },
+              {
+                "id": "small_sheet_metal",
+                "role": "material",
+                "mode": "consume",
+                "resourceType": "Item",
+                "items": [
+                  "Base.SmallSheetMetal"
+                ],
+                "amount": 2
+              },
+              {
+                "id": "sheet_metal",
+                "role": "material",
+                "mode": "consume",
+                "resourceType": "Item",
+                "items": [
+                  "Base.SheetMetal"
+                ],
+                "amount": 2
+              },
+              {
+                "id": "scrap_metal",
+                "role": "material",
+                "mode": "consume",
+                "resourceType": "Item",
+                "items": [
+                  "Base.ScrapMetal"
+                ],
+                "amount": 1
+              },
+              {
+                "id": "welding_rods",
+                "role": "consumable",
+                "mode": "drain",
+                "resourceType": "Item",
+                "items": [
+                  "Base.WeldingRods"
+                ],
+                "uses": 4
+              }
+            ],
+            "skills": {
+              "MetalWelding": 7
+            }
+          },
+          "object": {
+            "isThumpable": true,
+            "canBePadlocked": true
+          },
+          "container": {
+            "type": "metal_shelves",
+            "capacity": 100
+          },
+          "allowSpriteReuse": true,
+          "construction": {
+            "time": 100,
+            "timedAction": "BuildWallMetal",
+            "completionSound": "BuildMetalStructureMedium",
+            "category": "Welding",
+            "xp": {
+              "MetalWelding": 30
+            }
+          },
+          "kbwcbContainerCapacity": {
+            "bin": 100
+          },
+          "callbacks": {
+            "onCreate": "KBWCommunityContainers.OnCreate"
+          }
+        }
+      ]
+    },
+    {
+      "id": "community.tk.containers.dumpster_brown.reinforced",
+      "allowSpriteReuse": true,
+      "translationKey": "IGUI_community_tk_containers_dumpster_brown_reinforced",
+      "displayName": "Red Dumpster (Reinforced)",
+      "tooltipKey": "Tooltip_KBWCB_StorageReinforced",
+      "category": "Containers",
+      "subcategory": "Trash Cans",
+      "material": "Metal",
+      "materialTags": [
+        "Metal"
+      ],
+      "iconSprite": "trash_containers_tk_01_51",
+      "placement": {
+        "kind": "object",
+        "requiresFloor": true
+      },
+      "tags": [
+        "community-tilepack",
+        "tk",
+        "container",
+        "dumpster",
+        "reinforce"
+      ],
+      "stages": [
+        {
+          "id": "built",
+          "geometry": {
+            "faces": {
+              "W": {
+                "layers": [
+                  {
+                    "rows": [
+                      [
+                        "trash_containers_tk_01_50",
+                        "trash_containers_tk_01_51"
+                      ]
+                    ]
+                  }
+                ]
+              },
+              "N": {
+                "layers": [
+                  {
+                    "rows": [
+                      [
+                        "trash_containers_tk_01_49"
+                      ],
+                      [
+                        "trash_containers_tk_01_48"
+                      ]
+                    ]
+                  }
+                ]
+              },
+              "E": {
+                "layers": [
+                  {
+                    "rows": [
+                      [
+                        "trash_containers_tk_01_54",
+                        "trash_containers_tk_01_55"
+                      ]
+                    ]
+                  }
+                ]
+              },
+              "S": {
+                "layers": [
+                  {
+                    "rows": [
+                      [
+                        "trash_containers_tk_01_53"
+                      ],
+                      [
+                        "trash_containers_tk_01_52"
+                      ]
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          "requirements": {
+            "inputs": [
+              {
+                "id": "welding_mask",
+                "role": "tool",
+                "mode": "keep",
+                "tags": [
+                  "base:weldingmask"
+                ],
+                "amount": 1
+              },
+              {
+                "id": "torch_fuel",
+                "role": "consumable",
+                "mode": "drain",
+                "resourceType": "Item",
+                "items": [
+                  "Base.BlowTorch"
+                ],
+                "uses": 4
+              },
+              {
+                "id": "small_sheet_metal",
+                "role": "material",
+                "mode": "consume",
+                "resourceType": "Item",
+                "items": [
+                  "Base.SmallSheetMetal"
+                ],
+                "amount": 2
+              },
+              {
+                "id": "sheet_metal",
+                "role": "material",
+                "mode": "consume",
+                "resourceType": "Item",
+                "items": [
+                  "Base.SheetMetal"
+                ],
+                "amount": 2
+              },
+              {
+                "id": "scrap_metal",
+                "role": "material",
+                "mode": "consume",
+                "resourceType": "Item",
+                "items": [
+                  "Base.ScrapMetal"
+                ],
+                "amount": 1
+              },
+              {
+                "id": "welding_rods",
+                "role": "consumable",
+                "mode": "drain",
+                "resourceType": "Item",
+                "items": [
+                  "Base.WeldingRods"
+                ],
+                "uses": 4
+              }
+            ],
+            "skills": {
+              "MetalWelding": 7
+            }
+          },
+          "object": {
+            "isThumpable": true,
+            "canBePadlocked": true
+          },
+          "container": {
+            "type": "metal_shelves",
+            "capacity": 100
+          },
+          "allowSpriteReuse": true,
+          "construction": {
+            "time": 100,
+            "timedAction": "BuildWallMetal",
+            "completionSound": "BuildMetalStructureMedium",
+            "category": "Welding",
+            "xp": {
+              "MetalWelding": 30
+            }
+          },
+          "kbwcbContainerCapacity": {
+            "bin": 100
+          },
+          "callbacks": {
+            "onCreate": "KBWCommunityContainers.OnCreate"
           }
         }
       ]

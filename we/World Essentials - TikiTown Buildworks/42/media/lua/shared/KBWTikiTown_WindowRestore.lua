@@ -13,6 +13,14 @@ M.GLASS_TYPE = "GlassPanel"
 
 -- Current sprite of a window whose glass has been removed (Restore is offered from there).
 M.REMOVED = {
+    ["fixtures_windows_tterika_01_14"] = true,
+    ["fixtures_windows_tterika_01_15"] = true,
+    ["fixtures_windows_tterika_01_22"] = true,
+    ["fixtures_windows_tterika_01_23"] = true,
+    ["fixtures_windows_tterika_01_30"] = true,
+    ["fixtures_windows_tterika_01_31"] = true,
+    ["fixtures_windows_tterika_01_6"] = true,
+    ["fixtures_windows_tterika_01_7"] = true,
     ["tikitown_newburbs_windows_01_100"] = true,
     ["tikitown_newburbs_windows_01_101"] = true,
     ["tikitown_newburbs_windows_01_102"] = true,
@@ -89,6 +97,26 @@ M.REMOVED = {
     ["tikitown_walls_commercial_05_69"] = true,
     ["tikitown_walls_commercial_05_84"] = true,
     ["tikitown_walls_commercial_05_85"] = true,
+    ["tikitown_windows_01_12"] = true,
+    ["tikitown_windows_01_13"] = true,
+    ["tikitown_windows_01_30"] = true,
+    ["tikitown_windows_01_31"] = true,
+    ["tikitown_windows_01_38"] = true,
+    ["tikitown_windows_01_39"] = true,
+    ["tikitown_windows_01_6"] = true,
+    ["tikitown_windows_01_7"] = true,
+    ["tikitown_windows_02_12"] = true,
+    ["tikitown_windows_02_13"] = true,
+    ["tikitown_windows_02_14"] = true,
+    ["tikitown_windows_02_15"] = true,
+    ["tikitown_windows_02_44"] = true,
+    ["tikitown_windows_02_45"] = true,
+    ["tikitown_windows_02_46"] = true,
+    ["tikitown_windows_02_47"] = true,
+    ["tikitown_windows_02_53"] = true,
+    ["tikitown_windows_02_54"] = true,
+    ["tikitown_windows_02_61"] = true,
+    ["tikitown_windows_02_62"] = true,
     ["walls_commercial_tterika_01_104"] = true,
     ["walls_commercial_tterika_01_105"] = true,
     ["walls_commercial_tterika_01_108"] = true,
@@ -214,7 +242,11 @@ M.SMASHED_ONLY = {
     ["tikitown_walls_commercial_04_52"] = true,
     ["tikitown_walls_commercial_04_53"] = true,
     ["tikitown_walls_commercial_05_52"] = true,
-    ["tikitown_walls_commercial_05_53"] = true
+    ["tikitown_walls_commercial_05_53"] = true,
+    ["tikitown_windows_02_24"] = true,
+    ["tikitown_windows_02_25"] = true,
+    ["tikitown_windows_02_26"] = true,
+    ["tikitown_windows_02_27"] = true
 }
 
 function M.spriteName(window)
@@ -232,7 +264,9 @@ end
 
 -- A TikiTown window: Knox stamped one of our buildable ids on it (the smashed sprite is not in any
 -- table, so the id is what tells us it is ours while the glass is still in the frame).
-local TIKITOWN_IDS = { "tikitown.", "worldessentials.tikitown." }
+-- Community windows too (user, in game 2026-12-14: no Restore on the Dirkies double-hung windows; their copies are not in the
+-- sprite tables, which only list the pack sheets)
+local TIKITOWN_IDS = { "tikitown.", "worldessentials.tikitown.", "community." }
 function M.isTikiTownBuilt(window)
     local ok, data = pcall(function() return window:getModData() end)
     if not ok or type(data) ~= "table" or type(data.KBW) ~= "table" then return false end

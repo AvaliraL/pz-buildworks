@@ -61,6 +61,10 @@ local OFFSETS = {
     ["tikitown_furniture_bedroom_04_25"] = { Noffset = 2, Soffset = -1, Woffset = 1 },
     ["tikitown_furniture_bedroom_04_26"] = { Eoffset = -1, Noffset = 1, Soffset = -2 },
     ["tikitown_furniture_bedroom_04_27"] = { Eoffset = -2, Soffset = -3, Woffset = -1 },
+    ["tikitown_windows_01_24"] = { Noffset = 1 },
+    ["tikitown_windows_01_25"] = { Woffset = -1 },
+    ["tikitown_windows_01_32"] = { Noffset = 1 },
+    ["tikitown_windows_01_33"] = { Woffset = -1 },
 }
 
 local applied = false

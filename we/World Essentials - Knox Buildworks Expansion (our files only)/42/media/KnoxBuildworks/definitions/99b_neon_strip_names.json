@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "patches": {
+    "worldessentials.kbw.recreational_01_88": {
+      "displayName": "Cyan LED Bar Floor",
+      "group": {
+        "id": "worldessentials.family.floors_illuminated_floors_led_bar_floors",
+        "name": "LED Bar Floors",
+        "translationKey": "IGUI_WEKBW_led_bar_floors_group",
+        "level": 1
+      },
+      "iconSprite": "recreational_01_on_88"
+    },
+    "worldessentials.kbw.recreational_01_89": {
+      "displayName": "Green LED Bar Floor",
+      "group": {
+        "id": "worldessentials.family.floors_illuminated_floors_led_bar_floors",
+        "name": "LED Bar Floors",
+        "translationKey": "IGUI_WEKBW_led_bar_floors_group",
+        "level": 2
+      },
+      "iconSprite": "recreational_01_on_89"
+    },
+    "worldessentials.kbw.recreational_01_90": {
+      "displayName": "Yellow LED Bar Floor",
+      "group": {
+        "id": "worldessentials.family.floors_illuminated_floors_led_bar_floors",
+        "name": "LED Bar Floors",
+        "translationKey": "IGUI_WEKBW_led_bar_floors_group",
+        "level": 3
+      },
+      "iconSprite": "recreational_01_on_90"
+    },
+    "worldessentials.kbw.recreational_01_91": {
+      "displayName": "Red LED Bar Floor",
+      "group": {
+        "id": "worldessentials.family.floors_illuminated_floors_led_bar_floors",
+        "name": "LED Bar Floors",
+        "translationKey": "IGUI_WEKBW_led_bar_floors_group",
+        "level": 4
+      },
+      "iconSprite": "recreational_01_on_91"
+    },
+    "worldessentials.kbw.recreational_01_92": {
+      "displayName": "Magenta LED Bar Floor",
+      "group": {
+        "id": "worldessentials.family.floors_illuminated_floors_led_bar_floors",
+        "name": "LED Bar Floors",
+        "translationKey": "IGUI_WEKBW_led_bar_floors_group",
+        "level": 5
+      },
+      "iconSprite": "recreational_01_on_92"
+    },
+    "worldessentials.kbw.recreational_01_93": {
+      "displayName": "Blue LED Bar Floor",
+      "group": {
+        "id": "worldessentials.family.floors_illuminated_floors_led_bar_floors",
+        "name": "LED Bar Floors",
+        "translationKey": "IGUI_WEKBW_led_bar_floors_group",
+        "level": 6
+      },
+      "iconSprite": "recreational_01_on_93"
+    },
+    "worldessentials.kbw.recreational_01_94": {
+      "displayName": "White LED Bar Floor",
+      "group": {
+        "id": "worldessentials.family.floors_illuminated_floors_led_bar_floors",
+        "name": "LED Bar Floors",
+        "translationKey": "IGUI_WEKBW_led_bar_floors_group",
+        "level": 7
+      },
+      "iconSprite": "recreational_01_on_94"
+    }
+  }
+}

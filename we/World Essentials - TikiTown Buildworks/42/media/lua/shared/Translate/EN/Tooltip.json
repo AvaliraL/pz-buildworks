@@ -148,5 +148,11 @@
   "Tooltip_KBWCB_Wall_NewburbsExteriorOverlays": "Newburbs exterior overlays wall section.",
   "Tooltip_KBWCB_Wall_NewburbsInteriorOverlays": "Newburbs interior overlays wall section.",
   "Tooltip_KBWCB_WallCorner_NewburbsInteriorOverlays": "Newburbs interior overlays corner wall section.",
-  "Tooltip_KBWCB_WallCorner_NewburbsExteriorOverlays": "Newburbs exterior overlays corner wall section."
+  "Tooltip_KBWCB_WallCorner_NewburbsExteriorOverlays": "Newburbs exterior overlays corner wall section.",
+  "Tooltip_KBWCB_WindowPlanter": "Planter box that hangs below a tall window. Fits the Window Frame-Tall window.",
+  "Tooltip_KBWCB_Bin": "Waste bin. Items can be stored inside.",
+  "Tooltip_KBWCB_Shelf": "Open shelving for storage.",
+  "Tooltip_KBWCB_WindowBlinds": "Blinds that hang over a window. Open or close them for privacy.",
+  "Tooltip_KBWCB_WindowTrim": "Decorative trim that frames a tall window. Fits the Window Frame-Tall window.",
+  "Tooltip_KBWCB_PumpSink": "Draws well water: no plumbing or water main needed. Follows the server's Knox Buildworks well settings."
 }

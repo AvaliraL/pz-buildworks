@@ -210,6 +210,8 @@ local SPRITES = {
     ["KBWCommunityIceShellB_73"] = true,
     ["KBWCommunityIceShellB_74"] = true,
     ["KBWCommunityIceShellB_75"] = true,
+    ["KBWTikiTownPolish_36"] = true,
+    ["KBWTikiTownPolish_37"] = true,
 }
 
 local function tableHeightUnder(obj)

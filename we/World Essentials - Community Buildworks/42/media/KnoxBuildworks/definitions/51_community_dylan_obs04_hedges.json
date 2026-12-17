@@ -81,15 +81,18 @@
           "requirements": {
             "inputs": [
               {
-                "id": "tool_trowel",
+                "id": "tool_gardening",
                 "role": "tool",
                 "mode": "keep",
                 "resourceType": "Item",
                 "tags": [
-                  "base:trowel",
-                  "base:hammer"
+                  "base:digplow"
                 ],
-                "amount": 1
+                "amount": 1,
+                "flags": [
+                  "Prop1",
+                  "MayDegradeLight"
+                ]
               },
               {
                 "id": "plant_matter",
@@ -203,15 +206,18 @@
           "requirements": {
             "inputs": [
               {
-                "id": "tool_trowel",
+                "id": "tool_gardening",
                 "role": "tool",
                 "mode": "keep",
                 "resourceType": "Item",
                 "tags": [
-                  "base:trowel",
-                  "base:hammer"
+                  "base:digplow"
                 ],
-                "amount": 1
+                "amount": 1,
+                "flags": [
+                  "Prop1",
+                  "MayDegradeLight"
+                ]
               },
               {
                 "id": "plant_matter",

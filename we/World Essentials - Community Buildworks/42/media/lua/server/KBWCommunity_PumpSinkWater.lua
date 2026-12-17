@@ -32,6 +32,8 @@ local SPRITES = {
     "KBWCommunityIceShell_123",
     "KBWCommunityIceShell_124",
     "KBWCommunityIceShell_125",
+    "KBWTikiTownExtras_2",
+    "KBWTikiTownExtras_3",
 }
 local IS_PUMP = {}
 for i = 1, #SPRITES do IS_PUMP[SPRITES[i]] = true end

@@ -1973,8 +1973,8 @@
       "canBePadlocked": true
      },
      "container": {
-      "type": "smallcrate",
-      "capacity": 25
+      "type": "crate",
+      "capacity": 60
      },
      "allowSpriteReuse": true
     }
@@ -2093,7 +2093,7 @@
       "canBePadlocked": true
      },
      "container": {
-      "type": "smallcrate",
+      "type": "crate",
       "capacity": 100
      },
      "allowSpriteReuse": true,

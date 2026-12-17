@@ -6,6 +6,16 @@ overlayMap["KBWCommunityStore_18"] = {{ name = "other", tiles = {"KBWCommunitySt
 overlayMap["KBWCommunityStore_19"] = {{ name = "other", tiles = {"KBWCommunityStore_23", "KBWCommunityStore_23"} }}
 overlayMap["KBWCommunityStore_20"] = {{ name = "other", tiles = {"KBWCommunityStore_24"} }}
 overlayMap["KBWCommunityStore_21"] = {{ name = "other", tiles = {"KBWCommunityStore_25", "KBWCommunityStore_25"} }}
+overlayMap["KBWCommunityStore_214"] = {{ name = "other", tiles = {"food_01_0", "food_01_2"} }}
+overlayMap["KBWCommunityStore_215"] = {{ name = "other", tiles = {"food_01_1", "food_01_3"} }}
+overlayMap["KBWCommunityStore_216"] = {{ name = "other", tiles = {"food_02_13", "food_02_21"} }}
+overlayMap["KBWCommunityStore_217"] = {{ name = "other", tiles = {"food_02_12", "food_02_20"} }}
+overlayMap["KBWCommunityStore_218"] = {{ name = "other", tiles = {"food_02_12", "food_02_20"} }}
+overlayMap["KBWCommunityStore_219"] = {{ name = "other", tiles = {"food_02_11", "food_02_19"} }}
+overlayMap["KBWCommunityStore_220"] = {{ name = "other", tiles = {"food_02_8", "food_02_16"} }}
+overlayMap["KBWCommunityStore_221"] = {{ name = "other", tiles = {"food_02_9", "food_02_17"} }}
+overlayMap["KBWCommunityStore_222"] = {{ name = "other", tiles = {"food_02_9", "food_02_17"} }}
+overlayMap["KBWCommunityStore_223"] = {{ name = "other", tiles = {"food_02_10", "food_02_18"} }}
 overlayMap["KBWCommunityStore_40"] = {{ name = "other", tiles = {"KBWCommunityStore_42", "KBWCommunityStore_42"} }}
 overlayMap["KBWCommunityStore_41"] = {{ name = "other", tiles = {"KBWCommunityStore_43", "KBWCommunityStore_43"} }}
 overlayMap["KBWCommunityStore_44"] = {{ name = "other", tiles = {"KBWCommunityStore_46", "KBWCommunityStore_46"} }}
@@ -18,6 +28,14 @@ overlayMap["KBWCommunityStore_54"] = {{ name = "other", tiles = {"KBWCommunitySt
 overlayMap["KBWCommunityStore_55"] = {{ name = "other", tiles = {"KBWCommunityStore_57", "KBWCommunityStore_57"} }}
 overlayMap["KBWCommunityStore_58"] = {{ name = "other", tiles = {"KBWCommunityStore_60", "KBWCommunityStore_61"} }}
 overlayMap["KBWCommunityStore_59"] = {{ name = "other", tiles = {"KBWCommunityStore_62", "KBWCommunityStore_63"} }}
+overlayMap["WECommunity_Block_Trasher_0"] = {{ name = "other", tiles = {"KBWCommunityStore_224", "KBWCommunityStore_225"} }}
+overlayMap["WECommunity_Block_Trasher_1"] = {{ name = "other", tiles = {"KBWCommunityStore_226", "KBWCommunityStore_227"} }}
+overlayMap["WECommunity_Block_Trasher_2"] = {{ name = "other", tiles = {"KBWCommunityStore_228", "KBWCommunityStore_229"} }}
+overlayMap["WECommunity_Block_Trasher_3"] = {{ name = "other", tiles = {"KBWCommunityStore_230", "KBWCommunityStore_231"} }}
+overlayMap["WECommunity_Block_Trasher_60"] = {{ name = "other", tiles = {"KBWCommunityStore_232", "KBWCommunityStore_232"} }}
+overlayMap["WECommunity_Block_Trasher_61"] = {{ name = "other", tiles = {"KBWCommunityStore_233", "KBWCommunityStore_233"} }}
+overlayMap["WECommunity_Block_Trasher_62"] = {{ name = "other", tiles = {"KBWCommunityStore_234", "KBWCommunityStore_234"} }}
+overlayMap["WECommunity_Block_Trasher_63"] = {{ name = "other", tiles = {"KBWCommunityStore_235", "KBWCommunityStore_235"} }}
 overlayMap["WECommunity_Bookies_Store_12"] = {{ name = "other", tiles = {"KBWCommunityStore_0", "KBWCommunityStore_1"} }}
 overlayMap["WECommunity_Bookies_Store_13"] = {{ name = "other", tiles = {"KBWCommunityStore_2", "KBWCommunityStore_3"} }}
 overlayMap["WECommunity_Bookies_Store_14"] = {{ name = "other", tiles = {"KBWCommunityStore_4", "KBWCommunityStore_5"} }}

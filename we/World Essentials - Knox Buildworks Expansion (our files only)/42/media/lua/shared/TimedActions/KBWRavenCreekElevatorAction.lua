@@ -35,12 +35,18 @@ function A:perform()
 end
 
 -- runs on the server in multiplayer (and in single player)
+local lastRide={}
 function A:complete()
     local E = KBWRavenCreekElevator
     if self.weCompleted or isClient() or not E then return false end
     if E.refusal(self.character, self.door, self.targetZ) ~= nil then return false end
     local dest = E.destination(self.door, self.targetZ, E.sideOf(self.door, self.character))
     if not dest then return false end
+    if isServer() then
+        local id,now=self.character:getOnlineID(),getTimestampMs()
+        if lastRide[id] and now-lastRide[id]<1000 then return false end
+        lastRide[id]=now
+    end
     self.weCompleted = true
     if isServer() then
         sendServerCommand(self.character, E.MODULE, "arrive", { x = dest.x, y = dest.y, z = dest.z, side = dest.side })

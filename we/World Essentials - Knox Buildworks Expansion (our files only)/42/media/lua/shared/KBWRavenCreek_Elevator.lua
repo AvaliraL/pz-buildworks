@@ -151,9 +151,15 @@ end
 
 -- why this player cannot ride from `door` to level z, or nil when they can
 function E.refusal(player, door, z)
+    if type(z)~="number" or z~=math.floor(z) or z<E.MIN_Z or z>E.MAX_Z then return "nostop" end
     if not door or door:getObjectIndex() < 0 or not E.info(door) then return "gone" end
     local square = door:getSquare()
     if not square then return "gone" end
+    if z==square:getZ() then return "nostop" end
+    if player and SafeHouse and SafeHouse.isSafehouseAllowInteract and not SafeHouse.isSafehouseAllowInteract(square,player) then
+        local guests=WorldEssentialsSafehouseGuests
+        if not (guests and guests.canInteract and guests.canInteract(square,player)) then return "safehouse" end
+    end
     local partner = E.partner(door)
     if not partner then return "incomplete" end
     if player then

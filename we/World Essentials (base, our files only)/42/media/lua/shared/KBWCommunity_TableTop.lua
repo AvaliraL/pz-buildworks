@@ -245,9 +245,11 @@ local function fixHeight(obj, source)
     if math.abs(have - want) > 0.5 then
         obj:setRenderYOffset(want)
         Health.counter("Community tabletop repair","adjusted",1)
-        if isServer() and obj.transmitUpdatedSpriteToClients then obj:transmitUpdatedSpriteToClients() end
+        if source ~= "LoadGridsquare" and isServer() and obj.transmitUpdatedSpriteToClients then obj:transmitUpdatedSpriteToClients() end
+
     end
 end
+
 local function install()
     if not ISMoveableSpriteProps or ISMoveableSpriteProps.__kbwCommunityTableTop then return end
     local orig = ISMoveableSpriteProps.placeMoveableInternal

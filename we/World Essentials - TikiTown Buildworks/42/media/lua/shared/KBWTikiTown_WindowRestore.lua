@@ -318,7 +318,12 @@ end
 ISRestoreWindowGlass = ISBaseTimedAction:derive("ISRestoreWindowGlass")
 
 function ISRestoreWindowGlass:isValid()
-    return self.window:getObjectIndex() ~= -1 and M.canRestore(self.window)
+    local sq = self.window and self.window:getSquare()
+    local player = self.character
+    return sq and player and not player:isDead() and math.floor(player:getZ())==sq:getZ()
+        and math.abs(player:getX()-sq:getX())<=2 and math.abs(player:getY()-sq:getY())<=2
+        and require("Patches/WorldEssentialsGuestActions").objectAllowed(self.window,player)
+        and self.window:getObjectIndex() ~= -1 and M.canRestore(self.window)
         and M.hasSkill(self.character)
         and self.character:getInventory():containsTypeRecurse(M.GLASS_TYPE)
 end
@@ -352,6 +357,7 @@ function ISRestoreWindowGlass:perform()
 end
 
 function ISRestoreWindowGlass:complete()
+    if isClient() or not self:isValid() then return false end
     local window = self.window
     if not M.canRestore(window) or not M.hasSkill(self.character) then return false end
     local item = self.character:getInventory():getFirstTypeRecurse(M.GLASS_TYPE)
@@ -365,7 +371,7 @@ function ISRestoreWindowGlass:complete()
         -- Clients also have to rebuild their render cache (see M.refresh): sync() alone does not.
         local sq = window:getSquare()
         if sq then
-            sendServerCommand("KBWWindowRestore", "refresh", { x = sq:getX(), y = sq:getY(), z = sq:getZ() })
+            require("WEKBWObservers").notify("KBWWindowRestore", "refresh", { x = sq:getX(), y = sq:getY(), z = sq:getZ() })
         end
     else
         M.refresh(window)

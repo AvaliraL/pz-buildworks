@@ -41,7 +41,7 @@ end
 for name, entry in pairs(privateEntries) do SCREENS[name] = entry end
 
 local Health = require "WorldEssentialsPatchHealth"
-Health.set("Community TV repair","PENDING","Awaiting Knox finalize hook; bounded cache=512, client fallback=125 squares/player/game-minute")
+Health.set("Community TV repair","PENDING","Awaiting Knox finalize hook; bounded cache=512, remote additions via OnObjectAdded when available")
 local seen, ring, head = {}, {}, 0
 local failures = 0
 local function applyScreens(obj, source)
@@ -121,35 +121,41 @@ local function hookKBWFinalize(source)
         return unpack(result,1,result.n)
     end
     NOF.__kbwCommunityTVHooked = true
-    Health.set("Community TV repair","OK","Load/object/finalize hooks; bounded cache=512; client-only fallback=125 squares/player/game-minute")
+    Health.set("Community TV repair","OK","Load/object/finalize hooks; bounded cache=512; remote additions via OnObjectAdded when available")
 end
 if Events.OnGameStart then Events.OnGameStart.Add(function() hookKBWFinalize("OnGameStart") end) end
 if Events.OnServerStarted then Events.OnServerStarted.Add(function() hookKBWFinalize("OnServerStarted") end) end
 
--- Multiplayer clients never run the server-side finalize, and a TV another player builds arrives
--- without a LoadGridsquare. A light scan around each local player every in-game minute covers
--- that case. TV cache retention is explicitly bounded.
+-- 42.23 AddItemToMapPacket.processClient raises OnObjectAdded for
+-- transmitCompleteItemToClients. Keep the old scan only on builds lacking it.
+if isServer() or Events.OnObjectAdded then return end
 -- Client-only remote construction fallback. At most 125 square lookups per
 -- local player per game minute; 15 slices cover the original 25x25x3 region.
--- No OnTick, network request, or retained square/object scan queue.
-local scanOffset = 0
+-- Temporary shared worker, no network request or retained squares.
+local offsets={}
+local work=not isServer() and require("WorldEssentialsClientWork")
+local function schedule(slot,pl,cell)
+    local key="community-tv-"..slot
+    if work.pending(key) then return end
+    local px,py,pz=math.floor(pl:getX()),math.floor(pl:getY()),math.floor(pl:getZ())
+    local cursor=offsets[slot] or 0
+    local count=0
+    work.submit(key,function()
+        if getCell()~=cell or getSpecificPlayer(slot)~=pl or math.floor(pl:getZ())~=pz
+          or math.abs(pl:getX()-px)>12 or math.abs(pl:getY()-py)>12 then return false end
+        local x=px+math.floor(cursor/25)%25-12
+        local y=py+cursor%25-12
+        scanSquare(cell:getGridSquare(x,y,pz+math.floor(cursor/625)-1),"remote-fallback")
+        cursor=(cursor+1)%1875;offsets[slot]=cursor;count=count+1
+        return count<125
+    end)
+end
 local function scanNearPlayers()
-    if isServer() then return end
-    local cell = getCell()
+    local cell=getCell()
     if not cell then return end
-    for p = 0, getNumActivePlayers()-1 do
-        local pl = getSpecificPlayer(p)
-        if pl then
-            local px,py,pz = math.floor(pl:getX()),math.floor(pl:getY()),math.floor(pl:getZ())
-            for i=0,124 do
-                local n=(scanOffset+i)%1875
-                local x=px+math.floor(n/25)%25-12
-                local y=py+n%25-12
-                local z=pz+math.floor(n/625)-1
-                scanSquare(cell:getGridSquare(x,y,z),"remote-fallback")
-            end
-        end
+    for slot=0,getNumActivePlayers()-1 do
+        local pl=getSpecificPlayer(slot)
+        if pl then schedule(slot,pl,cell) end
     end
-    scanOffset=(scanOffset+125)%1875
 end
 if not isServer() and Events.EveryOneMinute then Events.EveryOneMinute.Add(scanNearPlayers) end

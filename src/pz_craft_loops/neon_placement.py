@@ -375,9 +375,11 @@ def export_to_expansion(log):
     dst = os.path.join(WORK_EXP, EXP_DEF_REL)
     os.makedirs(os.path.dirname(dst), exist_ok=True)
     open(dst, "w", encoding="utf-8", newline="").write(out)
+    # WE update 2026-12-30: KBWNeonPlacement.lua now lives once in main World Essentials (loaded only when our mods are active), so the
+    # Expansion work copy no longer carries a copy; a stale one is removed
     ldst = os.path.join(WORK_EXP, EXP_LUA_REL)
-    os.makedirs(os.path.dirname(ldst), exist_ok=True)
-    open(ldst, "w", encoding="utf-8", newline="").write(lua())
-    log.append("  Expansion work copy: raven_07_simonmd_decor.json (%d neon pieces patched on top of WE's file) + %s"
+    if os.path.isfile(ldst):
+        os.remove(ldst)
+    log.append("  Expansion work copy: raven_07_simonmd_decor.json (%d neon pieces patched on top of WE's file); %s is WE's (main World Essentials)"
                % (n, LUA_NAME))
     return n

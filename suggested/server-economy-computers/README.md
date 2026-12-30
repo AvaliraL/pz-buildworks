@@ -1,8 +1,9 @@
 # Suggested fix (UNTESTED): Server Economy accepts building-mod computers
 
 **Status: not run in game.** Syntax-checked and tested against a Lua mock only (see "Test" below).
-Written against Server Economy (Workshop 3728629828) as installed 2026-12-06: Steam `timeupdated` 1795889357
-(2026-11-28 18:09 UTC), manifest 127542718296118314. Files touched: `HZEconomyComputerAccess.lua`
+Re-applied onto Server Economy (Workshop 3728629828) as installed after its latest update: Steam `timeupdated` 1797740890,
+manifest 6131401069819299032. First written against manifest 127542718296118314 (2026-11-28); the two checks it changes are unchanged
+in structure (`HZEconomyClient.lua` grew by 142 bytes elsewhere). Files touched: `HZEconomyComputerAccess.lua`
 (shared) and `HZEconomyClient.lua` (client). Diff: `computers.diff`. Patched files are under `42/`.
 
 ## Problem
@@ -57,7 +58,7 @@ the Community test bundle; they match).
 | Dylan Beige Computer (Rear View) | `KBWCommunityIceShell_506`, `_507` |
 
 Left out (dev can add):
-- Sci-Fi Laptop Table (`WECommunity_DylansFutureRoom01_16` to `19`): a table with a laptop, not clearly a computer.
+- Sci-Fi Laptop Table (`WECommunity_DylansFutureRoom01_16` to `19`): a plain table, there is no laptop on it (the name is misleading).
 - Server Rack (`KBWCommunityIceShell_422`, `_423`), Control Console (`_496`, `_497`), Monitoring Station
   (`_264` to `_267`), Monitoring Bank (`_268`, `_269`): equipment or panels, not a user terminal.
 - Black Game Console (`_386`, `_387`), Game Console (Orange Cartridge) (`_384`, `_385`): game consoles.
@@ -72,7 +73,7 @@ layered on later through the same `isComputerSpriteName`.
 
 ## Test (mock only)
 Patched shared file loaded under lupa with `next = nil`; the client function was extracted from the patched
-file and run against the same mock objects. 17 cases, all as expected: vanilla 72/79 true, 71/80 false;
+file and run against the same mock objects. 36 cases, all as expected: vanilla 72/79 true, 71/80 false;
 our wall computer and IceShell / IceShellB computers true; game console and unknown sprite false; no power
 false; PvP zone false; no safehouse false on the server (client does not check it, as before); sprites
 registered through the table or either function true. Not tested: real game objects, multiplayer, load order

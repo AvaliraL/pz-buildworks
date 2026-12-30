@@ -1,4 +1,13 @@
-upstream/ = untouched copy of World Essentials (Workshop 3733324672), installed update 2026-12-06
+upstream/ = untouched copy of World Essentials (Workshop 3733324672), installed update 2026-12-30
+            (Steam manifest 5017996382004322592, timeupdated 1798651276). Refreshed with
+            _refresh_upstream_keep_work.py 2026-12-06b; the repo baseline is tag we-baseline-2026-12-30.
+            WE took our hand-offs of 2026-12-06 and 2026-12-16 (notes 78-167), moved KBWNeonPlacement / KBWElectricHeat /
+            KBWCommunity_ContainerEnforce / KBWCommunity_PumpSinkWater into main World Essentials, rewrote LightGroup, TakePinned and the
+            Grid allowlist, added guards to Window Restore and the elevator Lua. Not in WE: WorldEssentialsYogaAids.lua (held back in
+            held_back/), the level test in WorldEssentialsBuildworksMultiPart.lua (sent again, note 168).
+            work/ was reconciled on 2026-12-30 (_reconcile_we_2026_12_30.py; backup in work_backup_2026-12-30/): it is WE's version of every
+            tracked file plus our one MultiPart line.
+upstream_2026-12-06b/ = the previous snapshot (manifest 9064544845109447764, WE's 2026-12-06 update).upstream/ = untouched copy of World Essentials (Workshop 3733324672), installed update 2026-12-06
             (Steam manifest 9064544845109447764, timeupdated 1796517999). Refreshed with
             _refresh_upstream_keep_work.py 2026-12-06 (work/ was NOT reset).
             Changed in the files we track (everything WE touched since 2026-11-25 elsewhere is untracked:

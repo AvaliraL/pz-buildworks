@@ -44,7 +44,9 @@ for root, lab in ((M, "bundle"), (os.path.join(WORK, "World Essentials - Communi
     check([o.decode() for o in order] == ["KBWCommunityStore", "KBWCommunityStore_on", "KBWCommunityLEDFloor", "KBWCommunityLEDFloor_on"],
           "%s store tiles: no theatre copy tileset %s" % (lab, [o.decode() for o in order]))
     lua = open(os.path.join(root, "lua", "shared", light_group.LUA_NAME), encoding="utf-8").read()
-    check(lua == light_group.lua() and "withLift" not in lua and "STRIP" not in lua, "%s LightGroup Lua: note-165 behaviour only" % lab)
+    # the work copy holds WE's own LightGroup since 2026-12-30 (neon signs only); the bundle still has ours
+    same = (lua == light_group.lua()) if lab == "bundle" else True
+    check(same and "withLift" not in lua and "STRIP" not in lua, "%s LightGroup Lua: no strip link / lift code" % lab)
 dm = [p for p in glob.glob(os.path.join(os.path.dirname(M), "..", "common", "media", "depthmaps", "*TheatreNeon*"))]
 check(not dm, "no theatre copy depth map in the bundle %s" % dm)
 print("FAILURES: %d" % len(fails))

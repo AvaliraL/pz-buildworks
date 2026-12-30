@@ -38,11 +38,19 @@ WE_BASE_OWNED = {
     "kbwcommunity_overlayguard.lua", "kbwcommunity_multipart.lua", "kbwcommunity_pickup.lua",
     "kbwcommunity_stageinfo.lua", "kbwtikitown_overlayguard.lua", "kbwtikitown_multipart.lua",
     "kbwtikitown_pickup.lua", "kbwtikitown_stageinfo.lua", "kbwtikitown_tabletop.lua",
+    # WE update 2026-12-30 (manifest 5017996382004322592): WE moved the four shared Lua files our submods each carried into main World
+    # Essentials (one copy, loaded only when our mods are active) and rewrote ElectricHeat (REACH 3, observers) and ContainerEnforce.
+    # Theirs from now on; our generators still write the older versions for the test bundle only.
+    "kbwneonplacement.lua", "kbwelectricheat.lua", "kbwcommunity_containerenforce.lua", "kbwcommunity_pumpsinkwater.lua",
 }
 # Held back from WE until the WE dev's multiplayer review (WE merge 2026-11-10): the Electrical
 # Cabinet Generator and the workbench built-in tools. The builders don't produce them for WE any
 # more; this list also keeps any stale copy out of work/.
 WE_HOLD_BACK = {
+    # 2026-12-30: WE's installed tiles now include our KBWCommunityIceShellB / KBWTikiTownPolish sprites, so rotation_fix can finally
+    # generate offsets for them (+204 lines Community, +2 TikiTown on top of WE's copies). Untested in game and not part of this
+    # hand-off: held until tested (then drop these two names; the work copies stay WE's own files meanwhile).
+    "kbwcommunity_rotation.lua", "kbwtikitown_rotation.lua",
     "kbwcommunity_benchtools.lua", "kbwcommunity_benchmenu.lua", "kbwtikitown_generatorrotate.lua",
     "tikitownkbw_generators.txt", "item_kbwtikitown_electricalcabinetgenerator.png",
     "item_kbwtikitown_electricalcabinetgeneratormirrored.png",
@@ -61,7 +69,13 @@ WE_SUBMOD_OWNED = {"kbwcommunity_seating.lua",
                    # work/ holds WE's copies. The generators (ice_machine_ice.py, wallscreen_placement.py,
                    # container_caps.py) still write our older versions for the test bundle only.
                    "kbwcommunity_icemachinemenu.lua", "kbwcommunitymakeiceaction.lua",
-                   "kbwcommunity_wallscreenplacement.lua", "kbwcommunity_stageproperties.lua"}
+                   "kbwcommunity_wallscreenplacement.lua", "kbwcommunity_stageproperties.lua",
+                   # WE update 2026-12-30: WE took these in its own form (LightGroup limited to the neon signs and built on its MultiPart
+                   # helper; Window Restore and the Elevator Lua got its guest-action / safehouse / rate-limit guards). Theirs from now on.
+                   "kbwcommunity_lightgroup.lua", "kbwtikitown_windowrestore.lua", "kbwravencreek_elevator.lua",
+                   "kbwravencreekelevatoraction.lua",
+                   # WE swapped the firstId of two tilesets in this file (d_furniture_bedroom_04 117, fears_rp_tiles 4); same properties.
+                   "kbwcommunity_tvpatch.patch.tiles"}
 # WE's ramp-removal files, copied from upstream/ into work/ and the test bundle as WE ships them
 WE_RAMP_FILES = ["42/media/lua/client/KBWCommunity_RampRemove.lua",
                  "42/media/lua/server/KBWCommunity_RampRemoveServer.lua",

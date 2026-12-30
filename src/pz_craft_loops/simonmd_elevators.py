@@ -634,7 +634,10 @@ def export_to_expansion(built_mod42, log):
               (TILEDEF_NAME + ".tiles",) * 2,
               (os.path.join("texturepacks", PACK + ".pack"),) * 2,
               (os.path.join("lua", "shared", "Translate", "EN", "ContextMenu.json"),) * 2]
-    copies += [(os.path.join("lua", *rel.split("/")),) * 2 for rel in LUA_FILES]
+    # WE update 2026-12-30: WE added its guest-action / safehouse / ride-rate guards to these two (its own form from now on); the generator
+    # still writes our older versions for the Raven Creek test build only
+    we_owned = {"shared/KBWRavenCreek_Elevator.lua", "shared/TimedActions/KBWRavenCreekElevatorAction.lua"}
+    copies += [(os.path.join("lua", *rel.split("/")),) * 2 for rel in LUA_FILES if rel not in we_owned]
     for src_rel, dst_rel in copies:
         dst = os.path.join(media_dst, dst_rel)
         os.makedirs(os.path.dirname(dst), exist_ok=True)

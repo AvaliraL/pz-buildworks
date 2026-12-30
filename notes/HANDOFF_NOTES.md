@@ -782,6 +782,58 @@ Follow-up alone: https://github.com/AvaliraL/pz-buildworks/compare/we-baseline-2
   finishes (only a cancel stops it). **Confirmed in game** (user, 2026-11-18). The ice machines as a whole
   are now confirmed in game with Sapph's Cooking (single player).
 
+## Hand-off 2026-12-30 (tag `handoff-2026-12-30-multipart-economy`)
+Base: your 2026-12-30 update (Steam manifest 5017996382004322592), tag `we-baseline-2026-12-30`. Compare (only what this hand-off changes):
+`https://github.com/AvaliraL/pz-buildworks/compare/we-baseline-2026-12-30...handoff-2026-12-30-multipart-economy`.
+
+### 168. After your 2026-12-30 update: one line again, the economy computers, and what we left alone (2026-12-30)
+- **Your update took our hand-offs of 2026-12-06 and 2026-12-16 (notes 78-167).** Checked file by file against the installed copy
+  (`_we_pulled_check.py`, `_we_pulled_detail.py`): 143 of the 164 files we had changed are yours byte for byte or data for data (every
+  definition, tile file, texture pack and depth map; both sprite allowlists; the `mod.info` lines for `kbwcommunity_store 8170`,
+  `kbwravencreekelevator 8173`, `kbwravencreektops 8172`). The rest are your own moves and rewrites, which we adopted as they are
+  (work/ now holds your copies; `we_sync.py` treats them as WE-owned from now on):
+  - moved into main World Essentials with your mod-activation guard: `KBWNeonPlacement`, `KBWElectricHeat`, `KBWCommunity_ContainerEnforce`,
+    `KBWCommunity_PumpSinkWater` (one copy each, no more copies per submod);
+  - rewritten in your form: `KBWCommunity_LightGroup` (neon signs only), `WorldEssentialsTakePinned`, `WorldEssentialsCommunityGrid` (your
+    fixed allowlist holds every sprite of ours: checked), `KBWTikiTown_WindowRestore` and the two Raven Creek elevator Lua files (your guards);
+  - `kbwcommunity_tvpatch.patch.tiles`: you swapped the `firstId` of two tilesets (same properties).
+  Our hand-off of 2026-12-16 shipped `11_escalator_railings.json` without its manifest line (our omission); you added it.
+- **1. Sent again: the level test in `WorldEssentialsBuildworksMultiPart.lua` (note 80).** Your file still has
+  `character:getZ() ~= sq:getZ()` in `M.allowed`, and `M.allowed` is called for EVERY member of a build (lines 95, 113 and 133), so the head of a
+  two-storey street / traffic light (one storey above the player) always refuses, so the whole light can't be sledgehammered (note 80);
+  the same check also guards the pick-up path (line 95), which we have not tried on those lights.
+  One line, in your file: `math.abs(character:getZ()-sq:getZ())>1` instead of `character:getZ()~=sq:getZ()` (a member may sit one storey up
+  or down; the x / y limit of 4, the guest policy, the locksmith and power checks are unchanged). `_multipart_level_test.py` (lupa, `next`
+  removed, your file with the line): same level, one storey above / below, 4 squares allowed; two storeys, 5 squares, removed object, guest
+  policy, nil refused. Mocks only, NOT tested in game (the test bundle has its own MultiPart without a level check).
+- **2. Not sent: Yoga Aids.** `WorldEssentialsYogaAids.lua` (note 83: gym mats and our floor mats count as a yoga mat for Lifestyle) is not in
+  your update. That may be intentional, so we did not send it again; our copy is set aside (`zomboid/WE_submods/held_back/`) and it is in
+  the 2026-12-06 tag if you want it.
+- **3. Server Economy: our computers as economy terminals** (`suggested/server-economy-computers/`, re-applied onto the CURRENT Server Economy,
+  Workshop 3728629828, Steam manifest 6131401069819299032; it was written against 127542718296118314). Server Economy counts a computer by sprite name
+  only, `appliances_com_01_72`-`79`, in two places (`HZEconomyComputerAccess.validComputer`, shared / server, and `isPoweredComputerObject`,
+  client). Both now call one `HZEconomyComputerAccess.isComputerSpriteName`, which is the vanilla range plus a plain global table
+  `HZEconomyExtraComputerSprites` (fill it from any mod, load order does not matter; `registerComputerSprite(s)` for the function form). The
+  built-in list is our 8 computers, 18 sprites, as you ship them: TikiTown Wall-Mounted Computer (`industry_tterika_01_32`, `_33`); Dylan Beige PC
+  with Green Screen (`KBWCommunityIceShellB_0`-`3`), Compact All-in-One (`KBWCommunityIceShell_390`, `391`), Beige Retro (`380`, `381`), Beige Desktop
+  (`494`, `495`), White Compact (`492`, `493`), Gray Computer Unit (`504`, `505`), Beige Computer (Rear View) (`506`, `507`). Checked against your
+  installed definitions: the same 18 sprites, none missing, none extra. Power, safehouse and non-PvP checks are unchanged.
+  Left out on purpose: game consoles, printers, scanner, fax, keyboard, server rack, control console, monitoring stations, and the Dylan
+  "Sci-Fi Laptop Table" (`WECommunity_DylansFutureRoom01_16`-`19`), which is a plain table with no laptop on it (the name is misleading; we can rename it).
+  If you would rather register from World Essentials, one line per sprite in any shared Lua of yours does it:
+  `HZEconomyExtraComputerSprites = HZEconomyExtraComputerSprites or {}; HZEconomyExtraComputerSprites["industry_tterika_01_32"] = true`.
+  `economy_computers_suggestion.py` rebuilds the two patched files and `computers.diff` from the installed Server Economy and runs 36 mock cases
+  (vanilla range, every sprite of the list, sprites that must not count, no power, PvP zone, no safehouse, registration, the client function).
+  Mocks only, NOT tested in game.
+- **Questions for you (nothing changed by us):**
+  - `KBWElectricHeat.REACH` went from 10 to 3. If that is the distance at which a radiator or wall vent heats a player, they now heat only the
+    squares within 3. Intended?
+  - `WorldEssentialsTakePinned.lua` is your own form. We could not tell from the code whether a big pile is still taken as one merged
+    animation (note 82); we have not tested it.
+  - With your installed tiles our rotation generator now also knows the `KBWCommunityIceShellB_*` and `KBWTikiTownPolish` sprites and would
+    write 206 more face offsets (rotating those pieces from the inventory). Untested, so not in this hand-off; tell us if you want them.
+- Player-facing list of everything new since the last merge: `PLAYER_LIST_2026-12-30.md` (not in the repo, like the Discord texts).
+
 ## Hand-off 2026-12-16 (tag `handoff-2026-12-16-decor-dirkies-lights`)
 Everything since `handoff-2026-12-06c-poster-xp`: notes 134-166. Compare (this round only):
 `https://github.com/AvaliraL/pz-buildworks/compare/handoff-2026-12-06c-poster-xp...handoff-2026-12-16-decor-dirkies-lights`.

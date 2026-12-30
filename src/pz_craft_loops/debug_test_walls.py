@@ -47,6 +47,11 @@ SRC_DEFS = r"c:\Users\josep\Kiro\zomboid\tikitown\27_tikitown_newburbs_interiors
 FLOOR_DEFS = r"c:\Users\josep\Kiro\zomboid\tikitown\50_tikitown_tile_floors.json"
 ID_PREFIX = "kbwtest.debug."
 CACHE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "_cache_debug_walls")
+# textured-wall capability test (TEST BUNDLE ONLY, user 2026-12-16): copies 40..71 = the 15 pieces with WALLPAPER_TEX projected on
+WALLPAPER_BASE = 40
+WALLPAPER_TEX = os.path.join(os.path.dirname(os.path.abspath(__file__)), "_wall_textures", "test_wallpaper.png")
+WALLPAPER_NAME = "Retro Striped Wallpaper"
+WALLPAPER_PREFIX = "kbwtest.wallpaper."
 
 
 def sprite(j):
@@ -115,6 +120,15 @@ def tiles():
     _v, vts, _o = k._parse(open(k._VANILLA_TILES, "rb").read())
     fim = Image.open(os.path.join(CACHE, "%s_%d.png" % (FLOOR_SRC_SHEET, FLOOR_SRC))).convert("RGBA")
     out.append((FLOOR_INDEX, _floor_art(fim), _floor_props(vts[FLOOR_SRC_SHEET.encode()][6][FLOOR_SRC])))
+    # textured-wall capability test (user, 2026-12-16): the same 15 pieces with a flat seamless texture projected onto the wall face
+    # (textured_walls.py), copy WALLPAPER_BASE + j = source tile j; same props and depth assignment as the source
+    if os.path.isfile(WALLPAPER_TEX):
+        import textured_walls as tw
+        tt, _g = tw.textured_tiles(WALLPAPER_TEX)
+        for i in SRC_TILES:
+            if i in tt:
+                out.append((WALLPAPER_BASE + i, tt[i], sorted(src[i])))
+                source_of[sprite(WALLPAPER_BASE + i)] = "%s_%d" % (SRC_SHEET, i)
     return out, source_of
 
 
@@ -185,6 +199,26 @@ def buildables():
     f["stages"][0]["geometry"] = {"faces": {"W": {"layers": [{"rows": [[sprite(FLOOR_INDEX)]]}]}}}
     f.pop("group", None)
     out.append(f)
+    if os.path.isfile(WALLPAPER_TEX):
+        out += wallpaper_buildables(out[:15])
+    return out
+
+
+def wallpaper_buildables(debug_walls):
+    """The 15 debug pieces again on the textured copies (WALLPAPER_BASE + j), card "Retro Striped Wallpaper"."""
+    rx = re.compile(r"\b%s_(\d+)\b" % TILESET)
+    out = []
+    for lvl, b in enumerate(debug_walls, 1):
+        nb = json.loads(rx.sub(lambda m: sprite(WALLPAPER_BASE + int(m.group(1))), json.dumps(b)))
+        suffix = b["id"].rsplit("wall_", 1)[1]
+        nb["id"] = WALLPAPER_PREFIX + "wall_" + suffix
+        nb["translationKey"] = "IGUI_kbwtest_wallpaper_wall_" + suffix
+        nb["displayName"] = WALLPAPER_NAME + " " + b["displayName"][len("Debug "):]
+        nb["subcategory"] = "Test Wallpaper Walls"
+        nb["tags"] = ["test-only", "wallpaper"]
+        nb["group"] = {"id": WALLPAPER_PREFIX + "card", "name": WALLPAPER_NAME, "translationKey": "IGUI_kbwtest_wallpaper_group",
+                       "level": lvl}
+        out.append(nb)
     return out
 
 

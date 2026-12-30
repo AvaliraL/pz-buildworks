@@ -1592,6 +1592,18 @@ function HZEconomyATMUI:rebuildSellList(rescanInventory)
     self:updateActionState()
 end
 
+function HZEconomyATMUI:refreshWallet(snapshot)
+    local walletData = getWalletDisplayData(snapshot)
+    if self.walletLabel then
+        self.walletLabel:setName(string.format(
+            "Wallet  %s %s | Total %s",
+            walletData.moneyName,
+            formatNumber(walletData.moneyCount),
+            formatNumber(walletData.totalValue)
+        ))
+    end
+end
+
 function HZEconomyATMUI:refreshFromSnapshot(snapshot)
     if not snapshot or type(snapshot) ~= "table" then
         return
@@ -1607,15 +1619,7 @@ function HZEconomyATMUI:refreshFromSnapshot(snapshot)
         end
         return v or default
     end
-    local walletData = getWalletDisplayData(snapshot)
-    if self.walletLabel then
-        self.walletLabel:setName(string.format(
-            "Wallet  %s %s | Total %s",
-            walletData.moneyName,
-            formatNumber(walletData.moneyCount),
-            formatNumber(walletData.totalValue)
-        ))
-    end
+    self:refreshWallet(snapshot)
     setStatus(self.statusLabel, safeGet(snapshot, "message", "", "string"))
     self:rebuildSellList(true)
     self:updateActionState()
@@ -2432,11 +2436,7 @@ function HZEconomyVendingUI:updateActionState()
     end
 end
 
-function HZEconomyVendingUI:refreshFromSnapshot(snapshot)
-    if not snapshot then
-        return
-    end
-
+function HZEconomyVendingUI:refreshWallet(snapshot)
     local walletData = getWalletDisplayData(snapshot)
     if self.walletLabel then
         self.walletLabel:setName(string.format(
@@ -2446,6 +2446,14 @@ function HZEconomyVendingUI:refreshFromSnapshot(snapshot)
             formatNumber(walletData.totalValue)
         ))
     end
+end
+
+function HZEconomyVendingUI:refreshFromSnapshot(snapshot)
+    if not snapshot then
+        return
+    end
+
+    self:refreshWallet(snapshot)
 
     setStatus(self.statusLabel, snapshot.message or "")
     setWidgetTooltip(self.productFilterEntry, "Filter products by name.")

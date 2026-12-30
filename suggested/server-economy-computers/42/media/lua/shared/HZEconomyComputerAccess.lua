@@ -3,8 +3,7 @@ HZEconomyComputerAccess = HZEconomyComputerAccess or {}
 local A = HZEconomyComputerAccess
 A.message = "Use a public hub or a nearby powered computer inside a claimed safehouse in a non-PvP zone."
 
-
--- ===== SUGGESTED CHANGE (untested): extra computer sprites ==========================
+-- ===== SUGGESTED CHANGE (untested in game): extra computer sprites =================
 -- Besides vanilla appliances_com_01_72..79, any sprite name in this registry counts as a
 -- computer. The registry is a plain global table, so a mod may also fill it directly
 -- (HZEconomyExtraComputerSprites["my_sprite_01_3"] = true) regardless of load order, or call
@@ -28,25 +27,24 @@ end
 -- Built-in list: computers from the Knox Buildworks / World Essentials building packs
 -- (decoration pieces that carry no computer flag). Trim as you like. One block per piece.
 A.registerComputerSprites({
-    -- TikiTown "Wall-Mounted Computer" (2 facings)
+    -- TikiTown Wall-Mounted Computer (2 facings)
     "industry_tterika_01_32", "industry_tterika_01_33",
-    -- Dylan "Beige PC with Green Screen" (4 facings)
+    -- Dylan Beige PC with Green Screen (4 facings)
     "KBWCommunityIceShellB_0", "KBWCommunityIceShellB_1", "KBWCommunityIceShellB_2", "KBWCommunityIceShellB_3",
-    -- Dylan "Compact All-in-One Computer"
+    -- Dylan Compact All-in-One Computer
     "KBWCommunityIceShell_390", "KBWCommunityIceShell_391",
-    -- Dylan "Beige Retro Computer"
+    -- Dylan Beige Retro Computer
     "KBWCommunityIceShell_380", "KBWCommunityIceShell_381",
-    -- Dylan "Beige Desktop Computer"
+    -- Dylan Beige Desktop Computer
     "KBWCommunityIceShell_494", "KBWCommunityIceShell_495",
-    -- Dylan "White Compact Computer"
+    -- Dylan White Compact Computer
     "KBWCommunityIceShell_492", "KBWCommunityIceShell_493",
-    -- Dylan "Gray Computer Unit"
+    -- Dylan Gray Computer Unit
     "KBWCommunityIceShell_504", "KBWCommunityIceShell_505",
-    -- Dylan "Beige Computer (Rear View)"
+    -- Dylan Beige Computer (Rear View)
     "KBWCommunityIceShell_506", "KBWCommunityIceShell_507",
-    -- Optional, left out: Dylan "Sci-Fi Laptop Table" is a table with a laptop on it.
-    -- World Essentials names: WECommunity_DylansFutureRoom01_16..19
-    -- (the standalone test bundle uses DylansFutureRoom01_16..19).
+    -- Left out on purpose: game consoles, printers, scanner, fax, keyboard, server rack, control console, monitoring
+    -- stations and the Dylan "Sci-Fi Laptop Table" (WECommunity_DylansFutureRoom01_16..19, a plain table with no laptop on it).
 })
 -- ===================================================================================
 

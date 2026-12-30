@@ -96,6 +96,9 @@ SRC_SCRIPTS = [
     "_fix166c_verify.py", "theatre_neon_copies.py", "_theatre_strip_gap.py", "_fix166d_verify.py",            # note 166
     "_fix166e_check.py", "_fix166f_verify.py", "_strip_def_diff.py", "_handoff166_scope.py", "_inprogress_list.py",
     "kbwve_name_fixes.py", "_walk_sign_view.py", "_fix167_verify.py",                                          # note 167
+    "textured_walls.py", "_textured_walls_zoom.py", "_textured_seam_check.py",                                 # test bundle only
+    "economy_computers_suggestion.py", "_computer_scan.py", "_multipart_level_test.py",                         # note 168
+    "_we_pulled_check.py", "_we_pulled_detail.py", "_reconcile_we_2026_12_30.py", "_new_since_last_merge.py",
     "dirkies_fm_copies.py", "_fm_join_view.py", "_fm_alpha_view.py", "_deck_solve.py", "_dh_check.py", "_fix148_verify.py",  # note 148
 
 ]
